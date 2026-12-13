@@ -3,7 +3,7 @@
 Site estático (GitHub Pages) com builds cracked de FiveM/GTA V e o guia aberto de
 como é feito o crack e como montar um mod menu.
 
-- **Site:** https://ronilsondesouza045-beep.github.io/rattz-panel/
+- **Site:** https://ronilsondesouza045-beep.github.io/rattz/
 - **Guia completo:** [CRACKING.md](CRACKING.md)
 - **Discord:** `roni_ofc`
 - **GitHub:** https://github.com/ronilsondesouza045-beep
@@ -37,7 +37,7 @@ overlay ImGui, ESP/aimbot, external vs internal, anti-cheat e roadmap de estudo.
 
 - **Discord:** `roni_ofc` — dúvidas, aprendizado e apoio aos projetos.
 - **GitHub:** https://github.com/ronilsondesouza045-beep
-- **Site:** https://ronilsondesouza045-beep.github.io/rattz-panel/
+- **Site:** https://ronilsondesouza045-beep.github.io/rattz/
 
 A ideia é abrir o conhecimento: quem quer aprender cracked, reversing e mod menu
 pode chamar. Quem quiser apoiar os projetos de jogos cracked também.
@@ -61,7 +61,7 @@ README.md
 
 1. O site é servido da branch `main`, pasta `/docs`.
 2. Em **Settings → Pages** → Source: Deploy from a branch → `main` + `/docs`.
-3. Em ~1 minuto: `https://ronilsondesouza045-beep.github.io/rattz-panel/`.
+3. Em ~1 minuto: `https://ronilsondesouza045-beep.github.io/rattz/`.
 
 ## Atualizar uma build
 

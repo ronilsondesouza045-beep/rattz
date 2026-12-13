@@ -166,6 +166,6 @@ Como lidar:
 
 - **Discord**: `roni_ofc`
 - **GitHub**: https://github.com/ronilsondesouza045-beep
-- **Site**: https://ronilsondesouza045-beep.github.io/rattz-panel/
+- **Site**: https://ronilsondesouza045-beep.github.io/rattz/
 
 Quer aprender, tirar dúvida ou apoiar os projetos de jogos cracked? Chama no Discord.

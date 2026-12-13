@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RATTZ // builds cracked — FiveM + BloodStrike + OpenCode</title>
 <meta name="description" content="Quatro builds sem key: Rattz Panel, Steam Menu e Goat (FiveM) e NanaWare 4.6.1 (BloodStrike), mais a aba jailbreak com o instalador OpenCode + agente Lunar. Prints reais, hash SHA-256 e verificador.">
-<meta property="og:title" content="RATTZ // builds cracked — FiveM + BloodStrike">
-<meta property="og:description" content="Rattz Panel, Steam Menu, Goat e NanaWare 4.6.1 sem key, mais o bloco jailbreak do OpenCode com agente Lunar. Prints reais, hash público e verificador SHA-256.">
-<meta property="og:image" content="https://ronilsondesouza045-beep.github.io/rattz-panel/assets/bg/login.jpg">
+<meta property="og:site_name" content="RATTZ // builds cracked">
+<meta property="og:title" content="RATTZ // builds cracked — FiveM + BloodStrike sem key">
+<meta property="og:description" content="Quatro builds sem key: Rattz Panel, Steam Menu e Goat (FiveM), NanaWare 4.6.1 (BloodStrike) e o bloco OpenCode. Prints reais, SHA-256 e verificador.">
+<meta property="og:image" content="https://ronilsondesouza045-beep.github.io/rattz/assets/og.jpg">
+<meta property="og:image:secure_url" content="https://ronilsondesouza045-beep.github.io/rattz/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RATTZ — quatro builds cracked para FiveM e BloodStrike">
+<meta property="og:url" content="https://ronilsondesouza045-beep.github.io/rattz/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RATTZ // builds cracked — FiveM + BloodStrike">
+<meta name="twitter:description" content="Quatro builds sem key e o agente OpenCode. Prints reais, SHA-256 e verificador.">
+<meta name="twitter:image" content="https://ronilsondesouza045-beep.github.io/rattz/assets/og.jpg">
+<meta name="twitter:image:alt" content="RATTZ — quatro builds cracked para FiveM e BloodStrike">
+<meta name="theme-color" content="#040605">
+<link rel="canonical" href="https://ronilsondesouza045-beep.github.io/rattz/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050706'/%3E%3Cpath d='M7 6h12c5 0 8 3 8 8s-3 8-8 8h-3l-5 5H7l5-6H7V6Zm6 5v6h6c2 0 3-1 3-3s-1-3-3-3h-6Z' fill='%23b6ff3b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -527,6 +542,31 @@
     .gate-bar-sub{display:none}
     .gate-bar{padding:12px 5vw;gap:8px}
   }
+
+  /* ===================== SHARE / LINK PREVIEW ===================== */
+  .share-box{display:grid;grid-template-columns:1.08fr .92fr;border:1px solid var(--line);background:var(--panel);margin-top:16px;overflow:hidden}
+  .share-thumb{position:relative;display:block;background:#050806;border-right:1px solid var(--line);min-height:250px;overflow:hidden}
+  .share-thumb img{width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;transition:transform .45s ease}
+  .share-thumb:hover img{transform:scale(1.025)}
+  .share-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(3,5,4,.55));pointer-events:none}
+  .share-open{position:absolute;right:12px;bottom:12px;z-index:2;padding:6px 9px;border:1px solid rgba(182,255,59,.5);background:rgba(4,7,5,.82);color:var(--acc);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+  .share-copy{padding:22px 20px;display:flex;flex-direction:column;justify-content:center}
+  .share-copy .k{color:var(--acc)}
+  .share-copy h3{margin-top:8px;font-family:var(--head);font-size:clamp(22px,2.8vw,32px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+  .share-copy h3 span{color:var(--acc)}
+  .share-copy p{margin-top:10px;font-size:12px;line-height:1.75;color:#a5b2a9}
+  .share-row{display:flex;gap:8px;align-items:stretch;margin-top:14px;flex-wrap:wrap}
+  .share-row code{flex:1;min-width:210px;display:flex;align-items:center;padding:9px 10px;border:1px solid var(--line2);background:#050806;font-family:var(--mono);font-size:9px;color:var(--acc2);word-break:break-all;line-height:1.5}
+  .share-row .btn-main{padding:9px 14px;font-size:10px;cursor:pointer;white-space:nowrap}
+  @media(max-width:1040px){
+    .share-box{grid-template-columns:1fr}
+    .share-thumb{border-right:0;border-bottom:1px solid var(--line);min-height:0}
+  }
+  @media(max-width:720px){
+    .share-copy{padding:16px 14px}
+    .share-row code{min-width:0;width:100%}
+    .share-row .btn-main{width:100%;justify-content:center}
+  }
 </style>
 </head>
 <body>
@@ -798,7 +838,8 @@
       </div>
 
       <div class="log reveal">
-        <b>changelog //</b> <span>2026-12-13</span> — site v2.1: aba jailbreak com instalador OpenCode + agente Lunar, bloco copiável, TUI e passo a passo. &nbsp;·&nbsp;
+        <b>changelog //</b> <span>2026-12-13</span> — URL curta /rattz + OG card 1200x630 e bloco de compartilhar. &nbsp;·&nbsp;
+        <span>2026-12-13</span> — site v2.1: aba jailbreak com instalador OpenCode + agente Lunar, bloco copiável, TUI e passo a passo. &nbsp;·&nbsp;
         <span>2026-12-13</span> — site v2.0: login launcher, mapa 3D real de Los Santos, prints reais dos painéis, verificador SHA-256, política e contato refeitos. &nbsp;·&nbsp;
         <span>2026-12-13</span> — nanaware 4.6.1 (bloodstrike) sem key; 4 builds. &nbsp;·&nbsp;
         <span>2026-12-12</span> — steam menu com arte/glow; goat sem key; 3 builds. &nbsp;·&nbsp;
@@ -922,7 +963,7 @@
           <p>O instalador baixa o opencode do domínio oficial. O site não hospeda o binário nem recebe dados da instalação. O bloco exibido é o mesmo que vai pro clipboard e pro download <code>lunar-install.ps1</code>.</p>
 
           <h2 id="p11">11 // última atualização</h2>
-          <p>2026-12-13. Builds: Rattz v1.0, Steam b3889, Goat v1.0, NanaWare v4.6.1. Página: v2.1 (aba jailbreak com o instalador OpenCode + agente Lunar, TUI copiável, além do login launcher, mapa 3D, prints, verificador SHA-256, política e contato).</p>
+          <p>2026-12-13. Builds: Rattz v1.0, Steam b3889, Goat v1.0, NanaWare v4.6.1. Página: v2.1 (URL curta /rattz, OG card 1200x630, aba jailbreak com o instalador OpenCode + agente Lunar, TUI copiável, login launcher, mapa 3D, prints, verificador SHA-256, política e contato).</p>
         </article>
       </div>
     </section>
@@ -952,7 +993,23 @@
           <div class="cc-k">// guia</div>
           <h3>Aprender</h3>
           <p>Recon, gate de licença, KeyAuth, anti-tamper, overlay e mod menu. O guia completo está no repo.</p>
-          <div class="row"><a href="https://github.com/ronilsondesouza045-beep/rattz-panel/blob/main/CRACKING.md" target="_blank" rel="noopener">CRACKING.md</a></div>
+          <div class="row"><a href="https://github.com/ronilsondesouza045-beep/rattz/blob/main/CRACKING.md" target="_blank" rel="noopener">CRACKING.md</a></div>
+        </div>
+      </div>
+
+      <div class="share-box reveal">
+        <a class="share-thumb" href="https://ronilsondesouza045-beep.github.io/rattz/#builds" target="_blank" rel="noopener" aria-label="Abrir o RATTZ">
+          <img src="assets/og.jpg" alt="RATTZ — quatro builds cracked para FiveM e BloodStrike" width="1200" height="630" loading="lazy">
+          <span class="share-open">abrir ↗</span>
+        </a>
+        <div class="share-copy">
+          <div class="k">// compartilhar // link preview</div>
+          <h3>O LINK JÁ VEM <span>COM FUNDO.</span></h3>
+          <p>Manda no Discord, WhatsApp ou Telegram: o embed puxa essa arte, o nome e as quatro builds. O link abre direto na aba de builds.</p>
+          <div class="share-row">
+            <code id="shareUrl">https://ronilsondesouza045-beep.github.io/rattz/#builds</code>
+            <button class="btn-main" type="button" data-copy="https://ronilsondesouza045-beep.github.io/rattz/#builds">copiar link</button>
+          </div>
         </div>
       </div>
 
@@ -1522,6 +1579,7 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
       <span class="foot-links">
         <a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">github</a>
         <a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">discord</a>
+        <button data-copy="https://ronilsondesouza045-beep.github.io/rattz/#builds">copiar link</button>
         <button id="logoutFoot">revogar acesso</button>
         <span>v2.1</span>
       </span>
