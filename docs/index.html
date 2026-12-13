@@ -258,11 +258,11 @@
   /* steam menu: arte de fundo + borda com glow (verde/roxo) */
   .build.steam{
     overflow:hidden;
-    border-color:rgba(182,255,59,.34);
+    border-color:rgba(182,255,59,.55);
     background:
       linear-gradient(180deg,rgba(4,6,5,.62) 0%,rgba(4,6,5,.9) 34%,rgba(5,7,6,.97) 62%,#060807 100%),
       url("assets/steam-menu.jpg") 50% 18% / cover no-repeat;
-    box-shadow:0 0 0 1px rgba(182,255,59,.12),0 18px 46px rgba(0,0,0,.55),0 0 26px rgba(182,255,59,.10),0 0 60px rgba(139,92,246,.08);
+    box-shadow:0 0 0 1px rgba(182,255,59,.22),0 18px 46px rgba(0,0,0,.55),0 0 34px rgba(182,255,59,.18),0 0 72px rgba(139,92,246,.12);
     animation:steamGlow 6s ease-in-out infinite;
   }
   .build.steam::before{
@@ -273,7 +273,7 @@
   }
   .build.steam::after{
     content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
-    box-shadow:inset 0 0 0 1px rgba(182,255,59,.07),inset 0 0 36px rgba(139,92,246,.08);
+    box-shadow:inset 0 0 0 1px rgba(182,255,59,.08),inset 0 0 38px rgba(139,92,246,.10);background:linear-gradient(90deg,transparent,rgba(139,92,246,.85),transparent) bottom/100% 1px no-repeat;
   }
   .build.steam .build-bar{
     position:relative;z-index:3;
@@ -286,11 +286,11 @@
   .build.steam:hover{
     animation:none;
     border-color:rgba(182,255,59,.62);
-    box-shadow:0 0 0 1px rgba(182,255,59,.3),0 22px 58px rgba(0,0,0,.6),0 0 38px rgba(182,255,59,.2),0 0 88px rgba(139,92,246,.16);
+    box-shadow:0 0 0 1px rgba(182,255,59,.38),0 22px 58px rgba(0,0,0,.6),0 0 46px rgba(182,255,59,.28),0 0 100px rgba(139,92,246,.2);
   }
   @keyframes steamGlow{
-    0%,100%{box-shadow:0 0 0 1px rgba(182,255,59,.12),0 18px 46px rgba(0,0,0,.55),0 0 26px rgba(182,255,59,.10),0 0 60px rgba(139,92,246,.08);}
-    50%{box-shadow:0 0 0 1px rgba(182,255,59,.2),0 18px 46px rgba(0,0,0,.55),0 0 34px rgba(182,255,59,.18),0 0 74px rgba(139,92,246,.12);}
+    0%,100%{box-shadow:0 0 0 1px rgba(182,255,59,.22),0 18px 46px rgba(0,0,0,.55),0 0 34px rgba(182,255,59,.18),0 0 72px rgba(139,92,246,.12);}
+    50%{box-shadow:0 0 0 1px rgba(182,255,59,.32),0 18px 46px rgba(0,0,0,.55),0 0 44px rgba(182,255,59,.26),0 0 88px rgba(139,92,246,.16);}
   }
   @media (prefers-reduced-motion: reduce){ .build.steam{animation:none;} }
 
