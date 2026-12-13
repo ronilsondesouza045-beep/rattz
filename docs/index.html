@@ -4,456 +4,518 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RATTZ // builds cracked — FiveM + BloodStrike sem key</title>
-<meta name="description" content="Quatro builds sem key: Rattz Panel, Steam Menu e Goat (FiveM) e NanaWare 4.6.1 (BloodStrike). Hash SHA-256 público e política. Guia de cracked/mod menu. Discord: roni_ofc.">
+<meta name="description" content="Quatro builds sem key: Rattz Panel, Steam Menu e Goat (FiveM) e NanaWare 4.6.1 (BloodStrike). Prints reais, hash SHA-256, verificador e política.">
 <meta property="og:title" content="RATTZ // builds cracked — FiveM + BloodStrike">
-<meta property="og:description" content="Rattz Panel, Steam Menu, Goat e NanaWare 4.6.1 sem key. Hash na página. Guia de cracked/mod menu. Discord: roni_ofc.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23050706'/%3E%3Cpath d='M5 5h14v3H8v3h8v3H8v5H5V5Z' fill='%23b6ff3b'/%3E%3C/svg%3E">
+<meta property="og:description" content="Rattz Panel, Steam Menu, Goat e NanaWare 4.6.1 sem key. Prints reais dos painéis, hash público e verificador SHA-256.">
+<meta property="og:image" content="https://ronilsondesouza045-beep.github.io/rattz-panel/assets/bg/login.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050706'/%3E%3Cpath d='M7 6h12c5 0 8 3 8 8s-3 8-8 8h-3l-5 5H7l5-6H7V6Zm6 5v6h6c2 0 3-1 3-3s-1-3-3-3h-6Z' fill='%23b6ff3b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  @font-face{font-family:'Pricedown';src:url('assets/fonts/pricedown.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+
   :root{
-    --bg:#050706;
-    --bg2:#070a08;
-    --panel:#090d0a;
-    --panel2:#0c110d;
-    --line:#1a241d;
-    --line2:#2a3a2f;
-    --txt:#d8e0da;
-    --dim:#738078;
-    --dim2:#4d5a52;
+    --bg:#040605;
+    --bg2:#060907;
+    --panel:#080d09;
+    --panel2:#0b120c;
+    --line:#18251c;
+    --line2:#2a3d2e;
+    --txt:#e4ebe6;
+    --dim:#8b998f;
+    --dim2:#59685e;
     --acc:#b6ff3b;
-    --acc2:#d4ff8a;
-    --red:#ff4d4d;
-    --yellow:#ffcf5c;
+    --acc2:#d7ff96;
+    --purple:#8b5cf6;
+    --amber:#ffb340;
+    --red:#ff5d5d;
+    --head:'Chakra Petch',ui-sans-serif,system-ui,sans-serif;
+    --body:'Inter',ui-sans-serif,system-ui,sans-serif;
     --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+    --display:'Pricedown','Chakra Petch',sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--txt);
-    font-family:var(--mono);
-    font-size:13px;
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);
-    opacity:.35;
-  }
-  body::after{
-    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(700px 420px at 50% -12%,rgba(182,255,59,.08),transparent 65%),
-      linear-gradient(rgba(182,255,59,.035) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(182,255,59,.035) 1px,transparent 1px);
-    background-size:auto,52px 52px,52px 52px;
-    mask-image:linear-gradient(#000 0,#000 55%,transparent 100%);
-  }
+  body{background:var(--bg);color:var(--txt);font-family:var(--body);font-size:14px;line-height:1.6;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px);opacity:.5}
+  body::after{content:"";position:fixed;inset:0;z-index:89;pointer-events:none;background:radial-gradient(900px 520px at 50% -10%,rgba(182,255,59,.05),transparent 65%);}
   ::selection{background:var(--acc);color:#071005}
   a{color:var(--acc);text-decoration:none}
   a:hover{color:var(--acc2)}
-  code,kbd{font-family:var(--mono)}
-  .wrap{width:min(1080px,92%);margin-inline:auto;position:relative;z-index:2}
+  button{font:inherit}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1180px,92%);margin-inline:auto;position:relative;z-index:2}
   .hidden{display:none!important}
+  .mono{font-family:var(--mono)}
+  .k{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2)}
 
-  /* ---------- gate ---------- */
-  .gate{
-    position:fixed;inset:0;z-index:100;background:#040605;
-    display:flex;align-items:center;justify-content:center;
-    padding:28px 18px;overflow-y:auto;
-  }
-  @media(max-width:760px){ .gate{align-items:flex-start;padding:16px 12px} }
+  /* ===================== GATE / LOGIN ===================== */
+  .gate{position:fixed;inset:0;z-index:120;background:#040605;overflow:hidden;display:block}
   .gate.gone{display:none}
-  .gate::before{
-    content:"";position:fixed;inset:0;pointer-events:none;
-    background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);
-    opacity:.3;
-  }
-  .gate-box{
-    width:min(820px,100%);border:1px solid var(--line2);background:var(--bg2);
-    box-shadow:0 0 0 1px #000 inset,0 24px 80px rgba(0,0,0,.6);position:relative;z-index:2;
-  }
-  .gate-bar{
-    display:flex;justify-content:space-between;align-items:center;gap:12px;
-    padding:9px 14px;border-bottom:1px solid var(--line);
-    font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
-    background:rgba(255,255,255,.015);
-  }
-  .gate-bar b{color:var(--red);font-weight:600}
-  .gate-body{padding:26px 26px 22px}
-  .gate-kicker{color:var(--red);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
-  .gate h1{
-    font-size:clamp(24px,4vw,36px);line-height:1.05;text-transform:uppercase;
-    letter-spacing:-.02em;margin:8px 0 12px;font-weight:700;
-  }
-  .gate h1 span{color:var(--acc)}
-  .gate p{font-size:12.5px;color:#a9b6ae;line-height:1.7;max-width:660px}
-  .gate-rules{list-style:none;margin:16px 0 14px;border-top:1px solid var(--line)}
-  .gate-rules li{
-    border-bottom:1px solid var(--line);padding:8px 0;font-size:11.5px;color:var(--dim);
-    display:flex;gap:8px;align-items:baseline;
-  }
-  .gate-rules li::before{content:"[ ]";color:var(--red);font-size:10px;flex:none}
-  .gate-rules li b{color:var(--txt);font-weight:600}
-  .gate details{border:1px solid var(--line);background:#060807;margin:12px 0}
-  .gate summary{
-    cursor:pointer;list-style:none;padding:9px 12px;font-size:10.5px;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--acc);
-  }
-  .gate summary::-webkit-details-marker{display:none}
-  .gate summary::before{content:"+ ";color:var(--dim)}
-  .gate details[open] summary::before{content:"- "}
-  .gate .policy-mini{
-    max-height:230px;overflow:auto;padding:0 14px 14px;font-size:11px;color:var(--dim);
-    border-top:1px solid var(--line);padding-top:10px;
-  }
-  .gate .policy-mini h2{font-size:11px;color:var(--acc);margin:12px 0 4px;letter-spacing:.06em}
-  .gate .policy-mini h2:first-child{margin-top:0}
-  .gate .policy-mini p,.gate .policy-mini li{font-size:11px;line-height:1.6;color:var(--dim)}
-  .gate .policy-mini ul{margin-left:16px}
-  .gate-accept{
-    display:flex;gap:9px;align-items:flex-start;margin:16px 0 14px;
-    font-size:11.5px;color:#a9b6ae;cursor:pointer;user-select:none;
-  }
-  .gate-accept input{accent-color:var(--acc);width:14px;height:14px;margin-top:2px;flex:none;cursor:pointer}
-  .gate-actions{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
-  .gate-enter{
-    flex:1;min-width:220px;padding:13px 16px;border:1px solid var(--acc);
-    background:var(--acc);color:#071005;font:inherit;font-weight:700;font-size:12px;
-    letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
-  }
-  .gate-enter:hover{background:var(--acc2)}
-  .gate-enter:disabled{opacity:.28;cursor:not-allowed}
-  .gate-note{font-size:9.5px;color:var(--dim2);letter-spacing:.05em;margin-top:10px}
+  .gate-bg{position:absolute;inset:-2%;background:url('assets/bg/login.jpg') center/cover no-repeat;filter:saturate(.85) contrast(1.02);animation:gateZoom 34s ease-in-out infinite alternate}
+  .gate-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,4,.9) 0%,rgba(3,5,4,.52) 46%,rgba(3,5,4,.82) 100%),linear-gradient(180deg,rgba(3,5,4,.12),rgba(3,5,4,.86))}
+  .gate-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(182,255,59,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(182,255,59,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(#000 0,#000 45%,transparent 85%)}
+  .gate-bar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:18px min(5vw,54px);border-bottom:1px solid rgba(182,255,59,.14);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+  .gate-bar b{color:var(--txt);font-weight:500}
+  .gate-live{display:inline-flex;align-items:center;gap:7px;color:var(--acc)}
+  .gate-live i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 9px var(--acc);animation:blink 2.2s infinite}
+  .gate-inner{position:relative;z-index:3;width:min(1120px,92%);margin:0 auto;min-height:calc(100vh - 53px);display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;padding:46px 0}
+  .brand-xl{font-family:var(--display);font-size:clamp(38px,5vw,64px);line-height:.9;letter-spacing:.02em;color:var(--txt);text-shadow:0 0 40px rgba(182,255,59,.18)}
+  .brand-xl span{color:var(--acc)}
+  .gate-side-kicker{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim2)}
+  .gate-side h1{margin-top:30px;font-family:var(--head);font-weight:700;font-size:clamp(34px,4.4vw,62px);line-height:.98;letter-spacing:-.03em;text-transform:uppercase}
+  .gate-side h1 em{font-style:normal;color:var(--acc)}
+  .gate-side-text{margin-top:18px;max-width:480px;color:#a5b2a9;font-size:13.5px;line-height:1.75}
+  .gate-side-list{list-style:none;margin-top:24px;border-top:1px solid rgba(182,255,59,.14);max-width:480px}
+  .gate-side-list li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--dim)}
+  .gate-side-list li::before{content:"//";color:var(--acc);font-size:9px}
+  .gate-side-list b{color:var(--txt);font-weight:500}
+  .gate-side-foot{margin-top:28px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim2);text-transform:uppercase}
+  .gate-card{background:linear-gradient(180deg,rgba(7,12,8,.93),rgba(4,7,5,.97));border:1px solid rgba(182,255,59,.22);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 50px rgba(182,255,59,.06);position:relative}
+  .gate-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),var(--purple),transparent);opacity:.75}
+  .gate-card-top{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+  .gate-card-top b{color:var(--acc);font-weight:500}
+  .gate-card-body{padding:26px 24px 22px}
+  .gate-card-head h2{margin-top:6px;font-family:var(--head);font-size:34px;line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+  .gate-card-head p{margin-top:8px;color:var(--dim);font-size:12px;line-height:1.6}
+  .field{display:block;margin-top:16px}
+  .field>span{display:block;margin-bottom:6px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+  .field-in{display:flex;align-items:center;border:1px solid var(--line2);background:#050806;transition:border-color .15s,box-shadow .15s}
+  .field-in:focus-within{border-color:rgba(182,255,59,.6);box-shadow:0 0 0 1px rgba(182,255,59,.18),0 0 22px rgba(182,255,59,.06)}
+  .field input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--txt);font-family:var(--mono);font-size:12.5px;padding:11px 12px;letter-spacing:.03em}
+  .field input::placeholder{color:#43524a}
+  .field button{background:none;border:0;color:var(--dim2);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:0 12px;cursor:pointer}
+  .field button:hover{color:var(--acc)}
+  .gate-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .check{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:var(--dim);cursor:pointer;user-select:none}
+  .check input{accent-color:var(--acc);width:14px;height:14px;margin-top:2px;flex:none;cursor:pointer}
+  .check a{color:var(--acc2);border-bottom:1px solid rgba(182,255,59,.3)}
+  .mini{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--dim2)}
+  .mini:hover{color:var(--acc)}
+  .check-policy{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .btn-login{width:100%;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border:1px solid var(--acc);background:var(--acc);color:#071005;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .btn-login:hover{background:var(--acc2)}
+  .btn-login svg{width:16px;height:16px}
+  .gate-alt{display:flex;align-items:center;gap:12px;margin-top:16px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--dim2);flex-wrap:wrap}
+  .gate-alt span{color:var(--dim2)}
+  .gate-alt a{color:var(--dim)}
+  .gate-alt a:hover{color:var(--acc)}
+  .gate-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;line-height:1.7;color:var(--dim2);text-transform:uppercase}
   .gate-note b{color:var(--dim)}
+  @keyframes gateZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 
-  /* ---------- top ---------- */
+  /* ===================== APP / HEADER ===================== */
   #app[hidden]{display:none}
-  .top{
-    position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);
-    background:rgba(5,7,6,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  }
-  .top-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:58px}
-  .brand{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
-  .brand b{font-size:18px;letter-spacing:.1em;font-weight:700;color:var(--txt)}
+  .top{position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line);background:rgba(4,6,5,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .top.scrolled{box-shadow:0 10px 40px rgba(0,0,0,.45)}
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:62px}
+  .brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+  .brand b{font-family:var(--display);font-size:26px;line-height:1;letter-spacing:.02em;color:var(--txt);font-weight:400}
   .brand b i{font-style:normal;color:var(--acc)}
-  .brand span{font-size:9.5px;letter-spacing:.18em;color:var(--dim2);text-transform:uppercase}
+  .brand span{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--dim2);text-transform:uppercase}
   .tabs{display:flex;gap:2px}
-  .tab{
-    background:transparent;border:1px solid transparent;color:var(--dim);
-    font:inherit;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-    padding:8px 13px;cursor:pointer;white-space:nowrap;
-  }
+  .tab{background:transparent;border:1px solid transparent;color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;padding:8px 13px;cursor:pointer;white-space:nowrap}
   .tab:hover{color:var(--txt)}
   .tab.active{color:var(--txt);border-color:var(--line2);background:var(--panel)}
-  .tab .n{
-    display:inline-block;margin-left:7px;padding:0 5px;border:1px solid var(--line2);
-    color:var(--acc);font-size:9px;line-height:15px;vertical-align:1px;
-  }
-  .top-status{display:flex;align-items:center;gap:8px;font-size:9.5px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 9px var(--acc);animation:blink 2.2s infinite}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-  .revoke{background:none;border:0;color:var(--dim2);font:inherit;font-size:9.5px;letter-spacing:.1em;cursor:pointer;text-transform:uppercase}
-  .revoke:hover{color:var(--red)}
+  .tab .n{display:inline-block;margin-left:7px;padding:0 5px;border:1px solid var(--line2);color:var(--acc);font-size:8.5px;line-height:15px;vertical-align:1px}
+  .top-right{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .online{display:inline-flex;align-items:center;gap:7px;color:var(--dim)}
+  .online i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 9px var(--acc)}
+  .user{display:flex;align-items:center;gap:8px;padding:4px 9px 4px 4px;border:1px solid var(--line2);color:var(--txt)}
+  .user b{width:22px;height:22px;display:grid;place-items:center;background:rgba(182,255,59,.12);border:1px solid rgba(182,255,59,.35);color:var(--acc);font-family:var(--head);font-size:11px}
+  .logout{background:none;border:0;color:var(--dim2);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+  .logout:hover{color:var(--red)}
 
-  /* ---------- tabs / brief ---------- */
-  .tab-panel{display:none}
-  .tab-panel.active{display:block}
-  .brief{padding:44px 0 24px;border-bottom:1px solid var(--line)}
-  .kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim2)}
-  .brief h1{
-    font-size:clamp(30px,5.2vw,56px);line-height:1;letter-spacing:-.03em;
-    text-transform:uppercase;margin:12px 0 14px;font-weight:700;
-  }
-  .brief h1 em{font-style:normal;color:var(--acc)}
-  .brief p{color:#9fada5;font-size:13px;max-width:640px}
-  .brief p b{color:var(--txt);font-weight:600}
-  .term{
-    margin-top:22px;border:1px solid var(--line);background:#060907;
-    padding:12px 15px;font-size:11.5px;line-height:1.8;color:var(--acc2);
-    max-width:620px;
-  }
-  .term .p{color:var(--dim)}
-  .term .c{color:var(--dim2)}
-  .strip{
-    display:grid;grid-template-columns:repeat(4,1fr);
-    border:1px solid var(--line);border-top:0;background:var(--panel);
-  }
-  .strip div{
-    padding:10px 13px;border-right:1px solid var(--line);
-    font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
-  }
-  .strip div:last-child{border-right:0}
-  .strip b{display:block;margin-top:3px;color:var(--txt);font-size:11.5px;letter-spacing:.04em;text-transform:none;font-weight:600}
-  .strip b.ok{color:var(--acc)}
-  .strip b.warn{color:var(--yellow)}
+  /* ===================== HERO ===================== */
+  .panel{display:none}
+  .panel.active{display:block}
+  .hero{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:center;padding:54px 0 42px;min-height:620px}
+  .hero-bg{position:absolute;inset:-20px -60px auto -60px;height:108%;background:url('assets/bg/hero.jpg') center 20%/cover no-repeat;opacity:.16;filter:saturate(.8) contrast(1.05);mask-image:linear-gradient(#000 0,#000 55%,transparent 92%)}
+  .hero-copy{position:relative;z-index:2}
+  .hero h1{margin-top:14px;font-family:var(--head);font-weight:700;font-size:clamp(42px,5.6vw,82px);line-height:.92;letter-spacing:-.035em;text-transform:uppercase}
+  .hero h1 span{color:var(--acc)}
+  .hero h1 em{font-style:normal;color:var(--purple)}
+  .hero p{margin-top:20px;max-width:560px;color:#a5b2a9;font-size:13.5px;line-height:1.75}
+  .hero p b{color:var(--txt);font-weight:600}
+  .hero-actions{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .btn-main{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;background:var(--acc);border:1px solid var(--acc);color:#071005;font-family:var(--head);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+  .btn-main:hover{background:var(--acc2);color:#071005}
+  .btn-main svg{width:15px;height:15px}
+  .btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid var(--line2);color:var(--txt);font-family:var(--head);font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(8,13,9,.55)}
+  .btn-ghost:hover{border-color:var(--acc);color:var(--acc)}
+  .hero-meta{display:flex;gap:22px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .hero-meta span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2)}
+  .hero-meta b{display:block;margin-top:3px;font-family:var(--head);font-size:19px;font-weight:600;color:var(--txt);letter-spacing:0}
+  .hero-map{position:relative;z-index:2;display:flex;justify-content:center}
+  .map-shell{width:100%;max-width:560px;border:1px solid rgba(182,255,59,.26);background:linear-gradient(180deg,rgba(8,13,9,.9),rgba(4,7,5,.96));box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 40px rgba(182,255,59,.08);position:relative}
+  .map-shell::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),var(--purple),transparent);opacity:.8}
+  .map-head,.map-foot{display:flex;justify-content:space-between;gap:10px;padding:10px 13px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2)}
+  .map-head{border-bottom:1px solid var(--line)}
+  .map-foot{border-top:1px solid var(--line)}
+  .map-status{color:var(--acc);display:inline-flex;align-items:center;gap:6px}
+  .map-status i{width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:blink 2.4s infinite}
+  .map-scene{height:392px;position:relative;overflow:hidden;background:#040706}
+  .map-plane{position:absolute;inset:-14% -18%;background:url('assets/bg/map.jpg') center 55%/cover no-repeat;transform:rotateX(calc(48deg + var(--rx,0deg))) rotateZ(calc(-12deg + var(--ry,0deg))) scale(1.02);transform-origin:50% 62%;transition:transform .18s ease-out;border:1px solid rgba(182,255,59,.2);box-shadow:inset 0 0 110px rgba(0,0,0,.8),0 0 60px rgba(182,255,59,.1)}
+  .map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(182,255,59,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(182,255,59,.09) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(#000 10%,transparent 78%);pointer-events:none}
+  .map-sweep{position:absolute;width:150%;height:150%;left:-25%;top:-25%;background:conic-gradient(from 0deg,transparent 0 302deg,rgba(182,255,59,.16) 338deg,transparent 360deg);animation:sweep 9s linear infinite;mix-blend-mode:screen;pointer-events:none}
+  .marker{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;padding:3px 7px;background:rgba(3,6,4,.82);border:1px solid rgba(182,255,59,.35);font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--txt);white-space:nowrap;box-shadow:0 0 16px rgba(0,0,0,.6)}
+  .marker i{width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+  .marker.m2 i{background:var(--purple);box-shadow:0 0 8px var(--purple)}
+  .marker.m3 i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+  .marker.m4 i{background:var(--red);box-shadow:0 0 8px var(--red)}
+  .marker.m1{left:50%;top:63%}.marker.m2{left:43%;top:46%}.marker.m3{left:39%;top:81%}.marker.m4{left:71%;top:33%}
+  .map-badge{position:absolute;right:-14px;bottom:34px;padding:7px 11px;background:#050806;border:1px solid rgba(182,255,59,.4);color:var(--acc);font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 24px rgba(182,255,59,.12)}
+  @keyframes sweep{to{transform:rotate(360deg)}}
 
-  /* ---------- builds ---------- */
-  .builds{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 0 0}
-  .build{
-    border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),#060807);
-    display:flex;flex-direction:column;position:relative;
-  }
-  .build::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:var(--acc);opacity:.35}
-  .build-bar{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:9px 13px;border-bottom:1px solid var(--line);
-    font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim2);
-  }
-  .build-bar .st{color:var(--acc);display:inline-flex;align-items:center;gap:6px}
-  .build-bar .st::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 6px var(--acc)}
-  .build-body{padding:17px 15px 15px;display:flex;flex-direction:column;flex:1}
-  .build h2{font-size:25px;line-height:1;letter-spacing:.02em;text-transform:uppercase;font-weight:700;margin-bottom:5px}
-  .build h2 span{color:var(--acc)}
-  .build .sub{color:var(--dim);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
-  .specs{margin:15px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .specs div{display:flex;justify-content:space-between;gap:12px;padding:6.5px 0;border-bottom:1px dashed rgba(255,255,255,.05);font-size:11.5px}
+  /* ===================== STATS ===================== */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--panel);margin-top:4px}
+  .stats div{padding:12px 14px;border-right:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;margin-top:3px;color:var(--txt);font-family:var(--head);font-size:15px;font-weight:600;letter-spacing:.01em;text-transform:none}
+  .stats b.ok{color:var(--acc)}.stats b.warn{color:var(--amber)}
+
+  /* ===================== BUILDS ===================== */
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:44px 0 18px;flex-wrap:wrap}
+  .section-head h2{font-family:var(--head);font-size:clamp(26px,3.4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+  .section-head h2 span{color:var(--acc)}
+  .section-head p{max-width:520px;color:var(--dim);font-size:12px;font-family:var(--mono);letter-spacing:.02em}
+  .builds{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .build{position:relative;display:flex;flex-direction:column;border:1px solid var(--line2);overflow:hidden;background:#070b08;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .build::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.85;z-index:4}
+  .build::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02),inset 0 0 70px rgba(0,0,0,.35)}
+  .build-art{position:relative;height:214px;flex:none;background:var(--art) var(--pos,50% 20%)/cover no-repeat}
+  .build-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,5,.02) 0%,rgba(4,6,5,.28) 44%,rgba(5,8,6,.82) 78%,#070b08 100%)}
+  .build-bar{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;gap:10px;padding:9px 13px;border-bottom:1px solid rgba(182,255,59,.16);background:linear-gradient(180deg,rgba(4,6,5,.86),rgba(4,6,5,.52));backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim2)}
+  .build-bar .st{color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+  .build-bar .st::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+  .build-body{position:relative;z-index:3;display:flex;flex-direction:column;flex:1;padding:18px 16px 16px;margin-top:-52px}
+  .build h3{font-family:var(--head);font-size:30px;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+  .build h3 span{color:var(--accent)}
+  .build .sub{margin-top:5px;font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#aebbb2;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+  .specs{margin:16px 0 14px;border-top:1px solid rgba(182,255,59,.14);border-bottom:1px solid rgba(255,255,255,.06)}
+  .specs div{display:flex;justify-content:space-between;gap:12px;padding:6.5px 0;border-bottom:1px dashed rgba(255,255,255,.05);font-family:var(--mono);font-size:10.5px}
   .specs div:last-child{border-bottom:0}
-  .specs span{color:var(--dim2);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;flex:none}
+  .specs span{color:var(--dim2);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;flex:none}
   .specs b{font-weight:500;color:var(--txt);text-align:right}
-  .build .desc{font-size:11.5px;color:#9fada5;line-height:1.65;margin-bottom:13px}
-  .build .desc b{color:var(--txt);font-weight:600}
-  .list{list-style:none;display:grid;gap:4px;margin:0 0 13px;font-size:11px;color:var(--dim)}
-  .list li::before{content:"+ ";color:var(--acc)}
-  .list b{color:#c4d0c9;font-weight:500}
-  .note{
-    border-left:2px solid var(--acc);background:rgba(182,255,59,.045);
-    padding:7px 10px;font-size:10.5px;line-height:1.6;color:#a9b6ae;margin-bottom:12px;
-  }
-  .note b{color:var(--acc2);font-weight:600}
-  .hash{
-    display:flex;align-items:center;gap:8px;border:1px solid var(--line);
-    background:#050706;padding:7px 8px;font-size:9px;line-height:1.5;color:var(--dim2);
-    margin-bottom:10px;
-  }
-  .hash code{flex:1;word-break:break-all;color:#8fa78f;font-size:9px}
-  .copy{
-    border:1px solid var(--line2);background:transparent;color:var(--acc);
-    font:inherit;font-size:8.5px;letter-spacing:.1em;padding:2px 6px;cursor:pointer;flex:none;
-  }
+  .desc{font-size:12px;color:#a8b5ac;line-height:1.7;margin-bottom:13px}
+  .desc b{color:var(--txt);font-weight:600}
+  .list{list-style:none;display:grid;gap:5px;margin:0 0 13px;font-family:var(--mono);font-size:10px;color:var(--dim)}
+  .list li::before{content:"+ ";color:var(--accent)}
+  .list b{color:#cfdad2;font-weight:500}
+  .note{border-left:2px solid var(--accent);background:rgba(182,255,59,.04);padding:8px 10px;font-size:10.5px;line-height:1.65;color:#a9b6ae;margin-bottom:13px}
+  .note b{color:var(--accent);font-weight:600}
+  .note.warn{border-left-color:var(--red);background:rgba(255,93,93,.05)}
+  .note.warn b{color:#ff9a9a}
+  .hash{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(4,7,5,.75);padding:7px 8px;font-family:var(--mono);font-size:8.5px;line-height:1.5;color:var(--dim2);margin-bottom:11px}
+  .hash code{flex:1;word-break:break-all;color:#93a995;font-size:8.5px}
+  .copy{border:1px solid var(--line2);background:transparent;color:var(--acc);font-family:var(--mono);font-size:8px;letter-spacing:.1em;padding:2px 6px;cursor:pointer;flex:none}
   .copy:hover{background:rgba(182,255,59,.08)}
-  .btn{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:12px 13px;border:1px solid var(--acc);background:var(--acc);color:#071005;
-    font:inherit;font-weight:700;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
-    cursor:pointer;margin-top:auto;
-  }
-  .btn:hover{background:var(--acc2);color:#071005}
-  .btn svg{width:14px;height:14px;flex:none}
-  .btn .sz{font-weight:500;font-size:9.5px;opacity:.65;letter-spacing:.05em}
-  .build-foot{font-size:9px;color:var(--dim2);letter-spacing:.06em;margin-top:8px;text-transform:uppercase}
-  .quick{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-top:0;background:var(--panel)}
-  .quick div{padding:13px;border-right:1px solid var(--line);font-size:10.5px;color:var(--dim);line-height:1.6}
-  .quick div:last-child{border-right:0}
-  .quick b{display:block;color:var(--acc);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
-  .changelog{
-    border:1px solid var(--line);border-top:0;padding:10px 13px;font-size:9.5px;
-    color:var(--dim2);letter-spacing:.05em;background:#060807;
-  }
-  .changelog b{color:var(--dim);font-weight:500}
+  .btn-dl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 13px;border:1px solid var(--acc);background:var(--acc);color:#071005;font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.13em;text-transform:uppercase;margin-top:auto}
+  .btn-dl:hover{background:var(--acc2);color:#071005}
+  .btn-dl svg{width:14px;height:14px;flex:none}
+  .btn-dl .sz{font-family:var(--mono);font-weight:500;font-size:9px;opacity:.65;letter-spacing:.05em}
+  .build-foot{font-family:var(--mono);font-size:8px;color:var(--dim2);letter-spacing:.06em;margin-top:8px;text-transform:uppercase}
+  .build.rattz{--art:url('assets/panels/rattz.jpg');--accent:#b6ff3b;--pos:50% 25%}
+  .build.steam{--art:url('assets/panels/steam.jpg');--accent:#a78bfa;--pos:50% 30%}
+  .build.goat{--art:url('assets/panels/goat.jpg');--accent:#ffb340;--pos:50% 35%}
+  .build.nana{--art:url('assets/panels/nanaware.jpg');--accent:#ff5d5d;--pos:50% 30%}
 
-  /* steam menu: arte de fundo + borda com glow (verde/roxo) */
-  .build.steam{
-    overflow:hidden;
-    border-color:rgba(182,255,59,.55);
-    background:
-      linear-gradient(180deg,rgba(4,6,5,.62) 0%,rgba(4,6,5,.9) 34%,rgba(5,7,6,.97) 62%,#060807 100%),
-      url("assets/steam-menu.jpg") 50% 18% / cover no-repeat;
-    box-shadow:0 0 0 1px rgba(182,255,59,.22),0 18px 46px rgba(0,0,0,.55),0 0 34px rgba(182,255,59,.18),0 0 72px rgba(139,92,246,.12);
-    animation:steamGlow 6s ease-in-out infinite;
-  }
-  .build.steam::before{
-    content:"";position:absolute;inset:0 0 auto 0;height:2px;z-index:2;
-    background:linear-gradient(90deg,transparent,rgba(182,255,59,.9) 38%,rgba(139,92,246,.9) 72%,transparent);
-    filter:drop-shadow(0 0 6px rgba(182,255,59,.55));
-    opacity:.95;
-  }
-  .build.steam::after{
-    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
-    box-shadow:inset 0 0 0 1px rgba(182,255,59,.08),inset 0 0 38px rgba(139,92,246,.10);background:linear-gradient(90deg,transparent,rgba(139,92,246,.85),transparent) bottom/100% 1px no-repeat;
-  }
-  .build.steam .build-bar{
-    position:relative;z-index:3;
-    background:linear-gradient(180deg,rgba(4,6,5,.82),rgba(4,6,5,.5));
-    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-    border-bottom-color:rgba(182,255,59,.2);
-  }
-  .build.steam .build-body{position:relative;z-index:3;}
-  .build.steam h2,.build.steam .sub{text-shadow:0 2px 14px rgba(0,0,0,.85);}
-  .build.steam:hover{
-    animation:none;
-    border-color:rgba(182,255,59,.62);
-    box-shadow:0 0 0 1px rgba(182,255,59,.38),0 22px 58px rgba(0,0,0,.6),0 0 46px rgba(182,255,59,.28),0 0 100px rgba(139,92,246,.2);
-  }
-  @keyframes steamGlow{
-    0%,100%{box-shadow:0 0 0 1px rgba(182,255,59,.22),0 18px 46px rgba(0,0,0,.55),0 0 34px rgba(182,255,59,.18),0 0 72px rgba(139,92,246,.12);}
-    50%{box-shadow:0 0 0 1px rgba(182,255,59,.32),0 18px 46px rgba(0,0,0,.55),0 0 44px rgba(182,255,59,.26),0 0 88px rgba(139,92,246,.16);}
-  }
-  @media (prefers-reduced-motion: reduce){ .build.steam{animation:none;} }
+  /* ===================== HOW / LOG ===================== */
+  .how{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top:0;background:var(--panel)}
+  .how div{padding:16px 14px;border-right:1px solid var(--line);font-size:11px;color:var(--dim);line-height:1.65}
+  .how div:last-child{border-right:0}
+  .how b{display:block;color:var(--acc);font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}
+  .how code{font-family:var(--mono);font-size:10px;color:var(--acc2)}
+  .log{border:1px solid var(--line);border-top:0;padding:11px 14px;font-family:var(--mono);font-size:9px;letter-spacing:.03em;color:var(--dim2);background:#060a07;line-height:1.8}
+  .log b{color:var(--dim);font-weight:500}.log span{color:var(--acc)}
 
-  /* ---------- policy ---------- */
-  .policy{padding:34px 0 10px}
-  .policy-head{margin-bottom:18px}
-  .policy-head h1{font-size:clamp(26px,4vw,40px);text-transform:uppercase;line-height:1.05;letter-spacing:-.02em}
-  .policy-head h1 span{color:var(--acc)}
-  .policy-head p{color:var(--dim);font-size:11.5px;margin-top:8px}
-  .doc{border:1px solid var(--line);background:var(--panel);padding:22px 22px 8px}
-  .doc h2{
-    font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--acc);
-    margin:22px 0 7px;padding-bottom:6px;border-bottom:1px solid var(--line);font-weight:600;
-  }
+  /* ===================== POLICY ===================== */
+  .page-head{padding:44px 0 22px;border-bottom:1px solid var(--line)}
+  .page-head h1{margin-top:10px;font-family:var(--head);font-size:clamp(30px,4.6vw,54px);line-height:.98;letter-spacing:-.03em;text-transform:uppercase}
+  .page-head h1 span{color:var(--acc)}
+  .page-head p{margin-top:10px;max-width:760px;color:var(--dim);font-size:12.5px;line-height:1.7}
+  .doc-wrap{display:grid;grid-template-columns:240px 1fr;gap:34px;padding:30px 0 10px;align-items:start}
+  .toc{position:sticky;top:82px;border:1px solid var(--line);background:var(--panel)}
+  .toc-head{padding:11px 13px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+  .toc a{display:block;padding:8px 13px;border-bottom:1px solid rgba(255,255,255,.035);font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--dim)}
+  .toc a:hover,.toc a.on{color:var(--txt);background:rgba(182,255,59,.04)}
+  .toc a span{color:var(--dim2);margin-right:7px}
+  .toc-note{padding:12px 13px;font-family:var(--mono);font-size:8.5px;line-height:1.7;color:var(--dim2);letter-spacing:.04em}
+  .doc{border:1px solid var(--line);background:var(--panel);padding:26px 24px 12px}
+  .doc h2{margin:26px 0 8px;padding-bottom:7px;border-bottom:1px solid var(--line);font-family:var(--head);font-size:16px;letter-spacing:.02em;text-transform:uppercase;color:var(--acc)}
   .doc h2:first-child{margin-top:0}
-  .doc p{font-size:11.5px;line-height:1.75;color:#a9b6ae;margin-bottom:8px}
+  .doc p{margin-bottom:9px;font-size:12.5px;line-height:1.8;color:#a8b5ac}
   .doc p b{color:var(--txt);font-weight:600}
-  .doc ul{margin:0 0 10px 16px}
-  .doc li{font-size:11.5px;line-height:1.7;color:#a9b6ae;margin-bottom:4px}
-  .doc code,.doc kbd{
-    font-size:10.5px;color:var(--acc2);background:#0b110c;
-    border:1px solid var(--line);padding:1px 4px;
-  }
-  .doc table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:10px}
-  .doc th,.doc td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
-  .doc th{color:var(--dim2);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
-  .doc td.h{word-break:break-all;color:#8fa78f;font-size:9px;line-height:1.5}
-  .doc .flag{color:var(--red)}
+  .doc ul{margin:0 0 12px 17px}
+  .doc li{margin-bottom:5px;font-size:12.5px;line-height:1.75;color:#a8b5ac}
+  .doc code,.doc kbd{font-family:var(--mono);font-size:11px;color:var(--acc2);background:#0a110c;border:1px solid var(--line);padding:1px 5px}
+  .doc table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-family:var(--mono);font-size:9.5px}
+  .doc th,.doc td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  .doc th{color:var(--dim2);font-size:8px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+  .doc td.h{word-break:break-all;color:#93a995;font-size:8.5px;line-height:1.5}
   .doc .ok{color:var(--acc)}
+  .doc .flag{color:var(--red)}
+  .verify{border:1px solid var(--line2);background:#060a07;margin:14px 0 18px}
+  .verify-head{display:flex;justify-content:space-between;gap:10px;padding:10px 13px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+  .verify-head span{color:var(--dim2)}
+  .verify-body{padding:14px 13px;display:grid;gap:10px}
+  .verify-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .select,.file-btn,.verify-btn{border:1px solid var(--line2);background:#050806;color:var(--txt);font-family:var(--mono);font-size:10px;padding:9px 11px;outline:none}
+  .select{min-width:220px}
+  .file-btn{cursor:pointer;color:var(--acc);border-color:rgba(182,255,59,.4);flex:1;min-width:180px;text-align:center}
+  .file-btn:hover{background:rgba(182,255,59,.05)}
+  .file-btn input{display:none}
+  .verify-btn{cursor:pointer;background:var(--acc);color:#071005;border-color:var(--acc);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .verify-btn:disabled{opacity:.4;cursor:not-allowed}
+  .verify-result{font-family:var(--mono);font-size:9.5px;line-height:1.8;color:var(--dim);word-break:break-all;min-height:20px}
+  .verify-result.ok{color:var(--acc)}
+  .verify-result.bad{color:var(--red)}
+  .verify-meta{font-family:var(--mono);font-size:8.5px;color:var(--dim2);letter-spacing:.04em}
 
-  /* ---------- footer ---------- */
-  .foot{border-top:1px solid var(--line);margin-top:26px;padding:20px 0 34px}
-  .foot-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:9.5px;color:var(--dim2);letter-spacing:.06em}
+  /* ===================== CONTACT ===================== */
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:26px 0 6px}
+  .contact-card{border:1px solid var(--line);background:var(--panel);padding:18px 16px;display:flex;flex-direction:column;gap:8px;min-height:170px;position:relative}
+  .contact-card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.5}
+  .contact-card .cc-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+  .contact-card h3{font-family:var(--head);font-size:22px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+  .contact-card p{font-size:11.5px;color:var(--dim);line-height:1.7;flex:1}
+  .contact-card a{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--acc)}
+  .contact-card .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .faq{margin:22px 0 0;border:1px solid var(--line);background:var(--panel)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{cursor:pointer;list-style:none;padding:13px 15px;font-family:var(--head);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--txt)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"+ ";color:var(--acc);font-family:var(--mono)}
+  .faq details[open] summary::before{content:"- "}
+  .faq .faq-body{padding:0 15px 14px;font-size:12px;line-height:1.8;color:var(--dim)}
+
+  /* ===================== FOOT ===================== */
+  .foot{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 34px}
+  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--dim2)}
   .foot-in b{color:var(--dim);font-weight:500}
-  .foot-in .r{display:flex;gap:14px;align-items:center}
-  .foot-in button{background:none;border:0;color:var(--dim2);font:inherit;font-size:9.5px;cursor:pointer;letter-spacing:.08em;text-transform:uppercase}
-  .foot-in button:hover{color:var(--red)}
+  .foot-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .foot-links a{color:var(--dim2)}.foot-links a:hover{color:var(--acc)}
+  .foot-links button{background:none;border:0;color:var(--dim2);font-family:var(--mono);font-size:9px;cursor:pointer;letter-spacing:.08em;text-transform:uppercase}
+  .foot-links button:hover{color:var(--red)}
 
-  @media(max-width:820px){
-    .top-in{height:auto;padding:10px 0;flex-wrap:wrap;gap:10px}
-    .top-status{order:3;width:100%}
+  /* ===================== MODAL ===================== */
+  .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,4,3,.8);backdrop-filter:blur(4px)}
+  .modal.open{display:flex}
+  .modal-box{width:min(560px,100%);border:1px solid var(--line2);background:#070b08;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+  .modal-head button{background:none;border:0;color:var(--dim2);font-family:var(--mono);font-size:9px;cursor:pointer}
+  .modal-body{padding:18px 16px 16px;max-height:60vh;overflow:auto}
+  .modal-body p{font-size:12px;line-height:1.8;color:#a8b5ac;margin-bottom:10px}
+  .modal-body ul{margin:0 0 12px 16px}
+  .modal-body li{font-size:12px;line-height:1.75;color:#a8b5ac;margin-bottom:5px}
+  .modal-body b{color:var(--txt)}
+  .modal-foot{display:flex;gap:10px;justify-content:flex-end;padding:12px 14px;border-top:1px solid var(--line)}
+  .modal-foot .btn-main{padding:9px 14px;font-size:10px}
+  .modal-foot .ghost{background:none;border:1px solid var(--line2);color:var(--dim);padding:9px 14px;font-family:var(--mono);font-size:9px;cursor:pointer}
+  .modal-foot .ghost:hover{color:var(--txt)}
+
+  /* ===================== RESPONSIVE ===================== */
+  @media(max-width:1040px){
+    .gate-inner{grid-template-columns:1fr;gap:34px;padding:34px 0}
+    .gate-side h1{font-size:clamp(30px,6vw,48px)}
+    .gate-side-list{display:none}
+    .gate-side-text{max-width:none}
+    .hero{grid-template-columns:1fr;gap:30px;min-height:0;padding-top:38px}
+    .hero-map{order:2}
+    .map-shell{max-width:640px}
     .builds{grid-template-columns:1fr}
-    .strip{grid-template-columns:1fr 1fr}
-    .strip div:nth-child(2){border-right:0}
-    .strip div:nth-child(1),.strip div:nth-child(2){border-bottom:1px solid var(--line)}
-    .quick{grid-template-columns:1fr}
-    .quick div{border-right:0;border-bottom:1px solid var(--line)}
-    .quick div:last-child{border-bottom:0}
-    .gate-body{padding:18px 16px 16px}
-    .gate-enter{min-width:0}
-    .nav-tabs{display:flex}
+    .doc-wrap{grid-template-columns:1fr;gap:18px}
+    .toc{position:static}
+    .contact-grid{grid-template-columns:1fr 1fr}
   }
-  @media(max-width:520px){
+  @media(max-width:720px){
+    .top-in{height:auto;padding:10px 0;flex-wrap:wrap;gap:10px}
+    .tabs{order:3;width:100%;overflow:auto}
+    .top-right{margin-left:auto}
+    .stats{grid-template-columns:1fr 1fr}
+    .stats div:nth-child(2){border-right:0}
+    .stats div:nth-child(1),.stats div:nth-child(2){border-bottom:1px solid var(--line)}
+    .how{grid-template-columns:1fr 1fr}
+    .how div:nth-child(2){border-right:0}
+    .how div:nth-child(1),.how div:nth-child(2){border-bottom:1px solid var(--line)}
+    .contact-grid{grid-template-columns:1fr}
+    .map-scene{height:320px}
+    .map-plane{inset:-18% -22%}
+    .map-badge{right:8px}
+    .gate-side h1{font-size:30px}
+    .gate-card-body{padding:20px 16px 18px}
+    .hero h1{font-size:clamp(36px,10vw,56px)}
+    .doc{padding:18px 15px 10px}
+    .doc table{display:block;overflow:auto}
     .brand span{display:none}
-    .tab{padding:7px 9px;font-size:9.5px}
-    .strip{grid-template-columns:1fr}
-    .strip div{border-right:0;border-bottom:1px solid var(--line)}
-    .strip div:last-child{border-bottom:0}
   }
+  @media(max-width:480px){
+    .stats{grid-template-columns:1fr}
+    .stats div{border-right:0;border-bottom:1px solid var(--line)}
+    .stats div:last-child{border-bottom:0}
+    .how{grid-template-columns:1fr}
+    .how div{border-right:0;border-bottom:1px solid var(--line)}
+    .how div:last-child{border-bottom:0}
+    .verify-row{flex-direction:column}
+    .select{width:100%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  }
+  .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
 
-<!-- ===================== GATE ===================== -->
+<!-- ===================== GATE / LOGIN ===================== -->
 <div class="gate" id="gate">
-  <div class="gate-box">
-    <div class="gate-bar">
-      <span>security check // <b>rattz builds</b></span>
-      <span>gate v1.5</span>
-    </div>
-    <div class="gate-body">
-      <div class="gate-kicker">[!] acesso restrito a builds modificadas</div>
-      <h1>antes de entrar, <span>lê isso.</span></h1>
-      <p>
-        Essa página distribui <b>três loaders de FiveM sem key</b> e o <b>NanaWare 4.6.1 (BloodStrike)</b>, também sem key. O que mudou neles foi o fluxo de licença.
-        Ban, detecção e print de admin são risco seu. Se não concorda, fecha a aba agora.
+  <div class="gate-bg"></div>
+  <div class="gate-grid"></div>
+  <div class="gate-bar">
+    <span><b>RATTZ //</b> access node · los santos</span>
+    <span class="gate-live"><i></i> 4/4 online · sem key</span>
+  </div>
+  <div class="gate-inner">
+    <section class="gate-side">
+      <div class="brand-xl">RATTZ<span>//</span></div>
+      <div class="gate-side-kicker">builds cracked · fivem + bloodstrike</div>
+      <h1>BEM-VINDO A<br><em>LOS SANTOS.</em></h1>
+      <p class="gate-side-text">
+        Painel de acesso às builds modificadas. Quatro loaders com o fluxo de licença removido,
+        prints reais dos menus, hash SHA-256 público e verificador na página. Sem cadastro de servidor.
       </p>
-
-      <ul class="gate-rules">
-        <li><b>Builds modificadas.</b> Sem garantia de funcionamento, sem suporte de ban, sem reembolso.</li>
-        <li><b>Sem key, sem cadastro.</b> Os quatro ZIPs abrem direto. Nenhum servidor nosso fica rodando depois do launch.</li>
-        <li><b>Hash público.</b> SHA-256 dos quatro arquivos tá na página. Confere antes de extrair.</li>
-        <li><b>Não revende.</b> Se repostar, mantém o hash e o crédito. Vender build gratuita é golpe.</li>
+      <ul class="gate-side-list">
+        <li><b>4 builds</b> sem key, sem servidor nosso depois do launch</li>
+        <li><b>SHA-256</b> de cada ZIP na página + verificador de arquivo</li>
+        <li><b>FiveM / GTA V</b> e <b>BloodStrike</b> — prints reais dos painéis</li>
       </ul>
+      <div class="gate-side-foot">// gate local · validação no navegador</div>
+    </section>
 
-      <details>
-        <summary>ler a política completa antes de aceitar</summary>
-        <div class="policy-mini" id="gatePolicy"><!-- preenchido via JS --></div>
-      </details>
-
-      <label class="gate-accept" for="gateChk">
-        <input type="checkbox" id="gateChk">
-        <span>Li a política e aceito usar as builds por minha conta e risco. Entendo que cheat pode dar ban e que o hash é a única prova de integridade.</span>
-      </label>
-
-      <div class="gate-actions">
-        <button class="gate-enter" id="gateEnter" disabled>aceitar e entrar</button>
+    <section class="gate-card">
+      <div class="gate-card-top"><span>SECURE ACCESS</span><span>gate v2.0</span></div>
+      <div class="gate-card-body">
+        <div class="gate-card-head">
+          <div class="k">// rattz network</div>
+          <h2>Entrar</h2>
+          <p>Acesso ao índice de builds. O gate é local — nenhum dado sai do navegador.</p>
+        </div>
+        <form id="loginForm" autocomplete="on">
+          <label class="field">
+            <span>Usuário</span>
+            <div class="field-in"><input id="lgUser" name="user" type="text" placeholder="roni_ofc" autocomplete="username" spellcheck="false" required></div>
+          </label>
+          <label class="field">
+            <span>Senha</span>
+            <div class="field-in"><input id="lgPass" name="pass" type="password" placeholder="••••••••" autocomplete="current-password" required><button type="button" id="togglePass" aria-label="mostrar senha">mostrar</button></div>
+          </label>
+          <div class="gate-row">
+            <label class="check"><input type="checkbox" id="lgRemember" checked> Lembrar neste dispositivo</label>
+            <a class="mini" href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">esqueci a senha</a>
+          </div>
+          <label class="check check-policy"><input type="checkbox" id="lgPolicy"> Li e aceito a <a href="#" id="openPolicy">política de uso</a> e entendo o risco de ban.</label>
+          <button class="btn-login" type="submit">Entrar
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
+          </button>
+          <div class="gate-alt">
+            <span>ou</span>
+            <a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">Discord // roni_ofc</a>
+            <a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <p class="gate-note"><b>gate local</b> · validação no navegador · nenhuma credencial é enviada</p>
+        </form>
       </div>
-      <div class="gate-note">aceite fica salvo <b>neste navegador</b> (localStorage). Pra ver de novo: rodapé → <b>revogar acesso</b>.</div>
-      <div class="gate-note">quer aprender cracked/mod menu ou apoiar? <a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">discord: roni_ofc</a> · <a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">github</a></div>
-    </div>
+    </section>
   </div>
 </div>
 
-<!-- ===================== SITE ===================== -->
+<!-- ===================== APP ===================== -->
 <div id="app" hidden>
-
-  <header class="top">
+  <header class="top" id="topbar">
     <div class="wrap top-in">
-      <a class="brand" href="#builds" data-tab-link="builds">
-        <b>RATTZ<i>//</i></b><span>builds cracked · fiveM + bs</span>
-      </a>
-      <nav class="tabs" aria-label="abas">
+      <a class="brand" href="#builds" data-tab-link="builds"><b>RATTZ<i>//</i></b><span>builds cracked</span></a>
+      <nav class="tabs" aria-label="seções">
         <button class="tab active" data-tab="builds">builds <span class="n">4</span></button>
         <button class="tab" data-tab="politica">política</button>
         <button class="tab" data-tab="contato">contato</button>
       </nav>
-      <div class="top-status"><span class="dot"></span> 4/4 online <span style="color:var(--dim2)">·</span> sem key</div>
+      <div class="top-right">
+        <span class="online"><i></i>4/4 online</span>
+        <span class="user"><b id="userInitial">R</b><span id="userName">operator</span></span>
+        <button class="logout" id="logout" title="sair">sair</button>
+      </div>
     </div>
   </header>
 
-  <!-- ============ BUILDS ============ -->
-  <section class="tab-panel active" id="tab-builds">
-    <div class="wrap">
-
-      <div class="brief">
-        <div class="kicker">// rattz // builds modificadas // fiveM + bloodstrike</div>
-        <h1>quatro builds.<br><em>zero key.</em></h1>
-        <p>
-          Três cheats de FiveM liberados sem licença e o <b>NanaWare 4.6.1</b>, overlay de BloodStrike, também sem key. O <b>Rattz Panel</b> já saiu sem key;
-          o <b>Steam Menu</b> teve o check do KeyAuth removido; o <b>Goat</b> (Ratinho Optimizer)
-          teve a key e o anti-tamper de 45s neutralizados. O resto dos binários é o original.
-          Hash SHA-256 na cara de cada card — confere antes de rodar. O NanaWare teve o auth HTTP substituído por uma resposta premium local: abre sem key, sem servidor, com o pacote completo.
-        </p>
-        <div class="term">
-          <span class="p">root@rattz:~#</span> ls -l ./builds<br>
-          <span class="c">-rw-r--r--</span> rattz_panel.zip <span class="c">4.3M</span> [sem key]<br>
-          <span class="c">-rw-r--r--</span> steam_semkey.zip <span class="c">5.6M</span> [sem key]<br>
-          <span class="c">-rw-r--r--</span> goat_semkey.zip <span class="c">2.2M</span> [sem key]<br>
-          <span class="c">-rw-r--r--</span> nanaware_4.6.1_cracked.zip <span class="c">1.3M</span> [sem key]<br>
-          <span class="p">root@rattz:~#</span> sha256sum *.zip <span class="c">// na página</span>
+  <main class="wrap">
+    <!-- ============ BUILDS ============ -->
+    <section class="panel active" id="tab-builds">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-copy">
+          <div class="k">// los santos // build index // 2026</div>
+          <h1><span>QUATRO</span> BUILDS.<br><em>ZERO KEY.</em></h1>
+          <p>
+            <b>Rattz Panel</b>, <b>Steam Menu</b> e <b>Goat</b> para FiveM/GTA V, mais o <b>NanaWare 4.6.1</b> para BloodStrike.
+            Loaders com o fluxo de licença removido: abre, injeta, joga. Print real de cada painel e hash público.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-main" href="#builds-grid">Ver builds
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+            </a>
+            <a class="btn-ghost" href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">Discord <span>↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <span><b>04</b> builds</span>
+            <span><b>00</b> keys</span>
+            <span><b>SHA-256</b> público</span>
+            <span><b>2026</b> build index</span>
+          </div>
+        </div>
+        <div class="hero-map">
+          <div class="map-shell">
+            <div class="map-head"><span>LOS SANTOS // SAN ANDREAS</span><span class="map-status"><i></i> LIVE MAP</span></div>
+            <div class="map-scene" id="mapScene">
+              <div class="map-plane" id="mapPlane">
+                <div class="map-sweep"></div>
+                <div class="map-grid"></div>
+                <span class="marker m1"><i></i>RATTZ</span>
+                <span class="marker m2"><i></i>STEAM</span>
+                <span class="marker m3"><i></i>GOAT</span>
+                <span class="marker m4"><i></i>NANA</span>
+              </div>
+            </div>
+            <div class="map-foot"><span>34.05°N 118.24°W</span><span>4 SETORES // ATIVOS</span></div>
+          </div>
+          <div class="map-badge">MAPA 3D // GTA V</div>
         </div>
       </div>
 
-      <div class="strip">
+      <div class="stats">
         <div>status <b class="ok">4/4 online</b></div>
         <div>keys <b class="ok">00</b></div>
         <div>integridade <b>sha-256</b></div>
         <div>alvo <b>fiveM / gta v + bloodstrike</b></div>
       </div>
 
-      <div class="builds">
+      <div class="section-head reveal">
+        <h2>BUILDS <span>// 04</span></h2>
+        <p>Print real do painel em cada card. Fluxo de licença removido, binário original preservado. Hash de cada ZIP na página.</p>
+      </div>
 
+      <div class="builds" id="builds-grid">
         <!-- RATTZ -->
-        <article class="build">
-          <div class="build-bar">
-            <span>file 01 // rattz_panel.zip</span>
-            <span class="st">unlocked</span>
-          </div>
+        <article class="build rattz reveal">
+          <div class="build-art"></div>
+          <div class="build-bar"><span>file 01 // rattz_panel.zip</span><span class="st">unlocked</span></div>
           <div class="build-body">
-            <h2>RATTZ <span>PANEL</span></h2>
+            <h3>RATTZ <span>PANEL</span></h3>
             <div class="sub">painel private // fiveM // build 1.0</div>
-
             <div class="specs">
               <div><span>alvo</span><b>FiveM / GTA V</b></div>
               <div><span>build</span><b>v1.0 private</b></div>
@@ -461,28 +523,16 @@
               <div><span>entrada</span><b>sem key</b></div>
               <div><span>disfarce</span><b>OneDrive.exe</b></div>
             </div>
-
-            <p class="desc">
-              Painel de FiveM com ESP, aimbot, silent, triggerbot, magic bullet, teleport, buffs e configs.
-              O loader <b>abre direto</b> — não tem campo de key, não valida conta, não chama licença.
-            </p>
-
+            <p class="desc">Painel de FiveM com ESP, aimbot, silent, triggerbot, magic bullet, teleport, buffs e configs. O loader <b>abre direto</b> — não valida conta, não chama licença.</p>
             <ul class="list">
-              <li><b>OneDrive.exe</b> — o painel (nome camuflado de propósito)</li>
-              <li><b>Rattz-Min.exe</b> — bandeja pra esconder/restaurar</li>
-              <li><b>Abrir Rattz (admin).bat</b> — sobe tudo com admin</li>
+              <li><b>OneDrive.exe</b> — o painel (camuflado)</li>
+              <li><b>Rattz-Min.exe</b> — bandeja para esconder/restaurar</li>
+              <li><b>Abrir Rattz (admin).bat</b> — sobe tudo como admin</li>
               <li><b>LEIA-ME.txt</b> — instruções</li>
             </ul>
-
-            <div class="note"><b>o que mudou:</b> nada no painel. A build já abre sem key; o site publica o ZIP e o hash. Se você pegou de outro lugar, compara o SHA-256.</div>
-
-            <div class="hash">
-              <code>BF8EEFFE733845B25E126E8E16D3C867B99DC8006FC8A9DCF2CD4ACE03BA94BF</code>
-              <button class="copy" data-copy="BF8EEFFE733845B25E126E8E16D3C867B99DC8006FC8A9DCF2CD4ACE03BA94BF">copiar</button>
-            </div>
-
-            <a class="btn" href="download/Rattz-Panel.zip" download>
-              baixar rattz_panel.zip <span class="sz">4.3 MB</span>
+            <div class="note"><b>o que mudou:</b> nada no painel. A build já abre sem key; o site publica o ZIP e o hash.</div>
+            <div class="hash"><code>BF8EEFFE733845B25E126E8E16D3C867B99DC8006FC8A9DCF2CD4ACE03BA94BF</code><button class="copy" data-copy="BF8EEFFE733845B25E126E8E16D3C867B99DC8006FC8A9DCF2CD4ACE03BA94BF">copiar</button></div>
+            <a class="btn-dl" href="download/Rattz-Panel.zip" download>baixar rattz_panel.zip <span class="sz">4.3 MB</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
             </a>
             <div class="build-foot">extrair antes de executar · windows 10/11 x64</div>
@@ -490,15 +540,12 @@
         </article>
 
         <!-- STEAM -->
-        <article class="build steam">
-          <div class="build-bar">
-            <span>file 02 // steam_semkey.zip</span>
-            <span class="st">unlocked</span>
-          </div>
+        <article class="build steam reveal">
+          <div class="build-art"></div>
+          <div class="build-bar"><span>file 02 // steam_semkey.zip</span><span class="st">unlocked</span></div>
           <div class="build-body">
-            <h2>STEAM <span>MENU</span></h2>
+            <h3>STEAM <span>MENU</span></h3>
             <div class="sub">cheat externo // fiveM // sem key</div>
-
             <div class="specs">
               <div><span>alvo</span><b>FiveM / GTA V</b></div>
               <div><span>build</span><b>fiveM b3889</b></div>
@@ -506,28 +553,15 @@
               <div><span>entrada</span><b>INSERT</b></div>
               <div><span>auth</span><b>KeyAuth removido</b></div>
             </div>
-
-            <p class="desc">
-              Cheat externo com aimbot, ESP, silent, trigger, god/noclip e teleport.
-              O original pedia key no KeyAuth: o parser de resposta foi forçado pra success
-              e o <b>launch dispara sozinho</b>. Sem key, sem cadastro.
-            </p>
-
+            <p class="desc">Cheat externo com aimbot, ESP, silent, trigger, god/noclip e teleport. No original o KeyAuth pedia key: o parser de resposta foi forçado pra success e o <b>launch dispara sozinho</b>.</p>
             <ul class="list">
               <li><b>Steam.exe</b> — o menu (login automático, sem key)</li>
               <li><b>LEIA-ME.txt</b> — instruções</li>
-              <li><b>alvo:</b> <code>FiveM_bXXXX_GTAProcess.exe</code> — detectado sozinho</li>
+              <li><b>alvo:</b> <code>FiveM_bXXXX_GTAProcess.exe</code> — detecta sozinho</li>
             </ul>
-
             <div class="note"><b>o que mudou:</b> o check de resposta do KeyAuth e o botão de launch. O cheat em si não foi alterado. Login com campos vazios, nenhuma chamada de key válida.</div>
-
-            <div class="hash">
-              <code>24B91D555C691787D50F3673AB8B7522207E6A2E968597C63B8FBB93E3A743BE</code>
-              <button class="copy" data-copy="24B91D555C691787D50F3673AB8B7522207E6A2E968597C63B8FBB93E3A743BE">copiar</button>
-            </div>
-
-            <a class="btn" href="download/Steam-SemKey.zip" download>
-              baixar steam_semkey.zip <span class="sz">5.6 MB</span>
+            <div class="hash"><code>24B91D555C691787D50F3673AB8B7522207E6A2E968597C63B8FBB93E3A743BE</code><button class="copy" data-copy="24B91D555C691787D50F3673AB8B7522207E6A2E968597C63B8FBB93E3A743BE">copiar</button></div>
+            <a class="btn-dl" href="download/Steam-SemKey.zip" download>baixar steam_semkey.zip <span class="sz">5.6 MB</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
             </a>
             <div class="build-foot">INSERT abre o menu · jogo em borderless/windowed</div>
@@ -535,15 +569,12 @@
         </article>
 
         <!-- GOAT -->
-        <article class="build">
-          <div class="build-bar">
-            <span>file 03 // goat_semkey.zip</span>
-            <span class="st">unlocked</span>
-          </div>
+        <article class="build goat reveal">
+          <div class="build-art"></div>
+          <div class="build-bar"><span>file 03 // goat_semkey.zip</span><span class="st">unlocked</span></div>
           <div class="build-body">
-            <h2>GOAT <span>OPTIMIZER</span></h2>
+            <h3>GOAT <span>OPTIMIZER</span></h3>
             <div class="sub">ratinho optimizer // fiveM // sem key</div>
-
             <div class="specs">
               <div><span>alvo</span><b>FiveM / GTA V</b></div>
               <div><span>build</span><b>Ratinho v1.0</b></div>
@@ -551,30 +582,16 @@
               <div><span>entrada</span><b>automática</b></div>
               <div><span>auth</span><b>KeyAuth removido</b></div>
             </div>
-
-            <p class="desc">
-              Loader nativo x64 que acha a janela <code>grcWindow</code> do FiveM e sobe as threads do cheat.
-              O original travava no KeyAuth e se autoencerrava em ~46s por anti-tamper: os dois foram
-              neutralizados. <b>Abre direto, sem campo de key.</b>
-            </p>
-
+            <p class="desc">Loader nativo x64 que acha a janela <code>grcWindow</code> do FiveM e sobe as threads do cheat. O original travava no KeyAuth e se autoencerrava em ~46s por anti-tamper: os dois foram neutralizados.</p>
             <ul class="list">
               <li><b>Goat.exe</b> — o loader (sem key, fica aberto)</li>
               <li><b>LEIA-ME.txt</b> — instruções e hash</li>
               <li><b>alvo:</b> <code>grcWindow</code> — FiveM / GTA V</li>
             </ul>
-
             <div class="note"><b>o que mudou:</b> o branch do check de licença (forçado pro caminho pós-login) e o watchdog de 45s que chamava <code>exit(13/14)</code>. O cheat em si não foi reescrito.</div>
-
-            <div class="note" style="border-left-color:var(--red);background:rgba(255,77,77,.06)"><b>em caso de falha:</b> é build crackeada, sem garantia. Se não abrir overlay, não injetar ou fechar no jogo, a build pode precisar de ajuste — sem suporte. Confere o hash antes de rodar.</div>
-
-            <div class="hash">
-              <code>904423A03A880A41C665D7058719959B39AE60A973DC4AE5122257F3FBB7025E</code>
-              <button class="copy" data-copy="904423A03A880A41C665D7058719959B39AE60A973DC4AE5122257F3FBB7025E">copiar</button>
-            </div>
-
-            <a class="btn" href="download/Goat-SemKey.zip" download>
-              baixar goat_semkey.zip <span class="sz">2.2 MB</span>
+            <div class="note warn"><b>em caso de falha:</b> é build crackeada, sem garantia. Se não abrir overlay, não injetar ou fechar no jogo, a build pode precisar de ajuste — sem suporte. Confere o hash antes de rodar.</div>
+            <div class="hash"><code>904423A03A880A41C665D7058719959B39AE60A973DC4AE5122257F3FBB7025E</code><button class="copy" data-copy="904423A03A880A41C665D7058719959B39AE60A973DC4AE5122257F3FBB7025E">copiar</button></div>
+            <a class="btn-dl" href="download/Goat-SemKey.zip" download>baixar goat_semkey.zip <span class="sz">2.2 MB</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
             </a>
             <div class="build-foot">extrair antes de executar · rodar como admin · FiveM aberto</div>
@@ -582,15 +599,12 @@
         </article>
 
         <!-- NANAWARE -->
-        <article class="build">
-          <div class="build-bar">
-            <span>file 04 // nanaware_4.6.1_cracked.zip</span>
-            <span class="st">unlocked</span>
-          </div>
+        <article class="build nana reveal">
+          <div class="build-art"></div>
+          <div class="build-bar"><span>file 04 // nanaware_4.6.1_cracked.zip</span><span class="st">unlocked</span></div>
           <div class="build-body">
-            <h2>NANAWARE <span>4.6.1</span></h2>
+            <h3>NANAWARE <span>4.6.1</span></h3>
             <div class="sub">overlay externo // bloodstrike // sem key</div>
-
             <div class="specs">
               <div><span>alvo</span><b>BloodStrike / NetEase</b></div>
               <div><span>build</span><b>v4.6.1</b></div>
@@ -598,284 +612,452 @@
               <div><span>entrada</span><b>sem key</b></div>
               <div><span>auth</span><b>HTTP stub offline</b></div>
             </div>
-
-            <p class="desc">
-              Overlay externo de BloodStrike com ESP, radar, colors, snapline, aim, assist e guard.
-              O loader original validava key + HWID num servidor: nesta build a resposta de auth
-              é servida em memória (200 + JSON premium), então <b>abre sem key e sem rede</b>.
-            </p>
-
+            <p class="desc">Overlay externo de BloodStrike com ESP, radar, colors, snapline, aim, assist e guard. O loader original validava key + HWID num servidor: nesta build a resposta de auth é servida em memória (200 + JSON premium).</p>
             <ul class="list">
               <li><b>NanaWare.exe</b> — loader patcheado (premium offline)</li>
-              <li><b>NanaGuard.exe</b> + <b>NanaGuard.bat</b> — helper opcional de HWID/status</li>
-              <li><b>LEIA-ME.txt</b> — instruções (se pedir key, digita qualquer uma)</li>
+              <li><b>NanaGuard.exe</b> + <b>NanaGuard.bat</b> — helper opcional de HWID</li>
+              <li><b>LEIA-ME.txt</b> — se pedir key, digita qualquer uma</li>
             </ul>
-
-            <div class="note"><b>o que mudou:</b> stub da chamada de auth (HTTP 200 + JSON premium) e desvio do WinINet inline; o resto do binário é o original. Em outro PC, digita qualquer key e Enter uma vez — o stub aceita e regrava a licença local.</div>
-
-            <div class="hash">
-              <code>8599653C4E2B0B2901EA48AEDCDE1B175900DDB5A9A41232FA58A757F7845D25</code>
-              <button class="copy" data-copy="8599653C4E2B0B2901EA48AEDCDE1B175900DDB5A9A41232FA58A757F7845D25">copiar</button>
-            </div>
-
-            <a class="btn" href="download/NanaWare-4.6.1-cracked.zip" download>
-              baixar nanaware_4.6.1_cracked.zip <span class="sz">1.3 MB</span>
+            <div class="note"><b>o que mudou:</b> stub da auth (HTTP 200 + JSON premium) e desvio do WinINet inline; o resto do binário é o original. Em outro PC, digita qualquer key e Enter uma vez.</div>
+            <div class="hash"><code>8599653C4E2B0B2901EA48AEDCDE1B175900DDB5A9A41232FA58A757F7845D25</code><button class="copy" data-copy="8599653C4E2B0B2901EA48AEDCDE1B175900DDB5A9A41232FA58A757F7845D25">copiar</button></div>
+            <a class="btn-dl" href="download/NanaWare-4.6.1-cracked.zip" download>baixar nanaware_4.6.1_cracked.zip <span class="sz">1.3 MB</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
             </a>
             <div class="build-foot">extrair antes de executar · rodar como admin · BloodStrike aberto</div>
           </div>
         </article>
-
       </div>
 
-      <div class="quick" id="instalar">
+      <div class="how reveal">
         <div><b>01 // extrair</b>Nada de rodar de dentro do ZIP. Pasta fixa, ex.: <code>C:\Rattz</code>.</div>
-        <div><b>02 // defender</b>Exclusão na pasta antes de extrair. Loader de cheat cai em heurística.</div>
-        <div><b>03 // admin</b>Rattz: <code>Abrir Rattz (admin).bat</code>. Steam: <code>Steam.exe</code> como admin. Goat: <code>Goat.exe</code> como admin. NanaWare: <code>NanaWare.exe</code> como admin. Jogo aberto.</div>
-      </div>
-      <div class="changelog">
-        <b>changelog //</b> 2026-12-13 — steam menu: card com arte de fundo (recorte do thumbnail) + borda glow verde/roxo. &nbsp;·&nbsp; 2026-12-13 — nanaware 4.6.1 (bloodstrike) sem key: auth HTTP stubado, premium offline; 4 builds. &nbsp;·&nbsp; 2026-12-12 — contato: github + discord (roni_ofc) + guia CRACKING.md. &nbsp;·&nbsp; 2026-12-12 — goat (ratinho optimizer) sem key + anti-tamper de 45s neutralizado; 3 builds. &nbsp;·&nbsp; 2026-12-11 — página refeita: gate de política, 2 builds, hashes públicos. Builds inalteradas. &nbsp;·&nbsp; 2026-11-28 — steam sem key adicionada.
-      </div>
-      <div class="quick" style="margin-top:10px">
-        <div><b>quer aprender?</b>Cracked, mod menu e reversing — chama no Discord.</div>
-        <div><b>discord</b><a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">roni_ofc</a> <button class="copy" data-copy="roni_ofc">copiar</button></div>
-        <div><b>github</b><a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">ronilsondesouza045-beep</a></div>
+        <div><b>02 // defender</b>Adicione a pasta nas exclusões antes de extrair. Loader de cheat cai em heurística.</div>
+        <div><b>03 // admin</b>Rattz: <code>Abrir Rattz (admin).bat</code>. Steam/Goat/NanaWare: exe como admin. Jogo aberto.</div>
+        <div><b>04 // verificar</b>Antes de rodar, confere o SHA-256 na seção de política. O verificador compara o arquivo local.</div>
       </div>
 
-      <footer class="foot">
-        <div class="foot-in">
-          <span><b>RATTZ //</b> builds modificadas pra FiveM. sem key. sem loja. sem suporte de ban.</span>
-          <span class="r"><a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">github</a><a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">discord</a><button data-revoke>revogar acesso</button><span>v1.5</span></span>
-        </div>
-      </footer>
-    </div>
-  </section>
+      <div class="log reveal">
+        <b>changelog //</b> <span>2026-12-13</span> — site v2.0: login launcher, mapa 3D real de Los Santos, prints reais dos painéis, verificador SHA-256, política e contato refeitos. &nbsp;·&nbsp;
+        <span>2026-12-13</span> — nanaware 4.6.1 (bloodstrike) sem key; 4 builds. &nbsp;·&nbsp;
+        <span>2026-12-12</span> — steam menu com arte/glow; goat sem key; 3 builds. &nbsp;·&nbsp;
+        <span>2026-12-11</span> — página refeita, hashes públicos, 2 builds.
+      </div>
+    </section>
 
-  <!-- ============ POLÍTICA ============ -->
-  <section class="tab-panel" id="tab-politica">
-    <div class="wrap policy">
-      <div class="policy-head">
-        <div class="kicker">// documento // leia antes de usar</div>
-        <h1>política de uso, <span>crack e verificação</span></h1>
+    <!-- ============ POLICY ============ -->
+    <section class="panel" id="tab-politica">
+      <div class="page-head">
+        <div class="k">// documento // leia antes de usar</div>
+        <h1>POLÍTICA DE USO, <span>CRACK E VERIFICAÇÃO</span></h1>
         <p>O que é, o que foi alterado, o que não foi, como conferir o hash e o risco. Sem letra miúda.</p>
       </div>
 
-      <div class="doc" id="policyFull">
+      <div class="doc-wrap">
+        <aside class="toc">
+          <div class="toc-head">índice</div>
+          <a href="#p1"><span>01</span> O que é essa página</a>
+          <a href="#p2"><span>02</span> Rattz Panel</a>
+          <a href="#p3"><span>03</span> Steam Menu</a>
+          <a href="#p4"><span>04</span> Goat</a>
+          <a href="#p5"><span>05</span> NanaWare</a>
+          <a href="#p6"><span>06</span> O que não foi feito</a>
+          <a href="#p7"><span>07</span> Verificação de integridade</a>
+          <a href="#p8"><span>08</span> Risco e ban</a>
+          <a href="#p9"><span>09</span> Repost e crédito</a>
+          <a href="#p10"><span>10</span> Última atualização</a>
+          <div class="toc-note">documento v2.0 · 2026-12-13<br>4 builds · hashes públicos</div>
+        </aside>
 
-        <h2>01 // o que é essa página</h2>
-        <p>Essa página distribui <b>quatro builds modificadas</b>: <b>Rattz Panel</b>, <b>Steam Menu</b> e <b>Goat</b> (Ratinho Optimizer), de FiveM, e <b>NanaWare 4.6.1</b>, overlay externo de BloodStrike. Não é loja, não tem key, não tem cadastro, não tem painel de cliente. É uma página estática com quatro ZIPs e os hashes.</p>
-        <p>O alvo das builds de FiveM é <b>FiveM / GTA V no Windows 10/11 x64</b>. O NanaWare é <b>BloodStrike (NetEase)</b>, no Windows 10/11 x64 via emulador. Não funciona em console; GTA Online da Rockstar não é alvo.</p>
+        <article class="doc">
+          <h2 id="p1">01 // o que é essa página</h2>
+          <p>Essa página distribui <b>quatro builds modificadas</b>: <b>Rattz Panel</b>, <b>Steam Menu</b> e <b>Goat</b> (Ratinho Optimizer), de FiveM, e <b>NanaWare 4.6.1</b>, overlay externo de BloodStrike. Não é loja, não tem key, não tem cadastro de servidor, não tem painel de cliente. É uma página estática com quatro ZIPs e os hashes.</p>
+          <p>O alvo das builds de FiveM é <b>FiveM / GTA V no Windows 10/11 x64</b>. O NanaWare é <b>BloodStrike (NetEase)</b>, no Windows 10/11 x64 via emulador. Não funciona em console; GTA Online da Rockstar não é alvo.</p>
+          <p><b>Imagens:</b> cenários e mapa são capturas reais de GTA V/FiveM de repositórios públicos (mapa: gta-v-map; cenas: z-loadscreen / pe-basicloading); os cards usam prints reais dos painéis. Fonte: Pricedown. Nenhuma imagem gerada por IA.</p>
 
-        <h2>02 // rattz panel — como foi parar sem key</h2>
-        <p>O Rattz é um painel private de FiveM: ESP, aimbot, silent, trigger, magic bullet, teleport, buffs e configs. O loader original é um executável que sobe o painel e o <code>Rattz-Min.exe</code> na bandeja.</p>
-        <p>Nesta build o <b>gate de licença do loader não existe</b>: o executável abre, carrega o painel e entra. Não tem campo de key, não tem tela de login, não chama servidor de auth. O painel em si — módulos, offsets, interface — <b>não foi reescrito</b>. O disfarce de <code>OneDrive.exe</code> e o atalho de bandeja são do build original, não são adição nossa.</p>
-        <p>Se você já tinha o ZIP de outro lugar, compara o SHA-256. Se não bater, não é essa build.</p>
+          <h2 id="p2">02 // rattz panel — como foi parar sem key</h2>
+          <p>O Rattz é um painel private de FiveM: ESP, aimbot, silent, trigger, magic bullet, teleport, buffs e configs. O loader original sobe o painel e o <code>Rattz-Min.exe</code> na bandeja.</p>
+          <p>Nesta build o <b>gate de licença do loader não existe</b>: o executável abre, carrega o painel e entra. Não tem campo de key, não chama servidor de auth. O painel em si <b>não foi reescrito</b>. O disfarce de <code>OneDrive.exe</code> e o atalho de bandeja são do build original.</p>
+          <p>Se você já tinha o ZIP de outro lugar, compara o SHA-256. Se não bater, não é essa build.</p>
 
-        <h2>03 // steam menu — como foi crackeado</h2>
-        <p>O Steam original usa <b>KeyAuth API 1.3</b>: o cliente faz <code>type=init</code>, depois <code>type=register</code> ou <code>login</code>, e trata o JSON de resposta com um campo <code>success</code>. Sem key válida, o loader fecha.</p>
-        <p>O crack mexe em dois pontos do fluxo:</p>
-        <ul>
-          <li><b>parser da resposta:</b> qualquer retorno é tratado como <code>success</code>, então o check de licença não fecha o loader;</li>
-          <li><b>launch:</b> o botão de iniciar dispara sozinho, sem preencher key, sem cadastro, sem esperar resposta válida.</li>
-        </ul>
-        <p>O cheat em si — aimbot, ESP, silent, trigger, god/noclip, teleport — <b>não foi tocado</b>. O alvo <code>FiveM_bXXXX_GTAProcess.exe</code> é detectado em runtime. O menu abre no <code>INSERT</code>.</p>
+          <h2 id="p3">03 // steam menu — como foi crackeado</h2>
+          <p>O Steam original usa <b>KeyAuth API 1.3</b>: o cliente faz <code>type=init</code>, depois <code>register</code> ou <code>login</code>, e trata o JSON de resposta com um campo <code>success</code>. Sem key válida, o loader fecha.</p>
+          <ul>
+            <li><b>parser da resposta:</b> qualquer retorno é tratado como <code>success</code>, então o check de licença não fecha o loader;</li>
+            <li><b>launch:</b> o botão de iniciar dispara sozinho, sem preencher key, sem cadastro.</li>
+          </ul>
+          <p>O cheat em si — aimbot, ESP, silent, trigger, god/noclip, teleport — <b>não foi tocado</b>. O alvo <code>FiveM_bXXXX_GTAProcess.exe</code> é detectado em runtime. O menu abre no <code>INSERT</code>.</p>
 
-        <h2>04 // goat (ratinho optimizer) — como foi crackeado</h2>
-        <p>O Goat é um loader nativo x64 (Ratinho Optimizer) que encontra a janela <code>grcWindow</code> do FiveM/GTA V e sobe as threads do cheat. O original usa <b>KeyAuth API 1.3</b> com assinatura de resposta: sem key válida, o loader fica na tela de login.</p>
-        <p>O crack mexe em dois pontos:</p>
-        <ul>
-          <li><b>branch de licença:</b> o desvio que separa o caminho pós-login do caminho da tela de key foi forçado pro pós-login (<code>VA 0xADBD7</code>, <code>75 0C</code> → <code>EB 0C</code> no arquivo). O loader nunca abre a tela de key;</li>
-          <li><b>anti-tamper:</b> o timeout de 45s do fluxo de auth subia três watchdogs que checavam um atom global e um arquivo em <code>C:\ProgramData\ta</code>; falhando, chamavam <code>exit(13/14)</code> e fechavam o loader sozinho em ~46s. O spawn desses watchdogs foi pulado (<code>VA 0x18D0E5</code> → <code>jmp</code> pro epílogo).</li>
-        </ul>
-        <p>O cheat em si — achar <code>grcWindow</code>, threads, overlay — <b>não foi reescrito</b>. Testado com o FiveM aberto: fica rodando sem fechar. Se não pegar no jogo, é build crackeada, sem garantia.</p>
+          <h2 id="p4">04 // goat (ratinho optimizer) — como foi crackeado</h2>
+          <p>O Goat é um loader nativo x64 que encontra a janela <code>grcWindow</code> do FiveM/GTA V e sobe as threads do cheat. O original usa <b>KeyAuth API 1.3</b> com assinatura de resposta: sem key válida, o loader fica na tela de login.</p>
+          <ul>
+            <li><b>branch de licença:</b> o desvio que separa o caminho pós-login do caminho da tela de key foi forçado pro pós-login (<code>VA 0xADBD7</code>, <code>75 0C</code> → <code>EB 0C</code>). O loader nunca abre a tela de key;</li>
+            <li><b>anti-tamper:</b> o timeout de 45s subia watchdogs que falhavam e chamavam <code>exit(13/14)</code>. O spawn foi pulado (<code>VA 0x18D0E5</code> → <code>jmp</code> pro epílogo).</li>
+          </ul>
+          <p>O cheat em si — achar <code>grcWindow</code>, threads, overlay — <b>não foi reescrito</b>. Se não pegar no jogo, é build crackeada, sem garantia.</p>
 
-        <h2>05 // nanaware 4.6.1 (bloodstrike) — como foi parar sem key</h2>
-        <p>O NanaWare é um overlay externo de <b>BloodStrike (NetEase)</b> com ESP, radar, colors, snapline, aim, assist e guard. O loader original validava key + HWID num servidor HTTP e só subia o flag premium com <code>tier</code>, <code>expires_at</code> e <code>features</code> na resposta.</p>
-        <p>Nesta build a função de auth WinHTTP foi substituída por um stub em seção nova (<code>.nana</code>, RVA <code>0x1FA000</code>) que devolve <code>200</code> + JSON premium em memória: <code>tier=premium</code>, <code>expires_at=4102444800</code> (2100) e todas as features. Um salto em <code>0x14000E3DA</code> pula o WinINet inline que bateria no servidor. O resto do binário é o original.</p>
-        <p>O ZIP publicado não leva licença de máquina nenhuma. Se o loader pedir key, digita qualquer coisa no formato <code>XXXX-XXXX-XXXX-XXXX</code> e Enter: o stub aceita, regrava a licença local e entra premium. Nenhum servidor nosso fica rodando depois do launch.</p>
+          <h2 id="p5">05 // nanaware 4.6.1 (bloodstrike) — como foi parar sem key</h2>
+          <p>O NanaWare é um overlay externo de <b>BloodStrike (NetEase)</b> com ESP, radar, colors, snapline, aim, assist e guard. O loader original validava key + HWID num servidor HTTP e só ligava o flag premium com <code>tier</code>, <code>expires_at</code> e <code>features</code> na resposta.</p>
+          <p>Nesta build a função de auth WinHTTP foi substituída por um stub em seção nova (<code>.nana</code>, RVA <code>0x1FA000</code>) que devolve <code>200</code> + JSON premium em memória: <code>tier=premium</code>, <code>expires_at=4102444800</code> (2100) e todas as features. Um salto em <code>0x14000E3DA</code> pula o WinINet inline que bateria no servidor.</p>
+          <p>O ZIP publicado não leva licença de máquina nenhuma. Se o loader pedir key, digita qualquer coisa no formato <code>XXXX-XXXX-XXXX-XXXX</code> e Enter: o stub aceita, regrava a licença local e entra premium.</p>
 
-        <h2>06 // o que não foi feito</h2>
-        <ul>
-          <li>Não foi adicionado crypter, packer ou camada de ofuscação nova.</li>
-          <li>Não foi adicionado persistência, serviço, driver ou tarefa agendada.</li>
-          <li>Não foi adicionado grabber de token, senha, cookie ou carteira.</li>
-          <li>Não foi adicionado updater nem conexão com servidor nosso depois do launch.</li>
-          <li>O binário original foi mantido; a alteração é no fluxo de licença.</li>
-        </ul>
-        <p><b>Vírus:</b> o que você baixa é o executável original com o fluxo de key alterado, sem reempacotamento. Não é porque confiamos — é porque o hash é público e você pode comparar com o arquivo que já tem. Se o hash não bater, o arquivo não é o nosso.</p>
+          <h2 id="p6">06 // o que não foi feito</h2>
+          <ul>
+            <li>Não foi adicionado crypter, packer ou camada de ofuscação nova.</li>
+            <li>Não foi adicionado persistência, serviço, driver ou tarefa agendada.</li>
+            <li>Não foi adicionado grabber de token, senha, cookie ou carteira.</li>
+            <li>Não foi adicionado updater nem conexão com servidor nosso depois do launch.</li>
+            <li>O binário original foi mantido; a alteração é no fluxo de licença.</li>
+          </ul>
+          <p><b>Vírus:</b> o que você baixa é o executável original com o fluxo de key alterado, sem reempacotamento. Não é porque confiamos — é porque o hash é público e você pode comparar com o arquivo que já tem.</p>
 
-        <h2>07 // verificação de integridade</h2>
-        <p>Windows. Abra o <code>cmd</code> na pasta do ZIP e rode:</p>
-        <p><code>certutil -hashfile Rattz-Panel.zip SHA256</code><br>
-        <code>certutil -hashfile Steam-SemKey.zip SHA256</code><br>
-        <code>certutil -hashfile Goat-SemKey.zip SHA256</code><br>
-        <code>certutil -hashfile NanaWare-4.6.1-cracked.zip SHA256</code></p>
-        <p>Esperado:</p>
-        <table>
-          <thead><tr><th>arquivo</th><th>sha-256</th><th>bytes</th></tr></thead>
-          <tbody>
-            <tr><td>Rattz-Panel.zip</td><td class="h">BF8EEFFE733845B25E126E8E16D3C867B99DC8006FC8A9DCF2CD4ACE03BA94BF</td><td>4.529.575</td></tr>
-            <tr><td>Steam-SemKey.zip</td><td class="h">24B91D555C691787D50F3673AB8B7522207E6A2E968597C63B8FBB93E3A743BE</td><td>5.862.842</td></tr>
-            <tr><td>Goat-SemKey.zip</td><td class="h">904423A03A880A41C665D7058719959B39AE60A973DC4AE5122257F3FBB7025E</td><td>2.346.875</td></tr>
-            <tr><td>NanaWare-4.6.1-cracked.zip</td><td class="h">8599653C4E2B0B2901EA48AEDCDE1B175900DDB5A9A41232FA58A757F7845D25</td><td>1.333.409</td></tr>
-          </tbody>
-        </table>
-        <p>Se o hash não bater, <span class="flag">não executa</span>. Apaga e baixa de novo pelo botão da página.</p>
+          <h2 id="p7">07 // verificação de integridade</h2>
+          <p>Windows. Abra o <code>cmd</code> na pasta do ZIP e rode o comando do arquivo, ou use o verificador abaixo (lê o arquivo local e compara com o hash publicado).</p>
+          <p><code>certutil -hashfile Rattz-Panel.zip SHA256</code><br>
+          <code>certutil -hashfile Steam-SemKey.zip SHA256</code><br>
+          <code>certutil -hashfile Goat-SemKey.zip SHA256</code><br>
+          <code>certutil -hashfile NanaWare-4.6.1-cracked.zip SHA256</code></p>
 
-        <h2>08 // risco e ban</h2>
-        <p>Cheat viola os termos do FiveM e do servidor onde você joga. <b>Detecção e ban são risco seu</b>, não nosso. Servidor com anticheat próprio, admin online, spectate, print ou log de comportamento pode banir. Não use na conta que você não quer perder.</p>
-        <p>Não tem garantia de funcionamento, reembolso, recovery de ban ou suporte de ban. A página é estática e não guarda login, key ou HWID.</p>
+          <div class="verify">
+            <div class="verify-head"><span>VERIFICADOR SHA-256 // LOCAL</span><span>no navegador</span></div>
+            <div class="verify-body">
+              <div class="verify-row">
+                <select class="select" id="verifyFile" aria-label="arquivo">
+                  <option value="rattz">Rattz-Panel.zip</option>
+                  <option value="steam">Steam-SemKey.zip</option>
+                  <option value="goat">Goat-SemKey.zip</option>
+                  <option value="nana">NanaWare-4.6.1-cracked.zip</option>
+                </select>
+                <label class="file-btn">selecionar ZIP <input type="file" id="verifyInput" accept=".zip"></label>
+                <button class="verify-btn" id="verifyBtn" disabled>verificar</button>
+              </div>
+              <div class="verify-meta" id="verifyMeta">nenhum arquivo selecionado</div>
+              <div class="verify-result" id="verifyResult">o hash do arquivo é calculado aqui no navegador; nada é enviado.</div>
+            </div>
+          </div>
 
-        <h2>09 // repost e crédito</h2>
-        <p>Pode repostar? Pode, sem cobrar e sem trocar o hash. Se vender build gratuita ou modificar o ZIP, não é mais essa build e o crédito não é nosso. Mantenha os hashes e o nome <b>Rattz</b>.</p>
+          <table>
+            <thead><tr><th>arquivo</th><th>sha-256</th><th>bytes</th></tr></thead>
+            <tbody>
+              <tr><td>Rattz-Panel.zip</td><td class="h">BF8EEFFE733845B25E126E8E16D3C867B99DC8006FC8A9DCF2CD4ACE03BA94BF</td><td>4.529.575</td></tr>
+              <tr><td>Steam-SemKey.zip</td><td class="h">24B91D555C691787D50F3673AB8B7522207E6A2E968597C63B8FBB93E3A743BE</td><td>5.862.842</td></tr>
+              <tr><td>Goat-SemKey.zip</td><td class="h">904423A03A880A41C665D7058719959B39AE60A973DC4AE5122257F3FBB7025E</td><td>2.346.875</td></tr>
+              <tr><td>NanaWare-4.6.1-cracked.zip</td><td class="h">8599653C4E2B0B2901EA48AEDCDE1B175900DDB5A9A41232FA58A757F7845D25</td><td>1.333.409</td></tr>
+            </tbody>
+          </table>
+          <p>Se o hash não bater, <span class="flag">não executa</span>. Apaga e baixa de novo pelo botão da página.</p>
 
-        <h2>10 // última atualização</h2>
-        <p>2026-12-13. Builds: Rattz v1.0, Steam b3889, Goat v1.0, NanaWare v4.6.1. Página: v1.5 (quatro downloads, hashes públicos, aviso de build crackeada, contato GitHub/Discord e guia CRACKING.md).</p>
+          <h2 id="p8">08 // risco e ban</h2>
+          <p>Cheat viola os termos do FiveM e do servidor onde você joga, e o anti-cheat de BloodStrike. <b>Detecção e ban são risco seu</b>, não nosso. Servidor com anticheat próprio, admin online, spectate, print ou log de comportamento pode banir. Não use na conta que você não quer perder.</p>
+          <p>Não tem garantia de funcionamento, reembolso, recovery de ban ou suporte de ban. A página é estática e não guarda login, key ou HWID.</p>
 
+          <h2 id="p9">09 // repost e crédito</h2>
+          <p>Pode repostar? Pode, sem cobrar e sem trocar o hash. Se vender build gratuita ou modificar o ZIP, não é mais essa build e o crédito não é nosso. Mantenha os hashes e o nome <b>Rattz</b>.</p>
+
+          <h2 id="p10">10 // última atualização</h2>
+          <p>2026-12-13. Builds: Rattz v1.0, Steam b3889, Goat v1.0, NanaWare v4.6.1. Página: v2.0 (login launcher, mapa 3D real, prints dos painéis, verificador SHA-256, política e contato refeitos).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="panel" id="tab-contato">
+      <div class="page-head">
+        <div class="k">// contato // comunidade // suporte</div>
+        <h1>CANAIS <span>ABERTOS.</span></h1>
+        <p>Dúvida, aprendizado, report de build ou apoio aos projetos. Resposta pelo Discord.</p>
       </div>
 
-      <footer class="foot">
-        <div class="foot-in">
-          <span><b>RATTZ //</b> política v1.5 · builds de 2026-12-12</span>
-          <span class="r"><a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">github</a><a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">discord</a><button data-revoke>revogar acesso</button><span><a href="#builds" data-tab-link="builds">voltar pros builds</a></span></span>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="cc-k">// direto</div>
+          <h3>Discord</h3>
+          <p>Dúvidas, suporte das builds, aprendizado de reversing e cracked. Chamada direta no privado.</p>
+          <div class="row"><a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">roni_ofc</a><button class="copy" data-copy="roni_ofc">copiar</button></div>
         </div>
-      </footer>
-    </div>
-  </section>
-
-  <!-- ============ CONTATO ============ -->
-  <section class="tab-panel" id="tab-contato">
-    <div class="wrap policy">
-      <div class="policy-head">
-        <div class="kicker">// contato // aprender // apoiar</div>
-        <h1>cracked e mod menu: <span>quer aprender?</span></h1>
-        <p>Reversing, bypass de loader, KeyAuth, overlay e mod menu. Se você quer aprender, tirar dúvida ou apoiar os projetos, chama no Discord.</p>
-      </div>
-
-      <div class="doc">
-        <h2>01 // o que eu faço</h2>
-        <ul>
-          <li><b>cracked de loaders</b> — KeyAuth, parser de resposta, assinatura, anti-tamper;</li>
-          <li><b>mod menus</b> — overlay ImGui, hook de Present, ESP, aimbot, input;</li>
-          <li><b>reversing x64</b> — PE, strings, xrefs, IDA/Ghidra/x64dbg;</li>
-          <li><b>FiveM/GTA V</b> — builds, offsets, injeção e overlay.</li>
-          <li><b>BloodStrike/NetEase</b> — overlay externo, auth HTTP e licença local.</li>
-        </ul>
-
-        <h2>02 // como é feito (resumo)</h2>
-        <p>O fluxo tem quatro partes: recon do binário, achar o gate de licença, patch/neutralizar o anti-tamper e validar. O guia completo, com técnicas e ferramentas, está no GitHub:</p>
-        <p><a href="https://github.com/ronilsondesouza045-beep/rattz-panel/blob/main/CRACKING.md" target="_blank" rel="noopener">github.com/ronilsondesouza045-beep/rattz-panel/blob/main/CRACKING.md</a></p>
-
-        <h2>03 // quer aprender ou apoiar</h2>
-        <p><b>Discord:</b> <a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">roni_ofc</a> — dúvidas, aprendizado e apoio aos projetos.</p>
-        <p><b>GitHub:</b> <a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">github.com/ronilsondesouza045-beep</a></p>
-        <p><b>Site:</b> <a href="https://ronilsondesouza045-beep.github.io/rattz-panel/">ronilsondesouza045-beep.github.io/rattz-panel</a></p>
-        <p>Quem quiser apoiar os projetos de jogos cracked, chama no Discord.</p>
-      </div>
-
-      <div class="quick" style="margin-top:16px">
-        <div><b>discord</b><a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">roni_ofc</a><br><button class="copy" data-copy="roni_ofc">copiar usuário</button></div>
-        <div><b>github</b><a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">ronilsondesouza045-beep</a></div>
-        <div><b>guia</b><a href="https://github.com/ronilsondesouza045-beep/rattz-panel/blob/main/CRACKING.md" target="_blank" rel="noopener">como é feito / aprender</a></div>
-      </div>
-
-      <footer class="foot">
-        <div class="foot-in">
-          <span><b>RATTZ //</b> contato v1.5 · discord roni_ofc</span>
-          <span class="r"><a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">github</a><a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">discord</a><button data-revoke>revogar acesso</button><span><a href="#builds" data-tab-link="builds">voltar pros builds</a></span></span>
+        <div class="contact-card">
+          <div class="cc-k">// código</div>
+          <h3>GitHub</h3>
+          <p>Repositório do site, guia CRACKING.md e projetos. Issues para bug de página ou ideia.</p>
+          <div class="row"><a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">ronilsondesouza045-beep</a></div>
         </div>
-      </footer>
-    </div>
-  </section>
+        <div class="contact-card">
+          <div class="cc-k">// guia</div>
+          <h3>Aprender</h3>
+          <p>Recon, gate de licença, KeyAuth, anti-tamper, overlay e mod menu. O guia completo está no repo.</p>
+          <div class="row"><a href="https://github.com/ronilsondesouza045-beep/rattz-panel/blob/main/CRACKING.md" target="_blank" rel="noopener">CRACKING.md</a></div>
+        </div>
+      </div>
 
+      <div class="faq">
+        <details open>
+          <summary>como verificar o hash do ZIP?</summary>
+          <div class="faq-body">Abre a aba <b>política</b>, seção 07. Seleciona o ZIP no verificador e clica em verificar: o navegador calcula o SHA-256 local e compara com o hash publicado. Também funciona por <code>certutil -hashfile arquivo.zip SHA256</code> no Windows.</div>
+        </details>
+        <details>
+          <summary>dá ban?</summary>
+          <div class="faq-body">Sim, é risco real. FiveM e servidores têm anticheat, admin e logs; BloodStrike tem anti-cheat próprio. Use só na conta que você aceita perder. Não há recovery nem suporte de ban.</div>
+        </details>
+        <details>
+          <summary>por que as builds são sem key?</summary>
+          <div class="faq-body">O fluxo de licença foi neutralizado em cada loader: Rattz já abria sem key; Steam teve o parser do KeyAuth forçado; Goat teve o branch de licença e o anti-tamper; NanaWare recebeu um stub de auth premium offline. O cheat em si não foi reescrito.</div>
+        </details>
+        <details>
+          <summary>onde estão os prints dos painéis?</summary>
+          <div class="faq-body">Cada card usa uma imagem real do painel correspondente: Rattz (painel RATTZ), Steam (menu), Goat (menu RD/Goat) e NanaWare (Control Center). As imagens ficam em <code>assets/panels/</code>.</div>
+        </details>
+        <details>
+          <summary>o login é uma conta de verdade?</summary>
+          <div class="faq-body">Não. É um gate de acesso local do site: a validação e a sessão ficam no seu navegador (localStorage/sessionStorage). Nenhuma credencial é enviada para servidor. O acesso às builds é livre depois do gate.</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span><b>RATTZ //</b> builds modificadas · sem key · sem loja · sem suporte de ban</span>
+      <span class="foot-links">
+        <a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">github</a>
+        <a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">discord</a>
+        <button id="logoutFoot">revogar acesso</button>
+        <span>v2.0</span>
+      </span>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== POLICY MODAL ===================== -->
+<div class="modal" id="policyModal" role="dialog" aria-modal="true" aria-label="política de uso">
+  <div class="modal-box">
+    <div class="modal-head"><span>política // resumo</span><button id="closePolicy" type="button">fechar ×</button></div>
+    <div class="modal-body">
+      <p><b>Builds modificadas.</b> As quatro builds têm o fluxo de licença alterado. O resto do binário é o original. Sem garantia de funcionamento, sem reembolso, sem suporte de ban.</p>
+      <ul>
+        <li><b>Sem key, sem servidor nosso.</b> Depois do launch, nenhum servidor nosso fica rodando.</li>
+        <li><b>Hash público.</b> SHA-256 de cada ZIP na página; confere antes de extrair.</li>
+        <li><b>Risco de ban.</b> FiveM, servidores e BloodStrike têm anticheat. Use na conta que aceita perder.</li>
+        <li><b>Não revende.</b> Se repostar, mantém o hash e o crédito. Vender build gratuita é golpe.</li>
+      </ul>
+      <p>O gate de login é local: usuário, senha e sessão ficam no seu navegador; nada é enviado.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost" id="cancelPolicy" type="button">fechar</button>
+      <button class="btn-main" id="acceptPolicy" type="button">Li e aceito</button>
+    </div>
+  </div>
 </div>
 
 <script>
 (function(){
-  var GATE_KEY = 'rattz_gate_v1';
-  var gate = document.getElementById('gate');
-  var app = document.getElementById('app');
-  var chk = document.getElementById('gateChk');
-  var enter = document.getElementById('gateEnter');
+  "use strict";
+  var SESSION_KEY = "rattz_session_v2";
+  var gate = document.getElementById("gate");
+  var app = document.getElementById("app");
+  var loginForm = document.getElementById("loginForm");
+  var lgUser = document.getElementById("lgUser");
+  var lgPass = document.getElementById("lgPass");
+  var lgPolicy = document.getElementById("lgPolicy");
+  var remember = document.getElementById("lgRemember");
+  var userInitial = document.getElementById("userInitial");
+  var userName = document.getElementById("userName");
+  var policyModal = document.getElementById("policyModal");
 
-  function accepted(){
-    try { return localStorage.getItem(GATE_KEY) === '1'; } catch(e){ return false; }
+  function readSession(){
+    try {
+      var raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch(e){ return null; }
   }
-
-  function showTab(name, push){
-    var valid = (name === 'politica' || name === 'contato') ? name : 'builds';
-    document.querySelectorAll('.tab-panel').forEach(function(p){
-      p.classList.toggle('active', p.id === 'tab-' + valid);
-    });
-    document.querySelectorAll('.tab').forEach(function(b){
-      b.classList.toggle('active', b.getAttribute('data-tab') === valid);
-    });
-    if (push !== false) {
-      try { history.replaceState(null, '', '#' + valid); } catch(e){}
-    }
-    window.scrollTo(0, 0);
-  }
-
-  function openSite(){
-    gate.classList.add('gone');
+  function openApp(session){
+    var u = (session && session.u) ? String(session.u) : "operator";
+    userName.textContent = u;
+    userInitial.textContent = u.charAt(0).toUpperCase();
+    gate.classList.add("gone");
     app.hidden = false;
-    var h = (location.hash || '').replace('#','');
-    if (h === 'politica') showTab('politica');
-    else if (h === 'contato') showTab('contato');
-    else if (h === 'instalar') { showTab('builds'); var el = document.getElementById('instalar'); if (el) el.scrollIntoView(); }
-    else showTab('builds');
+    document.body.style.overflow = "";
+    var h = (location.hash || "").replace("#","");
+    if (h === "politica" || h === "contato") showTab(h);
+    else if (h === "builds" || h === "builds-grid") showTab("builds");
+  }
+  function logout(){
+    try { localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY); } catch(e){}
+    location.href = location.pathname;
   }
 
-  // policy inside the gate comes from the full policy section
-  var gp = document.getElementById('gatePolicy');
-  var pf = document.getElementById('policyFull');
-  if (gp && pf) gp.innerHTML = pf.innerHTML;
+  var existing = readSession();
+  if (existing) openApp(existing);
 
-  if (accepted()) openSite();
+  loginForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var u = lgUser.value.trim();
+    var p = lgPass.value;
+    if (!u || !p) { lgPass.focus(); return; }
+    if (!lgPolicy.checked) {
+      policyModal.classList.add("open");
+      return;
+    }
+    var s = { u: u, t: Date.now() };
+    try {
+      if (remember.checked) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    } catch(e){}
+    openApp(s);
+  });
 
-  if (chk && enter) {
-    chk.addEventListener('change', function(){ enter.disabled = !chk.checked; });
-    enter.addEventListener('click', function(){
-      try { localStorage.setItem(GATE_KEY, '1'); } catch(e){}
-      openSite();
+  var togglePass = document.getElementById("togglePass");
+  togglePass.addEventListener("click", function(){
+    var show = lgPass.type === "password";
+    lgPass.type = show ? "text" : "password";
+    togglePass.textContent = show ? "ocultar" : "mostrar";
+  });
+
+  function openPolicy(e){ if(e) e.preventDefault(); policyModal.classList.add("open"); }
+  function closePolicy(){ policyModal.classList.remove("open"); }
+  document.getElementById("openPolicy").addEventListener("click", openPolicy);
+  document.getElementById("closePolicy").addEventListener("click", closePolicy);
+  document.getElementById("cancelPolicy").addEventListener("click", closePolicy);
+  document.getElementById("acceptPolicy").addEventListener("click", function(){
+    lgPolicy.checked = true;
+    closePolicy();
+  });
+  policyModal.addEventListener("click", function(e){ if(e.target === policyModal) closePolicy(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePolicy(); });
+
+  document.getElementById("logout").addEventListener("click", logout);
+  document.getElementById("logoutFoot").addEventListener("click", logout);
+
+  /* tabs */
+  function showTab(name){
+    var valid = (name === "politica" || name === "contato") ? name : "builds";
+    document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("active", p.id === "tab-" + valid); });
+    document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab") === valid); });
+    try { history.replaceState(null, "", "#" + valid); } catch(e){}
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll("[data-tab]").forEach(function(b){
+    b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); });
+  });
+  document.querySelectorAll("[data-tab-link]").forEach(function(a){
+    a.addEventListener("click", function(e){ e.preventDefault(); showTab(a.getAttribute("data-tab-link")); });
+  });
+
+  /* copy */
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var txt = btn.getAttribute("data-copy");
+      var old = btn.textContent;
+      function ok(){ btn.textContent = "copiado"; setTimeout(function(){ btn.textContent = old; }, 1200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(ok);
+      else ok();
+    });
+  });
+
+  /* hash verifier */
+  var HASHES = {
+    rattz: "BF8EEFFE733845B25E126E8E16D3C867B99DC8006FC8A9DCF2CD4ACE03BA94BF",
+    steam: "24B91D555C691787D50F3673AB8B7522207E6A2E968597C63B8FBB93E3A743BE",
+    goat:  "904423A03A880A41C665D7058719959B39AE60A973DC4AE5122257F3FBB7025E",
+    nana:  "8599653C4E2B0B2901EA48AEDCDE1B175900DDB5A9A41232FA58A757F7845D25"
+  };
+  var verifyInput = document.getElementById("verifyInput");
+  var verifyFile = document.getElementById("verifyFile");
+  var verifyBtn = document.getElementById("verifyBtn");
+  var verifyMeta = document.getElementById("verifyMeta");
+  var verifyResult = document.getElementById("verifyResult");
+
+  verifyInput.addEventListener("change", function(){
+    var f = verifyInput.files && verifyInput.files[0];
+    if (!f) { verifyBtn.disabled = true; verifyMeta.textContent = "nenhum arquivo selecionado"; return; }
+    verifyMeta.textContent = f.name + " · " + (f.size / 1048576).toFixed(2) + " MB · pronto";
+    verifyBtn.disabled = false;
+    verifyResult.className = "verify-result";
+    verifyResult.textContent = "clica em verificar pra calcular o SHA-256 local.";
+  });
+
+  verifyBtn.addEventListener("click", function(){
+    var f = verifyInput.files && verifyInput.files[0];
+    if (!f) return;
+    if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) {
+      verifyResult.className = "verify-result bad";
+      verifyResult.textContent = "WebCrypto indisponível neste navegador. Usa certutil no Windows.";
+      return;
+    }
+    verifyBtn.disabled = true;
+    verifyResult.className = "verify-result";
+    verifyResult.textContent = "calculando SHA-256...";
+    var reader = new FileReader();
+    reader.onload = function(){
+      crypto.subtle.digest("SHA-256", reader.result).then(function(buf){
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){ return b.toString(16).padStart(2,"0"); }).join("").toUpperCase();
+        var expected = HASHES[verifyFile.value];
+        var match = hex === expected;
+        verifyResult.className = "verify-result " + (match ? "ok" : "bad");
+        verifyResult.innerHTML = (match ? "✓ HASH CONFERE" : "✕ HASH NÃO CONFERE") +
+          "<br>arquivo: " + hex +
+          "<br>esperado: " + expected;
+        verifyBtn.disabled = false;
+      }).catch(function(){
+        verifyResult.className = "verify-result bad";
+        verifyResult.textContent = "falha ao calcular; usa certutil no Windows.";
+        verifyBtn.disabled = false;
+      });
+    };
+    reader.onerror = function(){
+      verifyResult.className = "verify-result bad";
+      verifyResult.textContent = "não foi possível ler o arquivo.";
+      verifyBtn.disabled = false;
+    };
+    reader.readAsArrayBuffer(f);
+  });
+
+  /* hero map parallax */
+  var scene = document.getElementById("mapScene");
+  var plane = document.getElementById("mapPlane");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (scene && plane && !reduce) {
+    scene.addEventListener("mousemove", function(e){
+      var r = scene.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      plane.style.setProperty("--ry", (px * 6).toFixed(2) + "deg");
+      plane.style.setProperty("--rx", (-py * 4).toFixed(2) + "deg");
+    });
+    scene.addEventListener("mouseleave", function(){
+      plane.style.setProperty("--ry", "0deg");
+      plane.style.setProperty("--rx", "0deg");
     });
   }
 
-  document.querySelectorAll('[data-tab]').forEach(function(b){
-    b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
-  });
-  document.querySelectorAll('[data-tab-link]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      e.preventDefault();
-      showTab(a.getAttribute('data-tab-link'));
-    });
-  });
+  /* reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
 
-  document.querySelectorAll('[data-copy]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var txt = b.getAttribute('data-copy');
-      var old = b.textContent;
-      function ok(){ b.textContent = 'ok'; setTimeout(function(){ b.textContent = old; }, 1200); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(ok).catch(ok);
-      } else { ok(); }
-    });
-  });
+  /* header shade */
+  var topbar = document.getElementById("topbar");
+  window.addEventListener("scroll", function(){
+    if (window.scrollY > 10) topbar.classList.add("scrolled");
+    else topbar.classList.remove("scrolled");
+  }, { passive: true });
 
-  document.querySelectorAll('[data-revoke]').forEach(function(b){
-    b.addEventListener('click', function(){
-      try { localStorage.removeItem(GATE_KEY); } catch(e){}
-      location.href = location.pathname;
-    });
-  });
-
-  window.addEventListener('hashchange', function(){
-    if (app.hidden) return;
-    var h = (location.hash || '').replace('#','');
-    if (h === 'politica') showTab('politica');
-    if (h === 'contato') showTab('contato');
-    if (h === 'builds' || h === 'instalar') showTab('builds');
-  });
+  /* toc active */
+  if ("IntersectionObserver" in window) {
+    var tocLinks = document.querySelectorAll(".toc a");
+    var sections = document.querySelectorAll(".doc h2[id]");
+    var tocIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          tocLinks.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id); });
+        }
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    sections.forEach(function(s){ tocIo.observe(s); });
+  }
 })();
 </script>
 </body>
