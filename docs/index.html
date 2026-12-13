@@ -255,6 +255,45 @@
   }
   .changelog b{color:var(--dim);font-weight:500}
 
+  /* steam menu: arte de fundo + borda com glow (verde/roxo) */
+  .build.steam{
+    overflow:hidden;
+    border-color:rgba(182,255,59,.34);
+    background:
+      linear-gradient(180deg,rgba(4,6,5,.62) 0%,rgba(4,6,5,.9) 34%,rgba(5,7,6,.97) 62%,#060807 100%),
+      url("assets/steam-menu.jpg") 50% 18% / cover no-repeat;
+    box-shadow:0 0 0 1px rgba(182,255,59,.12),0 18px 46px rgba(0,0,0,.55),0 0 26px rgba(182,255,59,.10),0 0 60px rgba(139,92,246,.08);
+    animation:steamGlow 6s ease-in-out infinite;
+  }
+  .build.steam::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:2px;z-index:2;
+    background:linear-gradient(90deg,transparent,rgba(182,255,59,.9) 38%,rgba(139,92,246,.9) 72%,transparent);
+    filter:drop-shadow(0 0 6px rgba(182,255,59,.55));
+    opacity:.95;
+  }
+  .build.steam::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+    box-shadow:inset 0 0 0 1px rgba(182,255,59,.07),inset 0 0 36px rgba(139,92,246,.08);
+  }
+  .build.steam .build-bar{
+    position:relative;z-index:3;
+    background:linear-gradient(180deg,rgba(4,6,5,.82),rgba(4,6,5,.5));
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    border-bottom-color:rgba(182,255,59,.2);
+  }
+  .build.steam .build-body{position:relative;z-index:3;}
+  .build.steam h2,.build.steam .sub{text-shadow:0 2px 14px rgba(0,0,0,.85);}
+  .build.steam:hover{
+    animation:none;
+    border-color:rgba(182,255,59,.62);
+    box-shadow:0 0 0 1px rgba(182,255,59,.3),0 22px 58px rgba(0,0,0,.6),0 0 38px rgba(182,255,59,.2),0 0 88px rgba(139,92,246,.16);
+  }
+  @keyframes steamGlow{
+    0%,100%{box-shadow:0 0 0 1px rgba(182,255,59,.12),0 18px 46px rgba(0,0,0,.55),0 0 26px rgba(182,255,59,.10),0 0 60px rgba(139,92,246,.08);}
+    50%{box-shadow:0 0 0 1px rgba(182,255,59,.2),0 18px 46px rgba(0,0,0,.55),0 0 34px rgba(182,255,59,.18),0 0 74px rgba(139,92,246,.12);}
+  }
+  @media (prefers-reduced-motion: reduce){ .build.steam{animation:none;} }
+
   /* ---------- policy ---------- */
   .policy{padding:34px 0 10px}
   .policy-head{margin-bottom:18px}
@@ -320,7 +359,7 @@
   <div class="gate-box">
     <div class="gate-bar">
       <span>security check // <b>rattz builds</b></span>
-      <span>gate v1.4</span>
+      <span>gate v1.5</span>
     </div>
     <div class="gate-body">
       <div class="gate-kicker">[!] acesso restrito a builds modificadas</div>
@@ -451,7 +490,7 @@
         </article>
 
         <!-- STEAM -->
-        <article class="build">
+        <article class="build steam">
           <div class="build-bar">
             <span>file 02 // steam_semkey.zip</span>
             <span class="st">unlocked</span>
@@ -595,7 +634,7 @@
         <div><b>03 // admin</b>Rattz: <code>Abrir Rattz (admin).bat</code>. Steam: <code>Steam.exe</code> como admin. Goat: <code>Goat.exe</code> como admin. NanaWare: <code>NanaWare.exe</code> como admin. Jogo aberto.</div>
       </div>
       <div class="changelog">
-        <b>changelog //</b> 2026-12-13 — nanaware 4.6.1 (bloodstrike) sem key: auth HTTP stubado, premium offline; 4 builds. &nbsp;·&nbsp; 2026-12-12 — contato: github + discord (roni_ofc) + guia CRACKING.md. &nbsp;·&nbsp; 2026-12-12 — goat (ratinho optimizer) sem key + anti-tamper de 45s neutralizado; 3 builds. &nbsp;·&nbsp; 2026-12-11 — página refeita: gate de política, 2 builds, hashes públicos. Builds inalteradas. &nbsp;·&nbsp; 2026-11-28 — steam sem key adicionada.
+        <b>changelog //</b> 2026-12-13 — steam menu: card com arte de fundo (recorte do thumbnail) + borda glow verde/roxo. &nbsp;·&nbsp; 2026-12-13 — nanaware 4.6.1 (bloodstrike) sem key: auth HTTP stubado, premium offline; 4 builds. &nbsp;·&nbsp; 2026-12-12 — contato: github + discord (roni_ofc) + guia CRACKING.md. &nbsp;·&nbsp; 2026-12-12 — goat (ratinho optimizer) sem key + anti-tamper de 45s neutralizado; 3 builds. &nbsp;·&nbsp; 2026-12-11 — página refeita: gate de política, 2 builds, hashes públicos. Builds inalteradas. &nbsp;·&nbsp; 2026-11-28 — steam sem key adicionada.
       </div>
       <div class="quick" style="margin-top:10px">
         <div><b>quer aprender?</b>Cracked, mod menu e reversing — chama no Discord.</div>
@@ -606,7 +645,7 @@
       <footer class="foot">
         <div class="foot-in">
           <span><b>RATTZ //</b> builds modificadas pra FiveM. sem key. sem loja. sem suporte de ban.</span>
-          <span class="r"><a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">github</a><a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">discord</a><button data-revoke>revogar acesso</button><span>v1.4</span></span>
+          <span class="r"><a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">github</a><a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">discord</a><button data-revoke>revogar acesso</button><span>v1.5</span></span>
         </div>
       </footer>
     </div>
@@ -691,13 +730,13 @@
         <p>Pode repostar? Pode, sem cobrar e sem trocar o hash. Se vender build gratuita ou modificar o ZIP, não é mais essa build e o crédito não é nosso. Mantenha os hashes e o nome <b>Rattz</b>.</p>
 
         <h2>10 // última atualização</h2>
-        <p>2026-12-13. Builds: Rattz v1.0, Steam b3889, Goat v1.0, NanaWare v4.6.1. Página: v1.4 (quatro downloads, hashes públicos, aviso de build crackeada, contato GitHub/Discord e guia CRACKING.md).</p>
+        <p>2026-12-13. Builds: Rattz v1.0, Steam b3889, Goat v1.0, NanaWare v4.6.1. Página: v1.5 (quatro downloads, hashes públicos, aviso de build crackeada, contato GitHub/Discord e guia CRACKING.md).</p>
 
       </div>
 
       <footer class="foot">
         <div class="foot-in">
-          <span><b>RATTZ //</b> política v1.4 · builds de 2026-12-12</span>
+          <span><b>RATTZ //</b> política v1.5 · builds de 2026-12-12</span>
           <span class="r"><a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">github</a><a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">discord</a><button data-revoke>revogar acesso</button><span><a href="#builds" data-tab-link="builds">voltar pros builds</a></span></span>
         </div>
       </footer>
@@ -742,7 +781,7 @@
 
       <footer class="foot">
         <div class="foot-in">
-          <span><b>RATTZ //</b> contato v1.4 · discord roni_ofc</span>
+          <span><b>RATTZ //</b> contato v1.5 · discord roni_ofc</span>
           <span class="r"><a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">github</a><a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">discord</a><button data-revoke>revogar acesso</button><span><a href="#builds" data-tab-link="builds">voltar pros builds</a></span></span>
         </div>
       </footer>
