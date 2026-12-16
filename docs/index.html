@@ -623,7 +623,7 @@
         <li><b>Demo em vídeo</b> — player do YouTube incorporado na página</li>
         <li><b>Jailbreak</b> — instalador OpenCode + agente Lunar copiável</li>
       </ul>
-      <div class="gate-side-foot">// gate local · validação no navegador</div>
+      <div class="gate-side-foot">// gate local · acesso livre com qualquer login</div>
     </section>
 
     <section class="gate-card">
@@ -632,7 +632,7 @@
         <div class="gate-card-head">
           <div class="k">// rattz network</div>
           <h2>Entrar</h2>
-          <p>Acesso ao índice de builds e ao bloco OpenCode. O gate é local — nenhum dado sai do navegador.</p>
+          <p>Acesso ao índice de builds e ao bloco OpenCode. <b>Qualquer usuário e senha entram</b> — o gate é local, nada sai do navegador.</p>
         </div>
         <form id="loginForm" autocomplete="on">
           <label class="field">
@@ -657,7 +657,7 @@
             <a href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">Discord</a>
             <a href="https://github.com/ronilsondesouza045-beep" target="_blank" rel="noopener">GitHub</a>
           </div>
-          <p class="gate-note"><b>gate local</b> · validação no navegador · nenhuma credencial é enviada</p>
+          <p class="gate-note"><b>gate local</b> · qualquer usuário e senha entram · nenhuma credencial é enviada</p>
         </form>
       </div>
     </section>
@@ -950,7 +950,7 @@
       </div>
 
       <div class="log reveal">
-        <b>changelog //</b> <span>2026-12-16</span> — build 05: Eternal 3 (CS2) sem key + Trigger Aim FOV 12° head-only; aba demo com vídeo em embed; gate local corrigido (aceita roni ou roni_ofc, senha sem diferenciar maiúsculas, SHA-256 puro como fallback). &nbsp;·&nbsp;
+        <b>changelog //</b> <span>2026-12-16</span> — build 05: Eternal 3 (CS2) sem key + Trigger Aim FOV 12° head-only; aba demo com vídeo em embed; gate local em acesso livre — qualquer usuário e senha entram (só exige os campos preenchidos e a política marcada). &nbsp;·&nbsp;
         <span>2026-12-13</span> — URL curta /rattz + OG card 1200x630 e bloco de compartilhar. &nbsp;·&nbsp;
         <span>2026-12-13</span> — site v2.1: aba jailbreak com instalador OpenCode + agente Lunar, bloco copiável, TUI e passo a passo. &nbsp;·&nbsp;
         <span>2026-12-13</span> — site v2.0: login launcher, mapa 3D real de Los Santos, prints reais dos painéis, verificador SHA-256, política e contato refeitos. &nbsp;·&nbsp;
@@ -1814,95 +1814,24 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
   var existing = readSession();
   if (existing) openApp(existing);
 
-  var GATE_USERS = ["roni", "roni_ofc"];
-  var GATE_HASH_LOWER = "53ACFC74A1FF1E5A92208AF1D06F16CB2B20BFD30C9089C9B1C80E26FBBAC66D"; /* sha256("roni:senha-em-minusculas") */
-  var lgErr = document.getElementById("lgErr");
-  function setGateErr(on){ if (lgErr) lgErr.hidden = !on; }
-  function jsSha256(input){ /* fallback sem WebCrypto: funciona em webview/navegador antigo e file:// */
-    function rr(v, n){ return (v >>> n) | (v << (32 - n)); }
-    function hex(b){ return (b < 16 ? "0" : "") + b.toString(16); }
-    var str = unescape(encodeURIComponent(input));
-    var K = jsSha256._k, H = jsSha256._h;
-    if (!K){
-      K = []; H = [];
-      var count = 0, cand = 2;
-      while (count < 64){
-        var isPrime = true;
-        for (var t = 2; t * t <= cand; t++){ if (cand % t === 0){ isPrime = false; break; } }
-        if (isPrime){
-          if (count < 8) H.push((Math.pow(cand, 0.5) * 4294967296) | 0);
-          K.push((Math.pow(cand, 1 / 3) * 4294967296) | 0);
-          count++;
-        }
-        cand++;
-      }
-      jsSha256._k = K; jsSha256._h = H;
-    }
-    var words = [], bitLen = str.length * 8, i, j;
-    str += "\x80";
-    while (str.length % 64 !== 56) str += "\x00";
-    for (i = 0; i < str.length; i++) words[i >> 2] |= str.charCodeAt(i) << ((3 - i % 4) * 8);
-    words.push((bitLen / 4294967296) | 0, bitLen | 0);
-    var hash = H.slice(0);
-    for (var off = 0; off < words.length; off += 16){
-      var w = words.slice(off, off + 16);
-      for (i = 16; i < 64; i++){
-        var s0 = rr(w[i-15], 7) ^ rr(w[i-15], 18) ^ (w[i-15] >>> 3);
-        var s1 = rr(w[i-2], 17) ^ rr(w[i-2], 19) ^ (w[i-2] >>> 10);
-        w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
-      }
-      var a = hash[0], b = hash[1], c = hash[2], d = hash[3], e = hash[4], f = hash[5], g = hash[6], h = hash[7];
-      for (i = 0; i < 64; i++){
-        var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
-        var ch = (e & f) ^ (~e & g);
-        var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
-        var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
-        var maj = (a & b) ^ (a & c) ^ (b & c);
-        var t2 = (S0 + maj) | 0;
-        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
-      }
-      hash[0] = (hash[0] + a) | 0; hash[1] = (hash[1] + b) | 0; hash[2] = (hash[2] + c) | 0; hash[3] = (hash[3] + d) | 0;
-      hash[4] = (hash[4] + e) | 0; hash[5] = (hash[5] + f) | 0; hash[6] = (hash[6] + g) | 0; hash[7] = (hash[7] + h) | 0;
-    }
-    var out = "";
-    for (i = 0; i < 8; i++) for (j = 3; j >= 0; j--) out += hex((hash[i] >>> (j * 8)) & 255);
-    return out.toUpperCase();
-  }
-  function gateDigest(text){
-    if (window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder) {
-      try {
-        return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
-          return Array.prototype.map.call(new Uint8Array(buf), function(b){ return (b < 16 ? "0" : "") + b.toString(16); }).join("").toUpperCase();
-        }).catch(function(){ return jsSha256(text); });
-      } catch(err){ return Promise.resolve(jsSha256(text)); }
-    }
-    return Promise.resolve(jsSha256(text));
-  }
+  function setGateErr(on){ var el = document.getElementById("lgErr"); if (el) el.hidden = !on; }
   loginForm.addEventListener("submit", function(e){
     e.preventDefault();
     setGateErr(false);
-    var u = lgUser.value.trim().toLowerCase();
+    var u = lgUser.value.trim();
     var p = lgPass.value.trim();
-    if (!u || !p) { lgPass.focus(); return; }
+    if (!u) { lgUser.focus(); return; }
+    if (!p) { lgPass.focus(); return; }
     if (!lgPolicy.checked) {
       policyModal.classList.add("open");
       return;
     }
-    var okUser = GATE_USERS.indexOf(u) >= 0;
-    gateDigest("roni:" + p.toLowerCase()).then(function(h){
-      if (!okUser || h !== GATE_HASH_LOWER) {
-        setGateErr(true);
-        lgPass.value = "";
-        lgPass.focus();
-        return;
-      }
-      var s = { u: "roni", t: Date.now() };
-      try {
-        if (remember.checked) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
-        else sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
-      } catch(e){}
-      openApp(s);
-    }).catch(function(){ setGateErr(true); });
+    var s = { u: u, t: Date.now() };
+    try {
+      if (remember.checked) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    } catch(e){}
+    openApp(s);
   });
 
   var togglePass = document.getElementById("togglePass");

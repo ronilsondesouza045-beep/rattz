@@ -20,7 +20,7 @@ como é feito o crack e como montar um mod menu.
 
 Todas sem key. Hash público: confere antes de executar.
 
-O gate da página é local (valida no navegador) e a aba **demo** toca o vídeo de demonstração do Eternal 3 em embed do YouTube (`GePQTDnXKrs`), sem sair da página.
+O gate da página é local e aceita qualquer usuário/senha (acesso livre); a aba **demo** toca o vídeo de demonstração do Eternal 3 em embed do YouTube (`GePQTDnXKrs`), sem sair da página.
 
 ## Como é feito
 
