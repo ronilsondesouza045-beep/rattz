@@ -1,0 +1,831 @@
+/* =====================================================================
+   RATTZ // REDESIGN DE FUNDOS — "LOS SANTOS: GRAPHITE & EMBER"
+   CSS isolado (prefixo rx-). Nenhum seletor de componente funcional e
+   reescrito: apenas camadas de fundo, iluminacao e ambiente.
+   Carregado depois do <style> original em docs/index.html.
+   ===================================================================== */
+
+:root{
+  --rx-void:#050608;
+  --rx-graphite:#0a0c10;
+  --rx-graphite-2:#11141a;
+  --rx-steel:#1a1f28;
+  --rx-steel-2:#262c38;
+  --rx-ash:#8a93a0;
+  --rx-silver:#c9cfd8;
+  --rx-ember:#ff6a1f;
+  --rx-ember-2:#ffab5e;
+  --rx-crimson:#b3181a;
+  --rx-crimson-2:#e23a26;
+  --rx-sodium:#ff9440;
+  --rx-hair:rgba(201,207,216,.14);
+  --rx-ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* =====================================================================
+   1. AMBIENTE GLOBAL FIXO (atras do conteudo)
+   ===================================================================== */
+.rx-env{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+  background:var(--rx-void);
+  opacity:1;
+  transition:opacity .35s ease, visibility .35s ease;
+}
+html[data-rx-state="gate"] .rx-env,
+html[data-rx-state="jailbreak"] .rx-env,
+body:has(#tab-jailbreak.active) .rx-env{
+  opacity:0;
+  visibility:hidden;
+}
+#app{position:relative;z-index:1}
+
+.rx-env > *{position:absolute;inset:0;pointer-events:none}
+
+/* base grafite: luz ambiente quente no topo, fria na base */
+.rx-env__base{
+  background:
+    radial-gradient(115% 82% at 80% -10%, rgba(255,106,31,.15), transparent 56%),
+    radial-gradient(92% 78% at 4% 20%, rgba(179,24,26,.16), transparent 60%),
+    radial-gradient(90% 88% at 50% 114%, rgba(36,48,66,.55), transparent 68%),
+    linear-gradient(180deg, #07090d 0%, #080a0f 36%, #050608 100%);
+}
+
+/* cenas de ambiente por aba (camadas de luz + profundidade) */
+.rx-env__scenes{inset:0}
+.rx-env__scene{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity .8s var(--rx-ease);
+  will-change:opacity;
+}
+html[data-rx-state="builds"] .rx-env__scene--builds,
+html[data-rx-state="politica"] .rx-env__scene--politica,
+html[data-rx-state="contato"] .rx-env__scene--contato{opacity:1}
+
+.rx-env__layer{position:absolute;inset:-8% -3%;will-change:transform}
+
+/* builds: brasa urbana + bokeh distante da cidade */
+.rx-env__scene--builds .rx-env__layer--far{
+  background:
+    radial-gradient(40% 30% at 86% 4%, rgba(255,112,36,.18), transparent 68%),
+    radial-gradient(36% 28% at 10% 28%, rgba(190,30,26,.11), transparent 70%),
+    radial-gradient(46% 34% at 58% 66%, rgba(255,150,80,.07), transparent 72%);
+}
+.rx-env__scene--builds .rx-env__layer--bokeh{
+  inset:auto 0 -18% 0;
+  height:88%;
+  background:url("textures/bokeh-city.webp") center/cover no-repeat;
+  opacity:.27;
+  mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 34%, #000 72%, transparent 100%);
+  mask-image:linear-gradient(180deg, transparent 0%, #000 34%, #000 72%, transparent 100%);
+}
+
+/* politica: aco frio + malha tecnica */
+.rx-env__scene--politica .rx-env__layer--glow{
+  background:
+    radial-gradient(46% 38% at 88% -4%, rgba(96,128,168,.26), transparent 68%),
+    radial-gradient(40% 34% at 0% 26%, rgba(200,36,28,.05), transparent 70%),
+    radial-gradient(52% 44% at 52% 108%, rgba(40,54,74,.42), transparent 70%);
+}
+.rx-env__scene--politica .rx-env__layer--grid{
+  inset:0;
+  background-image:
+    linear-gradient(rgba(160,180,208,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160,180,208,.055) 1px, transparent 1px),
+    linear-gradient(rgba(160,180,208,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160,180,208,.028) 1px, transparent 1px);
+  background-size:128px 128px, 128px 128px, 32px 32px, 32px 32px;
+  -webkit-mask-image:radial-gradient(90% 80% at 70% 8%, #000 0%, transparent 74%);
+  mask-image:radial-gradient(90% 80% at 70% 8%, #000 0%, transparent 74%);
+}
+
+/* contato: fim de tarde quente + bokeh */
+.rx-env__scene--contato .rx-env__layer--glow{
+  background:
+    radial-gradient(42% 34% at 12% -2%, rgba(255,128,54,.14), transparent 68%),
+    radial-gradient(38% 32% at 90% 22%, rgba(196,40,28,.08), transparent 70%),
+    radial-gradient(50% 44% at 46% 110%, rgba(56,60,68,.40), transparent 72%);
+}
+.rx-env__scene--contato .rx-env__layer--bokeh{
+  inset:auto 0 -22% 0;
+  height:84%;
+  background:url("textures/bokeh-city.webp") center/cover no-repeat;
+  opacity:.20;
+  mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 40%, #000 74%, transparent 100%);
+  mask-image:linear-gradient(180deg, transparent 0%, #000 40%, #000 74%, transparent 100%);
+}
+
+/* WebGL atmosferico (luz volumetrica + spotlights) e poeira/brasas */
+.rx-env__gl,
+.rx-env__dust{
+  display:block;
+  width:100%;
+  height:100%;
+  mix-blend-mode:screen;
+}
+.rx-env__gl{opacity:.74;transition:opacity .6s ease}
+.rx-env__dust{opacity:.85}
+
+/* textura metalica escovada + micro-perfuracao nas bordas (some no centro) */
+.rx-env__metal{
+  background:
+    repeating-linear-gradient(112deg, rgba(255,255,255,.02) 0 1px, transparent 1px 9px),
+    radial-gradient(rgba(201,207,216,.085) .7px, transparent 1.1px),
+    linear-gradient(104deg, rgba(255,255,255,.055) 0%, transparent 15%, transparent 85%, rgba(255,255,255,.04) 100%);
+  background-size:auto, 26px 26px, auto;
+  opacity:.62;
+  -webkit-mask-image:radial-gradient(118% 104% at 50% 44%, transparent 34%, #000 100%);
+  mask-image:radial-gradient(118% 104% at 50% 44%, transparent 34%, #000 100%);
+}
+
+.rx-env__grain{
+  inset:-2px;
+  background:url("textures/grain.png") repeat;
+  background-size:128px 128px;
+  opacity:.06;
+  mix-blend-mode:overlay;
+}
+.rx-env__vignette{
+  background:
+    radial-gradient(118% 100% at 50% 42%, transparent 46%, rgba(3,4,6,.55) 100%),
+    linear-gradient(180deg, rgba(3,4,6,.55) 0%, transparent 11%, transparent 86%, rgba(3,4,6,.66) 100%);
+}
+
+/* dia: ambiente mais frio/limpo (a cena diurna assume no hero) */
+html[data-rx-mode="day"] .rx-env__base{
+  background:
+    radial-gradient(112% 80% at 78% -10%, rgba(126,160,205,.16), transparent 58%),
+    radial-gradient(90% 76% at 4% 22%, rgba(60,84,118,.18), transparent 62%),
+    radial-gradient(90% 88% at 50% 114%, rgba(46,58,78,.5), transparent 68%),
+    linear-gradient(180deg, #080a0e 0%, #0a0d12 38%, #060709 100%);
+}
+html[data-rx-mode="day"] .rx-env__scene--builds .rx-env__layer--far{
+  background:
+    radial-gradient(42% 32% at 82% 2%, rgba(255,204,146,.18), transparent 68%),
+    radial-gradient(34% 28% at 12% 26%, rgba(84,116,156,.18), transparent 70%);
+}
+html[data-rx-mode="day"] .rx-env__gl{opacity:.5}
+html[data-rx-mode="day"] .rx-env__scene--builds .rx-env__layer--bokeh{opacity:.18}
+html[data-rx-state="politica"] .rx-env__gl{opacity:.26}
+html[data-rx-state="contato"] .rx-env__gl{opacity:.36}
+html[data-rx-state="politica"] .rx-env__dust{opacity:.45}
+html.rx-below-hero .rx-env__gl{opacity:.48}
+html.rx-below-hero[data-rx-mode="day"] .rx-env__gl{opacity:.38}
+
+/* dia: o palco interno da aba builds acompanha a cena diurna (aco + sol) */
+html[data-rx-mode="day"] .rx-panel-stage--builds .rx-panel-stage__glow{
+  background:
+    radial-gradient(44% 32% at 86% 6%, rgba(255,206,150,.15), transparent 66%),
+    radial-gradient(38% 28% at 4% 34%, rgba(84,116,156,.12), transparent 68%),
+    radial-gradient(60% 50% at 44% 94%, rgba(54,68,90,.34), transparent 72%);
+}
+html[data-rx-mode="day"] .rx-panel-stage--builds .rx-panel-stage__bokeh{opacity:.10}
+html[data-rx-mode="day"] .rx-panel-stage--builds .rx-panel-stage__horizon{
+  background:
+    radial-gradient(46% 100% at 50% 100%, rgba(255,196,132,.15), transparent 70%),
+    linear-gradient(0deg, rgba(140,170,205,.10), transparent 44%);
+}
+html[data-rx-mode="day"] .rx-panel-stage--builds .rx-panel-stage__shaft{
+  background:linear-gradient(104deg, transparent 38%, rgba(190,214,240,.06) 47%, transparent 54%, rgba(255,186,120,.05) 61%, transparent 69%);
+}
+
+/* =====================================================================
+   2. CONTROLE DE CENARIO (DIA / NOITE) — so na aba builds, dentro do hero
+   ===================================================================== */
+.rx-scene-toggle{
+  position:fixed;
+  left:18px;
+  bottom:18px;
+  z-index:70;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px 8px 13px;
+  border:1px solid var(--rx-hair);
+  border-radius:2px;
+  background:linear-gradient(180deg, rgba(14,16,22,.84), rgba(7,8,11,.92));
+  color:var(--rx-ash);
+  font-family:var(--mono);
+  font-size:9px;
+  line-height:1;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  cursor:pointer;
+  -webkit-backdrop-filter:blur(9px);
+  backdrop-filter:blur(9px);
+  box-shadow:0 12px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+  opacity:0;
+  transform:translateY(8px);
+  pointer-events:none;
+  transition:opacity .35s ease, transform .35s ease, border-color .2s ease, color .2s ease;
+}
+html.rx-on[data-rx-state="builds"]:not(.rx-below-hero) .rx-scene-toggle{
+  opacity:1;
+  transform:none;
+  pointer-events:auto;
+}
+.rx-scene-toggle:hover{border-color:rgba(255,106,31,.55);color:var(--rx-silver)}
+.rx-scene-toggle:focus-visible{outline:2px solid var(--rx-ember);outline-offset:2px}
+.rx-scene-toggle__k{
+  padding-right:9px;
+  border-right:1px solid var(--rx-hair);
+  color:#6c7482;
+  letter-spacing:.2em;
+}
+.rx-scene-toggle__opt{
+  position:relative;
+  padding:2px 4px 5px;
+  color:#6c7482;
+  transition:color .25s ease;
+}
+.rx-scene-toggle__opt::after{
+  content:"";
+  position:absolute;
+  left:4px;
+  right:4px;
+  bottom:0;
+  height:1px;
+  background:transparent;
+  transition:background .25s ease, box-shadow .25s ease;
+}
+html:not([data-rx-mode="day"]) .rx-scene-toggle__opt[data-rx-mode="night"],
+html[data-rx-mode="day"] .rx-scene-toggle__opt[data-rx-mode="day"]{
+  color:var(--rx-ember-2);
+  text-shadow:0 0 14px rgba(255,106,31,.55);
+}
+html:not([data-rx-mode="day"]) .rx-scene-toggle__opt[data-rx-mode="night"]::after,
+html[data-rx-mode="day"] .rx-scene-toggle__opt[data-rx-mode="day"]::after{
+  background:var(--rx-ember);
+  box-shadow:0 0 9px rgba(255,106,31,.8);
+}
+
+/* =====================================================================
+   3. GATE / LOGIN — fundo cinematografico (apenas camadas de fundo)
+   ===================================================================== */
+.gate{background:#050608}
+
+.gate-bg{
+  inset:-2%;
+  background-color:#050608;
+  background-image:url("scenes/gate-night-1920.webp");
+  background-image:-webkit-image-set(url("scenes/gate-night-1920.avif") type("image/avif"), url("scenes/gate-night-1920.webp") type("image/webp"));
+  background-image:image-set(url("scenes/gate-night-1920.avif") type("image/avif"), url("scenes/gate-night-1920.webp") type("image/webp"));
+  background-position:center 36%;
+  background-size:cover;
+  background-repeat:no-repeat;
+  filter:saturate(1.04) contrast(1.03) brightness(1.02);
+  transform-origin:56% 42%;
+  animation:rxGateDrift 42s ease-in-out infinite alternate;
+  will-change:transform;
+}
+/* raios volumetricos + brilho de horizonte (camada de luz) */
+.gate-bg::before{
+  content:"";
+  position:absolute;
+  inset:-10% -6%;
+  background:
+    radial-gradient(40% 30% at 33% 50%, rgba(255,150,80,.22), transparent 70%),
+    linear-gradient(104deg, transparent 28%, rgba(255,132,62,.12) 37%, transparent 44%, rgba(255,92,42,.08) 50%, transparent 57%);
+  mix-blend-mode:screen;
+  opacity:.85;
+  animation:rxGateRays 17s ease-in-out infinite alternate;
+  will-change:transform, opacity;
+}
+/* escurecimento cinematico: texto a esquerda, card a direita, base grafite */
+.gate-bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(56% 46% at 36% 60%, rgba(255,104,36,.18), transparent 70%),
+    radial-gradient(44% 44% at 78% 16%, rgba(190,30,24,.15), transparent 72%),
+    linear-gradient(90deg, rgba(4,5,8,.93) 0%, rgba(4,5,8,.78) 26%, rgba(4,5,8,.44) 48%, rgba(4,5,8,.54) 72%, rgba(4,5,8,.88) 100%),
+    linear-gradient(180deg, rgba(4,5,8,.72) 0%, rgba(4,5,8,.14) 22%, rgba(4,5,8,.22) 56%, rgba(4,5,8,.92) 100%);
+}
+/* grade tecnica: aco neutro no lugar do verde */
+.gate-grid{
+  background-image:
+    linear-gradient(rgba(201,207,216,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,207,216,.05) 1px, transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(#000 0, #000 40%, transparent 84%);
+  mask-image:radial-gradient(#000 0, #000 40%, transparent 84%);
+  opacity:.8;
+}
+
+/* =====================================================================
+   4. HERO (aba builds) — palco cinematografico em camadas com profundidade
+   Estrutura dentro de .hero-bg:
+   camera > shot (noite/dia) · sky (luz) · haze · near (primeiro plano)
+   rays · shade (legibilidade) · spot (luz que segue o cursor)
+   ===================================================================== */
+.hero{isolation:isolate}
+
+.hero-bg{
+  position:absolute;
+  z-index:0;
+  top:-78px;
+  bottom:auto;
+  left:50%;
+  right:auto;
+  width:100vw;
+  height:calc(100% + 78px);
+  margin-left:-50vw;
+  background:none;
+  opacity:1;
+  filter:none;
+  -webkit-mask-image:none;
+  mask-image:none;
+  overflow:hidden;
+  pointer-events:none;
+  contain:paint;
+  /* funde a base do palco no ambiente (sem costura entre hero e secao) */
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 calc(100% - 176px), rgba(0,0,0,.55) calc(100% - 84px), transparent 100%);
+  mask-image:linear-gradient(180deg, #000 0%, #000 calc(100% - 176px), rgba(0,0,0,.55) calc(100% - 84px), transparent 100%);
+  --rx-mx:30%;
+  --rx-my:26%;
+}
+.hero-bg > div{position:absolute;pointer-events:none}
+
+.rx-hero__photo{
+  inset:0;
+  z-index:1;
+  overflow:hidden;
+  background:transparent;
+  will-change:clip-path, opacity;
+}
+.rx-hero__camera{
+  position:absolute;
+  inset:-2.5% -1.5%;
+  transform-origin:50% 42%;
+  will-change:transform;
+}
+.rx-hero__shot{
+  position:absolute;
+  inset:0;
+  background-position:center 42%;
+  background-size:cover;
+  background-repeat:no-repeat;
+  transition:opacity 1.05s var(--rx-ease);
+  will-change:transform, opacity;
+}
+.rx-hero__shot--night{
+  background-image:url("scenes/hero-night-2240.webp");
+  background-image:-webkit-image-set(url("scenes/hero-night-2240.avif") type("image/avif"), url("scenes/hero-night-2240.webp") type("image/webp"));
+  background-image:image-set(url("scenes/hero-night-2240.avif") type("image/avif"), url("scenes/hero-night-2240.webp") type("image/webp"));
+}
+.rx-hero__shot--day{
+  background-image:url("scenes/hero-day-1920.webp");
+  background-image:-webkit-image-set(url("scenes/hero-day-1920.avif") type("image/avif"), url("scenes/hero-day-1920.webp") type("image/webp"));
+  background-image:image-set(url("scenes/hero-day-1920.avif") type("image/avif"), url("scenes/hero-day-1920.webp") type("image/webp"));
+  background-position:center 46%;
+  filter:brightness(1.12) saturate(1.02);
+  opacity:0;
+}
+html[data-rx-mode="day"] .rx-hero__shot--night{opacity:0}
+html[data-rx-mode="day"] .rx-hero__shot--day{opacity:1}
+
+/* luz de horizonte (aditiva sobre a foto) */
+.rx-hero__sky{
+  inset:0;
+  z-index:2;
+  mix-blend-mode:screen;
+  opacity:.92;
+  background:
+    radial-gradient(40% 32% at 27% 48%, rgba(255,118,44,.30), transparent 70%),
+    radial-gradient(28% 24% at 80% 18%, rgba(214,48,28,.20), transparent 72%),
+    linear-gradient(180deg, rgba(255,150,80,.08) 0%, transparent 20%, transparent 68%, rgba(255,106,31,.09) 100%);
+  transition:opacity .9s ease;
+}
+html[data-rx-mode="day"] .rx-hero__sky{
+  opacity:.62;
+  background:
+    radial-gradient(30% 26% at 76% 22%, rgba(255,232,198,.26), transparent 70%),
+    linear-gradient(180deg, rgba(168,196,228,.10) 0%, transparent 26%, transparent 72%, rgba(255,170,96,.08) 100%);
+}
+
+/* nevoa/atmosfera que se move devagar */
+.rx-hero__haze{
+  inset:-12% -6%;
+  z-index:3;
+  mix-blend-mode:screen;
+  opacity:.78;
+  background:
+    radial-gradient(36% 28% at 34% 58%, rgba(255,140,70,.15), transparent 70%),
+    radial-gradient(44% 32% at 62% 44%, rgba(190,40,26,.20), transparent 72%),
+    linear-gradient(98deg, transparent 32%, rgba(255,130,64,.10) 43%, transparent 51%, rgba(220,60,36,.08) 62%, transparent 72%);
+  animation:rxHazeDrift 26s ease-in-out infinite alternate;
+  will-change:transform;
+}
+
+/* primeiro plano (faixa inferior ampliada da cena) — sobe mais rapido no scroll */
+.rx-hero__near{
+  left:0;
+  right:0;
+  bottom:-2%;
+  height:46%;
+  z-index:4;
+  background-position:center bottom;
+  background-size:cover;
+  background-repeat:no-repeat;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, rgba(0,0,0,.55) 26%, #000 52%, #000 100%);
+  mask-image:linear-gradient(180deg, transparent 0%, rgba(0,0,0,.55) 26%, #000 52%, #000 100%);
+  transition:opacity 1.05s var(--rx-ease);
+  will-change:transform, opacity;
+}
+.rx-hero__near--night{
+  background-image:url("scenes/hero-night-near-1920.webp");
+  background-image:-webkit-image-set(url("scenes/hero-night-near-1920.avif") type("image/avif"), url("scenes/hero-night-near-1920.webp") type("image/webp"));
+  background-image:image-set(url("scenes/hero-night-near-1920.avif") type("image/avif"), url("scenes/hero-night-near-1920.webp") type("image/webp"));
+  mix-blend-mode:screen;
+  opacity:.92;
+  filter:saturate(1.08) brightness(1.04);
+}
+.rx-hero__near--day{
+  background-image:url("scenes/hero-day-near-1920.webp");
+  background-image:-webkit-image-set(url("scenes/hero-day-near-1920.avif") type("image/avif"), url("scenes/hero-day-near-1920.webp") type("image/webp"));
+  background-image:image-set(url("scenes/hero-day-near-1920.avif") type("image/avif"), url("scenes/hero-day-near-1920.webp") type("image/webp"));
+  opacity:0;
+}
+html[data-rx-mode="day"] .rx-hero__near--night{opacity:0}
+html[data-rx-mode="day"] .rx-hero__near--day{opacity:.9}
+
+/* feixes de luz diagonais */
+.rx-hero__rays{
+  inset:-14% -6%;
+  z-index:5;
+  mix-blend-mode:screen;
+  opacity:.72;
+  background:
+    linear-gradient(103deg, transparent 34%, rgba(255,132,62,.11) 41%, transparent 46%, rgba(255,96,44,.07) 51%, transparent 57%, rgba(255,150,90,.06) 62%, transparent 67%),
+    radial-gradient(24% 30% at 62% 30%, rgba(255,140,80,.14), transparent 72%);
+  animation:rxRaysDrift 15s ease-in-out infinite alternate;
+  will-change:transform, opacity;
+}
+
+/* escurecimento para legibilidade + fusao com a pagina */
+.rx-hero__shade{
+  inset:0;
+  z-index:6;
+  background:
+    radial-gradient(72% 48% at 52% -10%, rgba(16,24,38,.58), transparent 72%),
+    linear-gradient(90deg, rgba(5,6,9,.95) 0%, rgba(5,6,9,.88) 24%, rgba(5,6,9,.60) 43%, rgba(5,6,9,.30) 60%, rgba(5,6,9,.26) 78%, rgba(5,6,9,.44) 100%),
+    linear-gradient(180deg, rgba(5,6,9,.92) 0%, rgba(5,6,9,.36) 13%, rgba(5,6,9,.04) 36%, rgba(5,6,9,.20) 62%, rgba(5,6,9,.56) 84%, rgba(5,6,9,.74) 100%);
+}
+html[data-rx-mode="day"] .rx-hero__shade{
+  background:
+    radial-gradient(72% 48% at 52% -10%, rgba(16,24,38,.50), transparent 72%),
+    linear-gradient(90deg, rgba(5,6,9,.95) 0%, rgba(5,6,9,.88) 24%, rgba(5,6,9,.58) 43%, rgba(5,6,9,.30) 60%, rgba(5,6,9,.26) 78%, rgba(5,6,9,.46) 100%),
+    linear-gradient(180deg, rgba(5,6,9,.92) 0%, rgba(5,6,9,.30) 13%, rgba(5,6,9,.04) 36%, rgba(5,6,9,.22) 62%, rgba(5,6,9,.58) 84%, rgba(5,6,9,.76) 100%);
+}
+
+/* spotlight suave que acompanha o cursor (variaveis --rx-mx / --rx-my) */
+.rx-hero__spot{
+  inset:0;
+  z-index:7;
+  mix-blend-mode:screen;
+  background:radial-gradient(480px 400px at var(--rx-mx) var(--rx-my), rgba(255,126,52,.20), rgba(210,54,30,.08) 42%, transparent 72%);
+  opacity:.95;
+  transition:opacity .6s ease;
+}
+html[data-rx-mode="day"] .rx-hero__spot{
+  background:radial-gradient(480px 400px at var(--rx-mx) var(--rx-my), rgba(255,236,206,.20), rgba(160,190,225,.08) 42%, transparent 72%);
+}
+
+/* =====================================================================
+   5. PALCOS DAS ABAS (faixas full-bleed atras do conteudo das abas)
+   ===================================================================== */
+#tab-builds,
+#tab-politica,
+#tab-contato{position:relative;isolation:isolate}
+
+.rx-panel-stage{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+.rx-panel-stage > div{
+  position:absolute;
+  left:50%;
+  width:100vw;
+  margin-left:-50vw;
+  pointer-events:none;
+}
+
+/* ---- builds: brasa urbana, bokeh distante, feixe e horizonte ---- */
+.rx-panel-stage--builds .rx-panel-stage__glow{
+  top:0;
+  height:76%;
+  background:
+    radial-gradient(44% 32% at 86% 6%, rgba(255,106,31,.15), transparent 66%),
+    radial-gradient(38% 28% at 4% 34%, rgba(179,24,26,.09), transparent 68%),
+    radial-gradient(60% 50% at 44% 94%, rgba(40,54,74,.34), transparent 72%);
+}
+.rx-panel-stage--builds .rx-panel-stage__bokeh{
+  top:24%;
+  height:34%;
+  background:url("textures/bokeh-city.webp") center/cover no-repeat;
+  opacity:.22;
+  mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 26%, #000 72%, transparent 100%);
+  mask-image:linear-gradient(180deg, transparent 0%, #000 26%, #000 72%, transparent 100%);
+  will-change:transform;
+}
+.rx-panel-stage--builds .rx-panel-stage__shaft{
+  top:10%;
+  height:70%;
+  background:linear-gradient(104deg, transparent 38%, rgba(255,132,62,.075) 47%, transparent 54%, rgba(210,56,32,.055) 61%, transparent 69%);
+  mix-blend-mode:screen;
+}
+.rx-panel-stage--builds .rx-panel-stage__horizon{
+  bottom:-40px;
+  height:300px;
+  background:
+    radial-gradient(46% 100% at 50% 100%, rgba(255,106,31,.22), transparent 70%),
+    linear-gradient(0deg, rgba(255,130,60,.13), transparent 44%);
+}
+
+/* ---- politica: aco frio + malha tecnica + horizonte ---- */
+.rx-panel-stage--policy .rx-panel-stage__glow{
+  top:0;
+  height:100%;
+  background:
+    radial-gradient(44% 30% at 90% 2%, rgba(96,128,168,.30), transparent 68%),
+    radial-gradient(38% 26% at 2% 28%, rgba(200,36,28,.045), transparent 70%),
+    radial-gradient(58% 40% at 50% 100%, rgba(40,54,74,.34), transparent 72%);
+}
+.rx-panel-stage--policy .rx-panel-stage__blueprint{
+  top:0;
+  height:100%;
+  background-image:
+    linear-gradient(rgba(160,180,208,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160,180,208,.055) 1px, transparent 1px),
+    linear-gradient(rgba(160,180,208,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160,180,208,.028) 1px, transparent 1px);
+  background-size:128px 128px, 128px 128px, 32px 32px, 32px 32px;
+  -webkit-mask-image:radial-gradient(84% 58% at 72% 6%, #000 0%, transparent 78%);
+  mask-image:radial-gradient(84% 58% at 72% 6%, #000 0%, transparent 78%);
+  opacity:.86;
+}
+.rx-panel-stage--policy .rx-panel-stage__horizon{
+  bottom:-40px;
+  height:260px;
+  background:
+    radial-gradient(42% 100% at 50% 100%, rgba(200,40,30,.18), transparent 70%),
+    linear-gradient(0deg, rgba(160,56,40,.10), transparent 44%);
+}
+
+/* ---- contato: calor de fim de tarde + bokeh + horizonte ---- */
+.rx-panel-stage--contact .rx-panel-stage__glow{
+  top:0;
+  height:100%;
+  background:
+    radial-gradient(42% 30% at 10% 0%, rgba(255,128,54,.11), transparent 68%),
+    radial-gradient(38% 26% at 92% 22%, rgba(196,40,28,.07), transparent 70%),
+    radial-gradient(58% 40% at 50% 100%, rgba(52,58,68,.36), transparent 72%);
+}
+.rx-panel-stage--contact .rx-panel-stage__bokeh{
+  top:30%;
+  height:34%;
+  background:url("textures/bokeh-city.webp") center/cover no-repeat;
+  opacity:.17;
+  mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 30%, #000 72%, transparent 100%);
+  mask-image:linear-gradient(180deg, transparent 0%, #000 30%, #000 72%, transparent 100%);
+  will-change:transform;
+}
+.rx-panel-stage--contact .rx-panel-stage__horizon{
+  bottom:-40px;
+  height:280px;
+  background:
+    radial-gradient(46% 100% at 50% 100%, rgba(255,116,48,.22), transparent 70%),
+    linear-gradient(0deg, rgba(255,130,64,.12), transparent 44%);
+}
+
+/* =====================================================================
+   6. CABECALHOS DE PAGINA (politica / contato) — cena full-bleed propria
+   ===================================================================== */
+.page-head{position:relative;isolation:isolate}
+
+.rx-head-stage{
+  position:absolute;
+  z-index:-1;
+  top:-62px;
+  bottom:0;
+  left:50%;
+  width:100vw;
+  margin-left:-50vw;
+  overflow:hidden;
+  pointer-events:none;
+  background:#06070a;
+  contain:paint;
+  /* a cena se dissolve no ambiente antes da borda inferior do cabecalho */
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 60%, rgba(0,0,0,.62) 84%, transparent 100%);
+  mask-image:linear-gradient(180deg, #000 0%, #000 60%, rgba(0,0,0,.62) 84%, transparent 100%);
+}
+.rx-head-stage > div{position:absolute;inset:0;pointer-events:none}
+.rx-head-stage__media{overflow:hidden}
+.rx-head-stage__img{
+  position:absolute;
+  inset:-9% -2%;
+  background-position:center 44%;
+  background-size:cover;
+  background-repeat:no-repeat;
+  will-change:transform, clip-path;
+}
+#tab-politica .rx-head-stage__img{
+  background-image:url("scenes/policy-band-1920.webp");
+  background-image:-webkit-image-set(url("scenes/policy-band-1920.avif") type("image/avif"), url("scenes/policy-band-1920.webp") type("image/webp"));
+  background-image:image-set(url("scenes/policy-band-1920.avif") type("image/avif"), url("scenes/policy-band-1920.webp") type("image/webp"));
+  background-position:center 42%;
+  filter:brightness(1.02) saturate(.92) contrast(1.06);
+}
+#tab-contato .rx-head-stage__img{
+  background-image:url("scenes/contact-band-1600.webp");
+  background-image:-webkit-image-set(url("scenes/contact-band-1600.avif") type("image/avif"), url("scenes/contact-band-1600.webp") type("image/webp"));
+  background-image:image-set(url("scenes/contact-band-1600.avif") type("image/avif"), url("scenes/contact-band-1600.webp") type("image/webp"));
+  background-position:center 36%;
+  filter:brightness(.74) saturate(1) contrast(1.05);
+}
+
+.rx-head-stage__light{mix-blend-mode:screen}
+#tab-politica .rx-head-stage__light{
+  background:
+    radial-gradient(46% 110% at 80% 10%, rgba(96,128,168,.30), transparent 70%),
+    radial-gradient(36% 92% at 10% 70%, rgba(255,106,31,.10), transparent 72%),
+    linear-gradient(100deg, transparent 38%, rgba(190,215,245,.07) 47%, transparent 55%, rgba(255,130,70,.04) 63%, transparent 70%);
+}
+#tab-contato .rx-head-stage__light{
+  background:
+    radial-gradient(42% 106% at 30% 38%, rgba(255,134,58,.24), transparent 72%),
+    radial-gradient(38% 92% at 88% 24%, rgba(196,40,26,.15), transparent 72%),
+    linear-gradient(104deg, transparent 36%, rgba(255,150,80,.07) 46%, transparent 54%);
+}
+
+.rx-head-stage__shade{
+  background:
+    linear-gradient(90deg, rgba(5,6,9,.88) 0%, rgba(5,6,9,.68) 34%, rgba(5,6,9,.36) 64%, rgba(5,6,9,.46) 100%),
+    linear-gradient(180deg, rgba(5,6,9,.64) 0%, rgba(5,6,9,.16) 30%, rgba(5,6,9,.38) 66%, rgba(5,6,9,.88) 100%);
+}
+
+/* =====================================================================
+   7. FOOTER — fio de horizonte (desligado na aba jailbreak)
+   ===================================================================== */
+.foot{position:relative;isolation:isolate}
+.foot::before,
+.foot::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  width:100vw;
+  margin-left:-50vw;
+  pointer-events:none;
+  z-index:-1;
+}
+.foot::before{
+  top:-1px;
+  height:1px;
+  background:linear-gradient(90deg, transparent 4%, rgba(201,207,216,.16) 22%, rgba(255,106,31,.55) 50%, rgba(201,207,216,.16) 78%, transparent 96%);
+  opacity:.75;
+}
+.foot::after{
+  top:-1px;
+  height:170px;
+  background:
+    radial-gradient(42% 100% at 50% 0%, rgba(255,106,31,.20), transparent 72%),
+    radial-gradient(30% 80% at 22% 0%, rgba(179,24,26,.12), transparent 74%),
+    radial-gradient(30% 80% at 80% 0%, rgba(84,112,150,.14), transparent 74%);
+}
+html[data-rx-state="jailbreak"] .foot::before,
+html[data-rx-state="jailbreak"] .foot::after,
+body:has(#tab-jailbreak.active) .foot::before,
+body:has(#tab-jailbreak.active) .foot::after{display:none}
+
+/* =====================================================================
+   8. KEYFRAMES (o bloco global de prefers-reduced-motion do site ja
+   neutraliza todas elas)
+   ===================================================================== */
+@keyframes rxGateDrift{
+  from{transform:scale(1.015) translate3d(0,0,0)}
+  to{transform:scale(1.085) translate3d(-1.2%,-.9%,0)}
+}
+@keyframes rxGateRays{
+  from{transform:translate3d(-1.6%,0,0);opacity:.62}
+  to{transform:translate3d(1.6%,-1.2%,0);opacity:.95}
+}
+@keyframes rxHazeDrift{
+  from{transform:translate3d(-1.4%,.4%,0) scale(1.02)}
+  to{transform:translate3d(1.4%,-.6%,0) scale(1.05)}
+}
+@keyframes rxRaysDrift{
+  from{transform:translate3d(-1.8%,0,0);opacity:.55}
+  to{transform:translate3d(1.8%,-.8%,0);opacity:.86}
+}
+
+/* =====================================================================
+   9. RESPONSIVO
+   ===================================================================== */
+@media(max-width:1040px){
+  .rx-scene-toggle{left:14px;bottom:14px}
+}
+
+@media(max-width:720px){
+  /* cenas em resolucao menor (mobile) */
+  .gate-bg{
+    background-image:url("scenes/gate-night-1280.webp");
+    background-image:-webkit-image-set(url("scenes/gate-night-1280.avif") type("image/avif"), url("scenes/gate-night-1280.webp") type("image/webp"));
+    background-image:image-set(url("scenes/gate-night-1280.avif") type("image/avif"), url("scenes/gate-night-1280.webp") type("image/webp"));
+    background-position:60% 34%;
+  }
+  .rx-hero__shot--night{
+    background-image:url("scenes/hero-night-1280.webp");
+    background-image:-webkit-image-set(url("scenes/hero-night-1280.avif") type("image/avif"), url("scenes/hero-night-1280.webp") type("image/webp"));
+    background-image:image-set(url("scenes/hero-night-1280.avif") type("image/avif"), url("scenes/hero-night-1280.webp") type("image/webp"));
+    background-position:56% 40%;
+  }
+  .rx-hero__shot--day{
+    background-image:url("scenes/hero-day-1280.webp");
+    background-image:-webkit-image-set(url("scenes/hero-day-1280.avif") type("image/avif"), url("scenes/hero-day-1280.webp") type("image/webp"));
+    background-image:image-set(url("scenes/hero-day-1280.avif") type("image/avif"), url("scenes/hero-day-1280.webp") type("image/webp"));
+    background-position:58% 40%;
+  }
+  .rx-hero__near--night{
+    background-image:url("scenes/hero-night-near-960.webp");
+    background-image:-webkit-image-set(url("scenes/hero-night-near-960.avif") type("image/avif"), url("scenes/hero-night-near-960.webp") type("image/webp"));
+    background-image:image-set(url("scenes/hero-night-near-960.avif") type("image/avif"), url("scenes/hero-night-near-960.webp") type("image/webp"));
+  }
+  .rx-hero__near--day{
+    background-image:url("scenes/hero-day-near-960.webp");
+    background-image:-webkit-image-set(url("scenes/hero-day-near-960.avif") type("image/avif"), url("scenes/hero-day-near-960.webp") type("image/webp"));
+    background-image:image-set(url("scenes/hero-day-near-960.avif") type("image/avif"), url("scenes/hero-day-near-960.webp") type("image/webp"));
+  }
+  #tab-politica .rx-head-stage__img{
+    background-image:url("scenes/policy-band-960.webp");
+    background-image:-webkit-image-set(url("scenes/policy-band-960.avif") type("image/avif"), url("scenes/policy-band-960.webp") type("image/webp"));
+    background-image:image-set(url("scenes/policy-band-960.avif") type("image/avif"), url("scenes/policy-band-960.webp") type("image/webp"));
+    background-position:0% 40%;
+  }
+  #tab-contato .rx-head-stage__img{
+    background-image:url("scenes/contact-band-960.webp");
+    background-image:-webkit-image-set(url("scenes/contact-band-960.avif") type("image/avif"), url("scenes/contact-band-960.webp") type("image/webp"));
+    background-image:image-set(url("scenes/contact-band-960.avif") type("image/avif"), url("scenes/contact-band-960.webp") type("image/webp"));
+    background-position:50% 36%;
+  }
+
+  .hero-bg{top:-56px;height:calc(100% + 56px)}
+  .rx-hero__shade,
+  html[data-rx-mode="day"] .rx-hero__shade{
+    background:
+      linear-gradient(180deg, rgba(5,6,9,.90) 0%, rgba(5,6,9,.52) 16%, rgba(5,6,9,.38) 42%, rgba(5,6,9,.60) 74%, rgba(5,6,9,.78) 100%),
+      linear-gradient(90deg, rgba(5,6,9,.55) 0%, rgba(5,6,9,.18) 60%, rgba(5,6,9,.30) 100%);
+  }
+  .rx-hero__near{height:36%}
+  .rx-hero__spot{background:radial-gradient(320px 280px at var(--rx-mx) var(--rx-my), rgba(255,126,52,.16), transparent 72%)}
+
+  .rx-scene-toggle{left:auto;right:12px;top:92px;bottom:auto;padding:7px 9px;gap:6px;font-size:8px;letter-spacing:.12em;transform:translateY(-6px)}
+  html.rx-on[data-rx-state="builds"]:not(.rx-below-hero) .rx-scene-toggle{transform:none}
+  .rx-scene-toggle__k{display:none}
+
+  .rx-head-stage__shade{
+    background:
+      linear-gradient(180deg, rgba(5,6,9,.72) 0%, rgba(5,6,9,.26) 34%, rgba(5,6,9,.50) 68%, rgba(5,6,9,.94) 100%),
+      linear-gradient(90deg, rgba(5,6,9,.62) 0%, rgba(5,6,9,.22) 70%);
+  }
+  .rx-env__metal{opacity:.45}
+}
+
+/* =====================================================================
+   10. MOVIMENTO REDUZIDO / SEM WEBGL / IMPRESSAO
+   ===================================================================== */
+@media(prefers-reduced-motion:reduce){
+  .gate-bg,
+  .gate-bg::before,
+  .rx-hero__haze,
+  .rx-hero__rays{animation:none !important}
+  .rx-hero__shot,
+  .rx-hero__near,
+  .rx-env__scene{transition:none}
+}
+
+html.rx-no-gl .rx-env__gl{display:none}
+html.rx-no-gl .rx-env__base{
+  background:
+    radial-gradient(46% 40% at 80% -6%, rgba(255,112,40,.26), transparent 62%),
+    radial-gradient(40% 36% at 6% 24%, rgba(190,30,26,.20), transparent 66%),
+    radial-gradient(52% 46% at 42% 60%, rgba(70,92,126,.20), transparent 70%),
+    radial-gradient(90% 88% at 50% 114%, rgba(36,48,66,.55), transparent 68%),
+    linear-gradient(180deg, #07090d 0%, #080a0f 36%, #050608 100%);
+}
+
+@media print{
+  .rx-env,.rx-scene-toggle,.rx-panel-stage,.rx-head-stage,.hero-bg{display:none !important}
+  .foot::before,.foot::after{display:none}
+}

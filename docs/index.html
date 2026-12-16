@@ -568,6 +568,7 @@
     .share-row .btn-main{width:100%;justify-content:center}
   }
 </style>
+<link rel="stylesheet" href="assets/redesign/redesign.css">
 </head>
 <body>
 
@@ -634,6 +635,35 @@
   </div>
 </div>
 
+<!-- ===================== RATTZ // AMBIENTE VISUAL (SOMENTE FUNDOS) ===================== -->
+<div class="rx-env" id="rxEnv" aria-hidden="true">
+  <div class="rx-env__base"></div>
+  <div class="rx-env__scenes">
+    <div class="rx-env__scene rx-env__scene--builds">
+      <div class="rx-env__layer rx-env__layer--far" data-rx-depth="-0.12"></div>
+      <div class="rx-env__layer rx-env__layer--bokeh" data-rx-depth="0.1"></div>
+    </div>
+    <div class="rx-env__scene rx-env__scene--politica">
+      <div class="rx-env__layer rx-env__layer--glow" data-rx-depth="-0.08"></div>
+      <div class="rx-env__layer rx-env__layer--grid" data-rx-depth="0.06"></div>
+    </div>
+    <div class="rx-env__scene rx-env__scene--contato">
+      <div class="rx-env__layer rx-env__layer--glow" data-rx-depth="-0.08"></div>
+      <div class="rx-env__layer rx-env__layer--bokeh" data-rx-depth="0.1"></div>
+    </div>
+  </div>
+  <canvas class="rx-env__gl" id="rxGl"></canvas>
+  <canvas class="rx-env__dust" id="rxDust"></canvas>
+  <div class="rx-env__metal"></div>
+  <div class="rx-env__vignette"></div>
+  <div class="rx-env__grain"></div>
+</div>
+<button class="rx-scene-toggle" id="rxSceneToggle" type="button" aria-label="Alternar cenário diurno e noturno" aria-pressed="false" title="Cenário: noite — clique para dia">
+  <span class="rx-scene-toggle__k">CENÁRIO</span>
+  <span class="rx-scene-toggle__opt" data-rx-mode="night">NOITE</span>
+  <span class="rx-scene-toggle__opt" data-rx-mode="day">DIA</span>
+</button>
+
 <!-- ===================== APP ===================== -->
 <div id="app" hidden>
   <header class="top" id="topbar">
@@ -656,8 +686,28 @@
   <main class="wrap">
     <!-- ============ BUILDS ============ -->
     <section class="panel active" id="tab-builds">
+      <div class="rx-panel-stage rx-panel-stage--builds" aria-hidden="true">
+        <div class="rx-panel-stage__glow"></div>
+        <div class="rx-panel-stage__bokeh"></div>
+        <div class="rx-panel-stage__shaft"></div>
+        <div class="rx-panel-stage__horizon"></div>
+      </div>
       <div class="hero">
-        <div class="hero-bg"></div>
+        <div class="hero-bg" aria-hidden="true">
+          <div class="rx-hero__photo">
+            <div class="rx-hero__camera">
+              <div class="rx-hero__shot rx-hero__shot--night"></div>
+              <div class="rx-hero__shot rx-hero__shot--day"></div>
+            </div>
+          </div>
+          <div class="rx-hero__sky"></div>
+          <div class="rx-hero__haze"></div>
+          <div class="rx-hero__near rx-hero__near--night"></div>
+          <div class="rx-hero__near rx-hero__near--day"></div>
+          <div class="rx-hero__rays"></div>
+          <div class="rx-hero__shade"></div>
+          <div class="rx-hero__spot"></div>
+        </div>
         <div class="hero-copy">
           <div class="k">// los santos // build index // 2026</div>
           <h1><span>QUATRO</span> BUILDS.<br><em>ZERO KEY.</em></h1>
@@ -849,7 +899,17 @@
 
     <!-- ============ POLICY ============ -->
     <section class="panel" id="tab-politica">
+      <div class="rx-panel-stage rx-panel-stage--policy" aria-hidden="true">
+        <div class="rx-panel-stage__glow"></div>
+        <div class="rx-panel-stage__blueprint"></div>
+        <div class="rx-panel-stage__horizon"></div>
+      </div>
       <div class="page-head">
+        <div class="rx-head-stage" aria-hidden="true">
+          <div class="rx-head-stage__media"><div class="rx-head-stage__img"></div></div>
+          <div class="rx-head-stage__light"></div>
+          <div class="rx-head-stage__shade"></div>
+        </div>
         <div class="k">// documento // leia antes de usar</div>
         <h1>POLÍTICA DE USO, <span>CRACK E VERIFICAÇÃO</span></h1>
         <p>O que é, o que foi alterado, o que não foi, como conferir o hash e o risco. Sem letra miúda.</p>
@@ -970,7 +1030,17 @@
 
     <!-- ============ CONTACT ============ -->
     <section class="panel" id="tab-contato">
+      <div class="rx-panel-stage rx-panel-stage--contact" aria-hidden="true">
+        <div class="rx-panel-stage__glow"></div>
+        <div class="rx-panel-stage__bokeh"></div>
+        <div class="rx-panel-stage__horizon"></div>
+      </div>
       <div class="page-head">
+        <div class="rx-head-stage" aria-hidden="true">
+          <div class="rx-head-stage__media"><div class="rx-head-stage__img"></div></div>
+          <div class="rx-head-stage__light"></div>
+          <div class="rx-head-stage__shade"></div>
+        </div>
         <div class="k">// contato // comunidade // suporte</div>
         <h1>CANAIS <span>ABERTOS.</span></h1>
         <p>Dúvida, aprendizado, report de build ou apoio aos projetos. Resposta pelo Discord.</p>
@@ -1920,5 +1990,9 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
 
 })();
 </script>
+<!-- RATTZ // redesign de fundos: camadas visuais isoladas (nao alteram a logica do site) -->
+<script src="assets/redesign/vendor/gsap.min.js" defer></script>
+<script src="assets/redesign/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/redesign/redesign.js" defer></script>
 </body>
 </html>
