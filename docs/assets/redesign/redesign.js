@@ -33,7 +33,7 @@
     return !!(c && c.saveData);
   }
 
-  var TABS = ["builds", "politica", "contato", "jailbreak"];
+  var TABS = ["builds", "politica", "contato", "demo", "jailbreak"];
   var gateEl = doc.getElementById("gate");
   var appEl = doc.getElementById("app");
   var panels = Array.prototype.slice.call(doc.querySelectorAll(".panel"));
