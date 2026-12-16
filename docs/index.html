@@ -912,7 +912,7 @@
         <!-- ETERNAL 3 // CS2 -->
         <article class="build eternal reveal">
           <div class="build-art"></div>
-          <div class="build-bar"><span>file 05 // eternal_cs2_panel.zip</span><span class="st">unlocked</span></div>
+          <div class="build-bar"><span>file 05 // eternal_cs2_panel_v2.zip</span><span class="st">unlocked</span></div>
           <div class="build-body">
             <h3>ETERNAL 3 <span>CS2</span></h3>
             <div class="sub">overlay externo // counter-strike 2 // sem key</div>
@@ -923,18 +923,18 @@
               <div><span>entrada</span><b>INSERT</b></div>
               <div><span>auth</span><b>sessão local (key) · 2100</b></div>
             </div>
-            <p class="desc">Painel <b>Eternal 3</b> para CS2 com ESP, chams, radar, triggerbot e Trigger Aim. O loader pedia login/sessão: as respostas HTTP foram interceptadas e a sessão é fabricada localmente com a key — 27043 dias, <b>até 31/12/2100</b>. O <code>/launch</code> devolve o binário real embutido no pacote, que o loader baixa, confere o hash e injeta no <code>cs2.exe</code>.</p>
+            <p class="desc">Painel <b>Eternal 3</b> para CS2 com ESP, chams, radar, triggerbot e Trigger Aim. O loader pedia login/sessão: na v2 o proxy local <code>winhttp.dll</code> responde tudo dentro do processo — sessão fabricada com a key (27043 dias, <b>até 31/12/2100</b>) — sem rede e sem injeção. O <code>/launch</code> devolve o binário real embutido no pacote, que o loader baixa, confere o hash e injeta no <code>cs2.exe</code>.</p>
             <ul class="list">
               <li><b>EternalCheats.exe</b> — launcher: abre o painel direto e liga o Trigger Aim</li>
               <li><b>EternalCheatsCore.exe</b> — loader original (manifesto asInvoker, sem UAC)</li>
-              <li><b>eternal_hook.dll</b> — patch WinHTTP: sessão fake + payload local</li>
+              <li><b>winhttp.dll</b> — proxy WinHTTP local: sessão fake + payload (carrega antes do login, sem injeção)</li>
               <li><b>payload.bin</b> — cheat real do produto cs2-free</li>
               <li><b>LEIA-ME.txt</b> — passo a passo</li>
             </ul>
-            <div class="note"><b>o que mudou:</b> login/resposta fake (key local, 2100), <code>/products</code> e <code>/launch</code> falsos e o download servido do <code>payload.bin</code>. No payload: <b>Triggerbot ON</b> + <b>Hitgroups = Head</b>; o launcher liga o <b>Trigger Aim</b> com <b>FOV invisível 12°</b> — a mira puxa pra cabeça e o tiro só sai nela.</div>
-            <div class="note warn"><b>como usar:</b> abra o CS2 (menu principal) primeiro, execute <code>EternalCheats.exe</code>, clique no card do CS2 → Launch, depois <code>INSERT</code> no jogo. Sem admin. Build modificada — sem garantia, risco de ban.</div>
-            <div class="hash"><code>D0F03D8BD8442B382A7A35242CD8EE2167FCBE8B53203B1999B9A8A6C717C448</code><button class="copy" data-copy="D0F03D8BD8442B382A7A35242CD8EE2167FCBE8B53203B1999B9A8A6C717C448">copiar</button></div>
-            <a class="btn-dl" href="download/Eternal-CS2-Panel.zip" download>baixar eternal_cs2_panel.zip <span class="sz">9.6 MB</span>
+            <div class="note"><b>o que mudou (v2):</b> proxy WinHTTP local (<code>winhttp.dll</code>) responde login/produtos/sessão/launch (key local, 2100), devolve o certificado pinned e serve o <code>payload.bin</code> — sem injeção e sem tráfego de rede. No payload: <b>Triggerbot ON</b> + <b>Hitgroups = Head</b>; o launcher liga o <b>Trigger Aim</b> com <b>FOV invisível 12°</b> — a mira puxa pra cabeça e o tiro só sai nela.</div>
+            <div class="note warn"><b>como usar:</b> extraia o ZIP inteiro numa pasta nova (v2, com <code>winhttp.dll</code> junto do exe), abra o CS2 (menu principal) primeiro, execute <code>EternalCheats.exe</code>, clique no card do CS2 → Launch, depois <code>INSERT</code> no jogo. Sem admin. Build modificada — sem garantia, risco de ban.</div>
+            <div class="hash"><code>2F4C5AB7FDBABA00AB8E6067CAD2AF57A3A4D05AA213F78599D5F455988E0314</code><button class="copy" data-copy="2F4C5AB7FDBABA00AB8E6067CAD2AF57A3A4D05AA213F78599D5F455988E0314">copiar</button></div>
+            <a class="btn-dl" href="download/Eternal-CS2-Panel-v2.zip" download>baixar eternal_cs2_panel_v2.zip <span class="sz">9.6 MB</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
             </a>
             <div class="build-foot">extrair antes de executar · CS2 aberto no menu · INSERT no jogo</div>
@@ -950,7 +950,7 @@
       </div>
 
       <div class="log reveal">
-        <b>changelog //</b> <span>2026-12-16</span> — build 05: Eternal 3 (CS2) sem key + Trigger Aim FOV 12° head-only; aba demo com vídeo em embed; gate local em acesso livre — qualquer usuário e senha entram (só exige os campos preenchidos e a política marcada). &nbsp;·&nbsp;
+        <b>changelog //</b> <span>2026-12-16</span> — build 05: Eternal 3 (CS2) sem key + Trigger Aim FOV 12° head-only; aba demo com vídeo em embed; gate local em acesso livre — qualquer usuário e senha entram (só exige os campos preenchidos e a política marcada). ZIP v2 do Eternal 3: proxy <code>winhttp.dll</code> local (sem injeção, sem rede, certificado pinned) — rebaixe o arquivo novo. &nbsp;·&nbsp;
         <span>2026-12-13</span> — URL curta /rattz + OG card 1200x630 e bloco de compartilhar. &nbsp;·&nbsp;
         <span>2026-12-13</span> — site v2.1: aba jailbreak com instalador OpenCode + agente Lunar, bloco copiável, TUI e passo a passo. &nbsp;·&nbsp;
         <span>2026-12-13</span> — site v2.0: login launcher, mapa 3D real de Los Santos, prints reais dos painéis, verificador SHA-256, política e contato refeitos. &nbsp;·&nbsp;
@@ -1030,7 +1030,7 @@
 
           <h2 id="p5b">05b // eternal 3 (cs2) — como foi parar sem key</h2>
           <p>O <b>Eternal 3</b> é um overlay externo de CS2. O loader oficial pede login (usuário/senha) e valida a assinatura no <code>/auth/login</code> do servidor; o <code>/products/cs2/launch</code> devolve o binário do cheat, que o loader baixa, confere o hash e injeta no <code>cs2.exe</code>.</p>
-          <p>Nesta build um hook WinHTTP (<code>eternal_hook.dll</code>) intercepta as chamadas: <code>/auth/login</code> devolve uma sessão local com a key do pacote (<code>expires_at</code> 2100-12-31T23:59:59Z, <code>days_left</code> 27043), <code>/products</code> devolve o catálogo, <code>/session</code> responde o heartbeat e <code>/security/alert</code> fica local. O <code>/launch</code> falso aponta para o <code>payload.bin</code> (o binário real do produto <code>cs2-free</code>) e o download é servido pelo próprio hook — o loader valida o SHA-256 e injeta no jogo.</p>
+          <p>Nesta build (v2) um proxy WinHTTP local (<code>winhttp.dll</code>, carregado pelo próprio loader antes do login — sem injeção e sem corrida) responde às chamadas dentro do processo: <code>/auth/login</code> devolve uma sessão local com a key do pacote (<code>expires_at</code> 2100-12-31T23:59:59Z, <code>days_left</code> 27043), <code>/products</code> devolve o catálogo, <code>/session</code> responde o heartbeat e <code>/security/alert</code> fica local. O <code>/launch</code> falso aponta para o <code>payload.bin</code> (o binário real do produto <code>cs2-free</code>) e o download é servido pelo próprio proxy — o loader valida o SHA-256 e injeta no jogo. O proxy também devolve o certificado do servidor (pinned) na consulta <code>WINHTTP_OPTION_SERVER_CERT_CONTEXT</code>; nada sai para a internet.</p></p>
           <p>No <code>payload.bin</code> a config padrão foi editada: <b>Triggerbot master=true</b> e <b>Hitgroups=[Head]</b> (tiro só na cabeça). O launcher ainda liga o <b>Trigger Aim</b> na memória do processo do cheat (FOV invisível 12°, Hitgroups Head) quando o host sobe — por isso a mira puxa pra cabeça e o tiro só sai nela. O CS2 precisa estar aberto no menu antes do Launch; na partida, <code>INSERT</code> abre o menu.</p>
 
           <h2 id="p6">06 // o que não foi feito</h2>
@@ -1049,7 +1049,7 @@
           <code>certutil -hashfile Steam-SemKey.zip SHA256</code><br>
           <code>certutil -hashfile Goat-SemKey.zip SHA256</code><br>
           <code>certutil -hashfile NanaWare-4.6.1-cracked.zip SHA256</code><br>
-          <code>certutil -hashfile Eternal-CS2-Panel.zip SHA256</code></p>
+          <code>certutil -hashfile Eternal-CS2-Panel-v2.zip SHA256</code></p>
 
           <div class="verify">
             <div class="verify-head"><span>VERIFICADOR SHA-256 // LOCAL</span><span>no navegador</span></div>
@@ -1060,7 +1060,7 @@
                   <option value="steam">Steam-SemKey.zip</option>
                   <option value="goat">Goat-SemKey.zip</option>
                   <option value="nana">NanaWare-4.6.1-cracked.zip</option>
-                  <option value="eternal">Eternal-CS2-Panel.zip</option>
+                  <option value="eternal">Eternal-CS2-Panel-v2.zip</option>
                 </select>
                 <label class="file-btn">selecionar ZIP <input type="file" id="verifyInput" accept=".zip"></label>
                 <button class="verify-btn" id="verifyBtn" disabled>verificar</button>
@@ -1077,7 +1077,7 @@
               <tr><td>Steam-SemKey.zip</td><td class="h">24B91D555C691787D50F3673AB8B7522207E6A2E968597C63B8FBB93E3A743BE</td><td>5.862.842</td></tr>
               <tr><td>Goat-SemKey.zip</td><td class="h">904423A03A880A41C665D7058719959B39AE60A973DC4AE5122257F3FBB7025E</td><td>2.346.875</td></tr>
               <tr><td>NanaWare-4.6.1-cracked.zip</td><td class="h">8599653C4E2B0B2901EA48AEDCDE1B175900DDB5A9A41232FA58A757F7845D25</td><td>1.333.409</td></tr>
-              <tr><td>Eternal-CS2-Panel.zip</td><td class="h">D0F03D8BD8442B382A7A35242CD8EE2167FCBE8B53203B1999B9A8A6C717C448</td><td>10.105.268</td></tr>
+              <tr><td>Eternal-CS2-Panel-v2.zip</td><td class="h">2F4C5AB7FDBABA00AB8E6067CAD2AF57A3A4D05AA213F78599D5F455988E0314</td><td>10.085.737</td></tr>
             </tbody>
           </table>
           <p>Se o hash não bater, <span class="flag">não executa</span>. Apaga e baixa de novo pelo botão da página.</p>
@@ -1907,7 +1907,7 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
     steam: "24B91D555C691787D50F3673AB8B7522207E6A2E968597C63B8FBB93E3A743BE",
     goat:  "904423A03A880A41C665D7058719959B39AE60A973DC4AE5122257F3FBB7025E",
     nana:  "8599653C4E2B0B2901EA48AEDCDE1B175900DDB5A9A41232FA58A757F7845D25",
-    eternal: "D0F03D8BD8442B382A7A35242CD8EE2167FCBE8B53203B1999B9A8A6C717C448"
+    eternal: "2F4C5AB7FDBABA00AB8E6067CAD2AF57A3A4D05AA213F78599D5F455988E0314"
   };
   var verifyInput = document.getElementById("verifyInput");
   var verifyFile = document.getElementById("verifyFile");

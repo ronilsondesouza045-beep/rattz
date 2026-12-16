@@ -16,7 +16,7 @@ como é feito o crack e como montar um mod menu.
 | STEAM MENU | `docs/download/Steam-SemKey.zip` | `24B91D555C691787D50F3673AB8B7522207E6A2E968597C63B8FBB93E3A743BE` |
 | GOAT / RATINHO | `docs/download/Goat-SemKey.zip` | `904423A03A880A41C665D7058719959B39AE60A973DC4AE5122257F3FBB7025E` |
 | NANAWARE 4.6.1 (BloodStrike) | `docs/download/NanaWare-4.6.1-cracked.zip` | `8599653C4E2B0B2901EA48AEDCDE1B175900DDB5A9A41232FA58A757F7845D25` |
-| ETERNAL 3 (CS2) | `docs/download/Eternal-CS2-Panel.zip` | `D0F03D8BD8442B382A7A35242CD8EE2167FCBE8B53203B1999B9A8A6C717C448` |
+| ETERNAL 3 (CS2) | `docs/download/Eternal-CS2-Panel-v2.zip` | `2F4C5AB7FDBABA00AB8E6067CAD2AF57A3A4D05AA213F78599D5F455988E0314` |
 
 Todas sem key. Hash público: confere antes de executar.
 
@@ -57,7 +57,7 @@ docs/
     Steam-SemKey.zip         ← Steam sem key + LEIA-ME
     Goat-SemKey.zip          ← Goat/Ratinho sem key + LEIA-ME
     NanaWare-4.6.1-cracked.zip ← NanaWare 4.6.1 (BloodStrike) + LEIA-ME
-    Eternal-CS2-Panel.zip    ← Eternal 3 (CS2) sem key: launcher + hook + payload + LEIA-ME
+    Eternal-CS2-Panel-v2.zip ← Eternal 3 (CS2) v2 sem key: launcher + proxy winhttp.dll + payload + LEIA-ME
   assets/panels/             ← prints dos painéis (eternal.webp = arte do card/aba demo)
 CRACKING.md                  ← guia: crack de loader e mod menu
 README.md
