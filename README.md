@@ -18,6 +18,7 @@ como é feito o crack e como montar um mod menu.
 | NANAWARE 4.6.1 (BloodStrike) | `docs/download/NanaWare-4.6.1-cracked.zip` | `8599653C4E2B0B2901EA48AEDCDE1B175900DDB5A9A41232FA58A757F7845D25` |
 | ETERNAL 3 (CS2) | `docs/download/Eternal-CS2-Panel-v2.zip` | `2F4C5AB7FDBABA00AB8E6067CAD2AF57A3A4D05AA213F78599D5F455988E0314` |
 | SQUID EXT (FiveM) | `docs/download/Squid-Ext-Fixed.zip` | `EB5E4708400DB909FC0E6689A311DE5AF56E988AEAACF746EAFDBBC65BD295AD` |
+| NOXUTFT 1.2.7 (TFT) | `docs/download/NoxuTFT-1.2.7-sem-paywall.zip` | `361C735883B20E20258B17972F6FC812F8FDA18642B96BDF45546D1216B52F53` |
 
 Todas sem key. Hash público: confere antes de executar.
 
@@ -60,6 +61,7 @@ docs/
     NanaWare-4.6.1-cracked.zip ← NanaWare 4.6.1 (BloodStrike) + LEIA-ME
     Eternal-CS2-Panel-v2.zip ← Eternal 3 (CS2) v2 sem key: launcher + proxy winhttp.dll + payload + LEIA-ME
     Squid-Ext-Fixed.zip       ← Squid Ext (FiveM) crack CodeNexus: Fivem-Loader.exe + source + LEIA-ME
+    NoxuTFT-1.2.7-sem-paywall.zip ← NoxuTFT 1.2.7 (TFT) sem paywall + gamedata offline: exe + INSTALAR.bat + LEIA-ME
   assets/panels/             ← prints dos painéis (eternal.webp = arte do card/aba demo)
 CRACKING.md                  ← guia: crack de loader e mod menu
 README.md
