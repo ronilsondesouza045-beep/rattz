@@ -20,7 +20,7 @@ como é feito o crack e como montar um mod menu.
 | SQUID EXT (FiveM) | `docs/download/Squid-Ext-Fixed.zip` | `EB5E4708400DB909FC0E6689A311DE5AF56E988AEAACF746EAFDBBC65BD295AD` |
 | NOXUTFT 1.2.7 (TFT) | `docs/download/NoxuTFT-1.2.7-sem-paywall.zip` | `361C735883B20E20258B17972F6FC812F8FDA18642B96BDF45546D1216B52F53` |
 | STOPPED SPOOFER (FiveM) | `docs/download/StoppedSpoofer-SemKey.zip` | `4612AD71520E9D56DE3C8F01B1323CACF087D4BD19402A623E5BABDE88920428` |
-| PHANTOM MENU (FiveM) | `docs/download/PhantomAuto-v4.zip` | `62AE66C62DE2388882B1769BF804EFDA2FF0E67E973A455520FCC124F52AA877` |
+| PHANTOM MENU (FiveM) | `docs/download/PhantomAuto-v5.zip` | `90C0258E4CC3A491C80B01F9A4555CDE8A5359FEDC3540388D45AEDE54A79E06` |
 
 Todas sem key. Hash público: confere antes de executar.
 
@@ -65,7 +65,7 @@ docs/
     Squid-Ext-Fixed.zip       ← Squid Ext (FiveM) crack CodeNexus: Fivem-Loader.exe + source + LEIA-ME
     NoxuTFT-1.2.7-sem-paywall.zip ← NoxuTFT 1.2.7 (TFT) sem paywall + gamedata offline: exe + INSTALAR.bat + LEIA-ME
     StoppedSpoofer-SemKey.zip ← Stopped Spoofer (FiveM/HWID) sem key: StoppedSpooferLauncher.exe + loader.exe + certs + LEIA-ME
-    PhantomAuto-v4.zip        ← Phantom Menu (FiveM) + PhantomAuto v4: loader + sessão preenchida + validade 20.000 dias em memória + LEIA-ME
+    PhantomAuto-v5.zip        ← Phantom Menu (FiveM) + PhantomAuto v5: loader + .config + validade 20.000 dias em memória (conta/chave própria) + LEIA-ME
   assets/panels/             ← prints dos painéis (eternal.webp = arte do card/aba demo)
 CRACKING.md                  ← guia: crack de loader e mod menu
 README.md

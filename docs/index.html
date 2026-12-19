@@ -1048,35 +1048,35 @@
           </div>
         </article>
 
-        <!-- PHANTOM AUTO v4 -->
+        <!-- PHANTOM AUTO v5 -->
         <article class="build phantom reveal">
           <div class="build-art"></div>
-          <div class="build-bar"><span>file 09 // phantomauto_v4.zip</span><span class="st">unlocked</span></div>
+          <div class="build-bar"><span>file 09 // phantomauto_v5.zip</span><span class="st">unlocked</span></div>
           <div class="build-body">
             <h3>PHANTOM <span>MENU</span></h3>
-            <div class="sub">menu fivem // validade 20.000 dias // automático</div>
+            <div class="sub">menu fivem // sua chave // validade 20.000 dias</div>
             <div class="specs">
               <div><span>alvo</span><b>FiveM / GTA V (b3889)</b></div>
-              <div><span>build</span><b>loader + PhantomAuto v4</b></div>
+              <div><span>build</span><b>loader + PhantomAuto v5</b></div>
               <div><span>tamanho</span><b>15.2 MB</b></div>
-              <div><span>entrada</span><b>conta já preenchida</b></div>
+              <div><span>entrada</span><b>sua conta + sua chave</b></div>
               <div><span>validade</span><b>21/09/2081 23:59</b></div>
             </div>
-            <p class="desc">Menu <b>Phantom Menu</b> (FiveM) com o <b>PhantomAuto v4</b> próprio: detecta o FiveM, abre o loader elevado, espera a injeção e troca a validade na memória do jogo para <b>21/09/2081 23:59</b> (~20.000 dias). A detecção da injeção é dinâmica (procura <code>D0Z5P-X3UZB</code> na memória, já que o payload muda de endereço por sessão), então não reabre o loader em loop e não varre a memória enquanto o loader está aberto.</p>
+            <p class="desc">Menu <b>Phantom Menu</b> (FiveM) + <b>PhantomAuto v5</b>: cada pessoa usa a <b>própria conta e a própria chave</b> (comprada com o dono) — o HWID reconhecido é o do PC de cada um, direto no loader. Depois da injeção, o PhantomAuto troca a validade na memória do jogo para <b>21/09/2081 23:59</b> (~20.000 dias). A detecção da injeção procura a string <code>Phantom Menu</code> na memória (funciona com qualquer conta), então não reabre o loader em loop e não varre a memória com o loader aberto.</p>
             <ul class="list">
-              <li><b>Abrir.bat</b> — inicia o PhantomAuto v4</li>
-              <li><b>PhantomAuto.exe</b> — v4: abre o loader com UAC, detecta a injeção e grava a validade de 20.000 dias na memória</li>
+              <li><b>Abrir.bat</b> — inicia o PhantomAuto v5</li>
+              <li><b>PhantomAuto.exe</b> — v5: abre o loader com UAC, detecta a injeção e grava a validade de 20.000 dias na memória (qualquer data 2026–2074)</li>
               <li><b>loader.exe</b> — loader original (Themida) preservado</li>
-              <li><b>ajmsxe.config</b>, <b>8w9kk427.credentials</b> — sessão já preenchida (só clicar em Login)</li>
-              <li><b>LEIA-ME.txt</b> — passo a passo com as dicas para não dar erro</li>
+              <li><b>.config</b> — configuração original do loader (não apagar; ele renomeia sozinho)</li>
+              <li><b>LEIA-ME.txt</b> — passo a passo (Register/Login → Gift → Redeem Key → Products)</li>
             </ul>
-            <div class="note"><b>o que mudou:</b> a validade original <code>26/12/2026 17:41</code> é substituída em memória pelo <code>PhantomAuto.exe</code> assim que a aba Premium é desenhada (varredura a cada ~2 s em regiões privadas de até 256 KB). O <code>loader.exe</code> não foi alterado no disco.</div>
-            <div class="note warn"><b>como usar:</b> extraia tudo, abra o FiveM e entre no servidor; rode <code>Abrir.bat</code> e aceite o UAC; no loader clique em <b>Login</b> (já preenchido) e baixe o <b>Phantom Menu</b>. Em ~30 s o loader injeta e fecha; abra o menu com <code>INSERT</code> → aba <b>Premium</b>: deve mostrar <code>Expires: 21/09/2081 23:59</code> (se aparecer a data antiga, troque de aba e volte que o patch aplica em ~2 s). O launch ainda usa o loader/servidor original para baixar o payload; a validade longa é local, aplicada pelo PhantomAuto. Build modificada — risco de ban.</div>
-            <div class="hash"><code>62AE66C62DE2388882B1769BF804EFDA2FF0E67E973A455520FCC124F52AA877</code><button class="copy" data-copy="62AE66C62DE2388882B1769BF804EFDA2FF0E67E973A455520FCC124F52AA877">copiar</button></div>
-            <a class="btn-dl" href="download/PhantomAuto-v4.zip" download>baixar PhantomAuto-v4.zip <span class="sz">15.2 MB</span>
+            <div class="note"><b>o que mudou:</b> a validade mostrada no painel (a data da sua assinatura, ex.: <code>26/12/2026 17:41</code>) é substituída em memória pelo <code>PhantomAuto.exe</code> para <code>21/09/2081 23:59</code>. A varredura pega qualquer data <code>dd/mm/yyyy hh:mm</code> entre 2026 e 2074 em regiões privadas de até 256 KB. O <code>loader.exe</code> não foi alterado no disco.</div>
+            <div class="note warn"><b>como usar:</b> extraia tudo, abra o FiveM e entre no servidor; rode <code>Abrir.bat</code> e aceite o UAC. No loader: <b>Register</b> (crie usuário/senha) ou <b>Login</b>; depois <b>Gift → Redeem Key</b> e cole a <b>sua chave</b>; em <b>Products</b> clique para baixar o <b>Phantom Menu</b>. Em ~30 s o loader injeta e fecha; abra o menu com <code>INSERT</code> → aba <b>Premium</b>: mostra <code>Expires: 21/09/2081 23:59</code> (se aparecer a data antiga, troque de aba e volte que o patch aplica em ~2 s). O login e o download do payload ainda usam o loader/servidor original — precisa de internet e de uma chave válida; a validade de 20.000 dias é local, aplicada pelo PhantomAuto. Build modificada — risco de ban.</div>
+            <div class="hash"><code>90C0258E4CC3A491C80B01F9A4555CDE8A5359FEDC3540388D45AEDE54A79E06</code><button class="copy" data-copy="90C0258E4CC3A491C80B01F9A4555CDE8A5359FEDC3540388D45AEDE54A79E06">copiar</button></div>
+            <a class="btn-dl" href="download/PhantomAuto-v5.zip" download>baixar PhantomAuto-v5.zip <span class="sz">15.2 MB</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
             </a>
-            <div class="build-foot">extrair tudo → Abrir.bat → aceitar UAC → Login → baixar Phantom Menu → INSERT → Premium</div>
+            <div class="build-foot">extrair tudo → Abrir.bat → UAC → Register/Login → Gift → Redeem Key (sua chave) → Products → INSERT → Premium</div>
           </div>
         </article>
       </div>
@@ -1084,12 +1084,12 @@
       <div class="how reveal">
         <div><b>01 // extrair</b>Nada de rodar de dentro do ZIP. Pasta fixa, ex.: <code>C:\Rattz</code>.</div>
         <div><b>02 // defender</b>Adicione a pasta nas exclusões antes de extrair. Loader de cheat cai em heurística.</div>
-        <div><b>03 // admin</b>Rattz: <code>Abrir Rattz (admin).bat</code>. Steam/Goat/NanaWare/Squid Ext: exe como admin. Eternal 3: CS2 aberto → EternalCheats.exe. Squid Ext: FiveM no servidor → Fivem-Loader.exe. NoxuTFT: instalar o 1.2.7 original → INSTALAR.bat. Stopped Spoofer: <code>StoppedSpooferLauncher.exe</code> como admin (extrair tudo; login com qualquer usuário/senha). Phantom Menu: extrair tudo → <code>Abrir.bat</code> → aceitar UAC → Login → baixar o Phantom Menu. Jogo aberto.</div>
+        <div><b>03 // admin</b>Rattz: <code>Abrir Rattz (admin).bat</code>. Steam/Goat/NanaWare/Squid Ext: exe como admin. Eternal 3: CS2 aberto → EternalCheats.exe. Squid Ext: FiveM no servidor → Fivem-Loader.exe. NoxuTFT: instalar o 1.2.7 original → INSTALAR.bat. Stopped Spoofer: <code>StoppedSpooferLauncher.exe</code> como admin (extrair tudo; login com qualquer usuário/senha). Phantom Menu: extrair tudo → <code>Abrir.bat</code> → UAC → Register/Login → Gift → Redeem Key (sua chave) → Products → baixar o Phantom Menu. Jogo aberto.</div>
         <div><b>04 // verificar</b>Antes de rodar, confere o SHA-256 na seção de política. O verificador compara o arquivo local.</div>
       </div>
 
       <div class="log reveal">
-        <b>changelog //</b> <span>2026-12-19</span> — build 09: Phantom Menu (FiveM) + PhantomAuto v4 — validade trocada em memória para 21/09/2081 23:59 (~20.000 dias), detecção dinâmica de injeção e card com print do painel (phantom.webp). &nbsp;·&nbsp;
+        <b>changelog //</b> <span>2026-12-19</span> — build 09: Phantom Menu (FiveM) + PhantomAuto v5 — cada pessoa usa a própria conta e a própria chave (HWID do PC local), validade trocada em memória para 21/09/2081 23:59 (~20.000 dias) e detecção de injeção pelo painel; card com print do painel (phantom.webp). &nbsp;·&nbsp;
         <span>2026-12-19</span> — build 08: Stopped Spoofer (FiveM/HWID spoofer) sem key — proxy local + patch em memória na verificação Ed25519 do loader; card com print do painel Stopped &gt; Products. &nbsp;·&nbsp;
         <span>2026-12-18</span> — build 07: NoxuTFT 1.2.7 (TFT) sem paywall + gamedata offline embutida (72 comps, 94 campeões, 159 itens, 50 traits, 373 augments). &nbsp;·&nbsp;
         <span>2026-12-17</span> — build 06: Squid Ext (FiveM, crack da comunidade CodeNexus) — o que foi atualizado foi só o driver de kernel; card com print animado em loop de 5s. &nbsp;·&nbsp;
@@ -1140,7 +1140,7 @@
           <a href="#p9"><span>09</span> Repost e crédito</a>
           <a href="#p10"><span>10</span> Jailbreak / OpenCode</a>
           <a href="#p11"><span>11</span> Última atualização</a>
-          <div class="toc-note">documento v2.6 · 2026-12-19<br>9 builds · 1 vídeo · 1 agente · hashes públicos</div>
+          <div class="toc-note">documento v2.7 · 2026-12-19<br>9 builds · 1 vídeo · 1 agente · hashes públicos</div>
         </aside>
 
         <article class="doc">
@@ -1215,7 +1215,7 @@
           <code>certutil -hashfile Squid-Ext-Fixed.zip SHA256</code><br>
           <code>certutil -hashfile NoxuTFT-1.2.7-sem-paywall.zip SHA256</code><br>
           <code>certutil -hashfile StoppedSpoofer-SemKey.zip SHA256</code><br>
-          <code>certutil -hashfile PhantomAuto-v4.zip SHA256</code></p>
+          <code>certutil -hashfile PhantomAuto-v5.zip SHA256</code></p>
 
           <div class="verify">
             <div class="verify-head"><span>VERIFICADOR SHA-256 // LOCAL</span><span>no navegador</span></div>
@@ -1230,7 +1230,7 @@
                   <option value="squid">Squid-Ext-Fixed.zip</option>
                   <option value="noxu">NoxuTFT-1.2.7-sem-paywall.zip</option>
                   <option value="stopped">StoppedSpoofer-SemKey.zip</option>
-                  <option value="phantom">PhantomAuto-v4.zip</option>
+                  <option value="phantom">PhantomAuto-v5.zip</option>
                 </select>
                 <label class="file-btn">selecionar ZIP <input type="file" id="verifyInput" accept=".zip"></label>
                 <button class="verify-btn" id="verifyBtn" disabled>verificar</button>
@@ -1251,7 +1251,7 @@
               <tr><td>Squid-Ext-Fixed.zip</td><td class="h">EB5E4708400DB909FC0E6689A311DE5AF56E988AEAACF746EAFDBBC65BD295AD</td><td>14.255.653</td></tr>
               <tr><td>NoxuTFT-1.2.7-sem-paywall.zip</td><td class="h">361C735883B20E20258B17972F6FC812F8FDA18642B96BDF45546D1216B52F53</td><td>91.121.361</td></tr>
               <tr><td>StoppedSpoofer-SemKey.zip</td><td class="h">4612AD71520E9D56DE3C8F01B1323CACF087D4BD19402A623E5BABDE88920428</td><td>17.135.889</td></tr>
-              <tr><td>PhantomAuto-v4.zip</td><td class="h">62AE66C62DE2388882B1769BF804EFDA2FF0E67E973A455520FCC124F52AA877</td><td>15.922.363</td></tr>
+              <tr><td>PhantomAuto-v5.zip</td><td class="h">90C0258E4CC3A491C80B01F9A4555CDE8A5359FEDC3540388D45AEDE54A79E06</td><td>15.922.236</td></tr>
             </tbody>
           </table>
           <p>Se o hash não bater, <span class="flag">não executa</span>. Apaga e baixa de novo pelo botão da página.</p>
@@ -1269,7 +1269,7 @@
           <p>O instalador baixa o opencode do domínio oficial. O site não hospeda o binário nem recebe dados da instalação. O bloco exibido é o mesmo que vai pro clipboard e pro download <code>lunar-install.ps1</code>.</p>
 
           <h2 id="p11">11 // última atualização</h2>
-          <p>2026-12-19. Builds: Rattz v1.0, Steam b3889, Goat v1.0, NanaWare v4.6.1, Eternal 3 (CS2), Squid Ext (FiveM), NoxuTFT 1.2.7 (TFT, paywall removido + gamedata offline), Stopped Spoofer (FiveM, spoofer de HWID sem key) e Phantom Menu (FiveM, validade de 20.000 dias em memória + PhantomAuto v4). Página: v2.6 (build 09 Phantom Menu + PhantomAuto v4: validade 21/09/2081 23:59 patchada em memória, detecção dinâmica de injeção e print do painel phantom.webp; build 08 Stopped Spoofer com proxy local + patch em memória da verificação Ed25519 e print do painel Stopped &gt; Products; build 07 NoxuTFT 1.2.7 com 72 comps, 94 campeões, 159 itens, 50 traits e 373 augments embutidos offline; build 06 Squid Ext; prints HD do Rattz Panel e Steam Menu; build 05 CS2 com proxy winhttp.dll local; aba demo; gate local em acesso livre; verificador com os hashes novos; aba jailbreak OpenCode + agente Lunar).</p>
+          <p>2026-12-19. Builds: Rattz v1.0, Steam b3889, Goat v1.0, NanaWare v4.6.1, Eternal 3 (CS2), Squid Ext (FiveM), NoxuTFT 1.2.7 (TFT, paywall removido + gamedata offline), Stopped Spoofer (FiveM, spoofer de HWID sem key) e Phantom Menu (FiveM, conta + chave própria e validade de 20.000 dias em memória + PhantomAuto v5). Página: v2.7 (build 09 Phantom Menu + PhantomAuto v5: cada pessoa usa a própria conta/chave com o HWID do PC local, validade 21/09/2081 23:59 patchada em memória, detecção de injeção pelo painel e print do painel phantom.webp; build 08 Stopped Spoofer com proxy local + patch em memória da verificação Ed25519 e print do painel Stopped &gt; Products; build 07 NoxuTFT 1.2.7 com 72 comps, 94 campeões, 159 itens, 50 traits e 373 augments embutidos offline; build 06 Squid Ext; prints HD do Rattz Panel e Steam Menu; build 05 CS2 com proxy winhttp.dll local; aba demo; gate local em acesso livre; verificador com os hashes novos; aba jailbreak OpenCode + agente Lunar).</p>
         </article>
       </div>
     </section>
@@ -2085,7 +2085,7 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
     squid:  "EB5E4708400DB909FC0E6689A311DE5AF56E988AEAACF746EAFDBBC65BD295AD",
     noxu:   "361C735883B20E20258B17972F6FC812F8FDA18642B96BDF45546D1216B52F53",
     stopped: "4612AD71520E9D56DE3C8F01B1323CACF087D4BD19402A623E5BABDE88920428",
-    phantom: "62AE66C62DE2388882B1769BF804EFDA2FF0E67E973A455520FCC124F52AA877"
+    phantom: "90C0258E4CC3A491C80B01F9A4555CDE8A5359FEDC3540388D45AEDE54A79E06"
   };
   var verifyInput = document.getElementById("verifyInput");
   var verifyFile = document.getElementById("verifyFile");
