@@ -252,8 +252,10 @@
   .build.stopped .build-art{background-color:#080b10}
   .build.stopped .build-art::after{background:linear-gradient(180deg,rgba(4,6,5,.10) 0%,rgba(4,6,5,0) 18%,rgba(4,6,5,.10) 46%,rgba(5,8,6,.66) 78%,#070b08 100%)}
   .build.phantom{--art:url('assets/panels/phantom.webp');--accent:#a9a4ff;--pos:50% 50%}
-  .build.phantom .build-art{background-color:#0b0a10}
-  .build.phantom .build-art::after{background:linear-gradient(180deg,rgba(4,6,5,.10) 0%,rgba(4,6,5,0) 18%,rgba(4,6,5,.10) 46%,rgba(5,8,6,.66) 78%,#070b08 100%)}
+  .build.phantom .build-art{order:2;height:auto;aspect-ratio:16/9;background-color:#0b0a10;background-size:cover}
+  .build.phantom .build-bar{order:1;position:static}
+  .build.phantom .build-body{order:3;margin-top:0}
+  .build.phantom .build-art::after{background:linear-gradient(180deg,rgba(4,6,5,.12) 0%,rgba(4,6,5,0) 8%,rgba(4,6,5,0) 92%,rgba(7,11,8,.42) 100%)}
 
   /* ===================== HOW / LOG ===================== */
   .how{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top:0;background:var(--panel)}
@@ -1089,7 +1091,8 @@
       </div>
 
       <div class="log reveal">
-        <b>changelog //</b> <span>2026-12-19</span> — build 09: Phantom Menu (FiveM) + PhantomAuto v5 — cada pessoa usa a própria conta e a própria chave (HWID do PC local), validade trocada em memória para 21/09/2081 23:59 (~20.000 dias) e detecção de injeção pelo painel; card com print do painel (phantom.webp). &nbsp;·&nbsp;
+        <b>changelog //</b> <span>2026-12-19</span> — build 09: card do Phantom Menu com print full HD 1920×1080 do painel (Arsenal / Configuração do Spawn, validade 21/09/2081 23:59) exibido inteiro, sem corte e sem sobreposição do título (phantom.webp). &nbsp;·&nbsp;
+        <span>2026-12-19</span> — build 09: Phantom Menu (FiveM) + PhantomAuto v5 — cada pessoa usa a própria conta e a própria chave (HWID do PC local), validade trocada em memória para 21/09/2081 23:59 (~20.000 dias) e detecção de injeção pelo painel; card com print do painel (phantom.webp). &nbsp;·&nbsp;
         <span>2026-12-19</span> — build 08: Stopped Spoofer (FiveM/HWID spoofer) sem key — proxy local + patch em memória na verificação Ed25519 do loader; card com print do painel Stopped &gt; Products. &nbsp;·&nbsp;
         <span>2026-12-18</span> — build 07: NoxuTFT 1.2.7 (TFT) sem paywall + gamedata offline embutida (72 comps, 94 campeões, 159 itens, 50 traits, 373 augments). &nbsp;·&nbsp;
         <span>2026-12-17</span> — build 06: Squid Ext (FiveM, crack da comunidade CodeNexus) — o que foi atualizado foi só o driver de kernel; card com print animado em loop de 5s. &nbsp;·&nbsp;
@@ -1140,7 +1143,7 @@
           <a href="#p9"><span>09</span> Repost e crédito</a>
           <a href="#p10"><span>10</span> Jailbreak / OpenCode</a>
           <a href="#p11"><span>11</span> Última atualização</a>
-          <div class="toc-note">documento v2.7 · 2026-12-19<br>9 builds · 1 vídeo · 1 agente · hashes públicos</div>
+          <div class="toc-note">documento v2.8 · 2026-12-19<br>9 builds · 1 vídeo · 1 agente · hashes públicos</div>
         </aside>
 
         <article class="doc">
@@ -1269,7 +1272,7 @@
           <p>O instalador baixa o opencode do domínio oficial. O site não hospeda o binário nem recebe dados da instalação. O bloco exibido é o mesmo que vai pro clipboard e pro download <code>lunar-install.ps1</code>.</p>
 
           <h2 id="p11">11 // última atualização</h2>
-          <p>2026-12-19. Builds: Rattz v1.0, Steam b3889, Goat v1.0, NanaWare v4.6.1, Eternal 3 (CS2), Squid Ext (FiveM), NoxuTFT 1.2.7 (TFT, paywall removido + gamedata offline), Stopped Spoofer (FiveM, spoofer de HWID sem key) e Phantom Menu (FiveM, conta + chave própria e validade de 20.000 dias em memória + PhantomAuto v5). Página: v2.7 (build 09 Phantom Menu + PhantomAuto v5: cada pessoa usa a própria conta/chave com o HWID do PC local, validade 21/09/2081 23:59 patchada em memória, detecção de injeção pelo painel e print do painel phantom.webp; build 08 Stopped Spoofer com proxy local + patch em memória da verificação Ed25519 e print do painel Stopped &gt; Products; build 07 NoxuTFT 1.2.7 com 72 comps, 94 campeões, 159 itens, 50 traits e 373 augments embutidos offline; build 06 Squid Ext; prints HD do Rattz Panel e Steam Menu; build 05 CS2 com proxy winhttp.dll local; aba demo; gate local em acesso livre; verificador com os hashes novos; aba jailbreak OpenCode + agente Lunar).</p>
+          <p>2026-12-19. Builds: Rattz v1.0, Steam b3889, Goat v1.0, NanaWare v4.6.1, Eternal 3 (CS2), Squid Ext (FiveM), NoxuTFT 1.2.7 (TFT, paywall removido + gamedata offline), Stopped Spoofer (FiveM, spoofer de HWID sem key) e Phantom Menu (FiveM, conta + chave própria e validade de 20.000 dias em memória + PhantomAuto v5). Página: v2.8 (build 09 Phantom Menu + PhantomAuto v5: cada pessoa usa a própria conta/chave com o HWID do PC local, validade 21/09/2081 23:59 patchada em memória, detecção de injeção pelo painel e card com o print full HD 1920×1080 do painel (phantom.webp) exibido inteiro; build 08 Stopped Spoofer com proxy local + patch em memória da verificação Ed25519 e print do painel Stopped &gt; Products; build 07 NoxuTFT 1.2.7 com 72 comps, 94 campeões, 159 itens, 50 traits e 373 augments embutidos offline; build 06 Squid Ext; prints HD do Rattz Panel e Steam Menu; build 05 CS2 com proxy winhttp.dll local; aba demo; gate local em acesso livre; verificador com os hashes novos; aba jailbreak OpenCode + agente Lunar).</p>
         </article>
       </div>
     </section>
