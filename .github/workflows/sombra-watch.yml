@@ -30,10 +30,21 @@ jobs:
               out["ok"] = bool(out["response"])
           except Exception as e:
               out["error"] = str(e)
+          if not out["ok"]:
+              print("falha ao buscar (mantem snapshot anterior):", out.get("error"))
+              raise SystemExit(0)
           p = pathlib.Path("docs/api/sombra-menu.json")
+          old = None
+          try:
+              old = json.loads(p.read_text(encoding="utf-8"))
+          except Exception:
+              pass
+          if old and old.get("ok") and old.get("response") == out["response"]:
+              print("sem mudanca no response — snapshot mantido")
+              raise SystemExit(0)
           p.parent.mkdir(parents=True, exist_ok=True)
           p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-          print("ok=", out["ok"], "response=", json.dumps(out["response"], ensure_ascii=False)[:300])
+          print("snapshot atualizado:", json.dumps(out["response"], ensure_ascii=False)[:300])
       - name: Commit snapshot if changed
         run: |
           git config user.name "rattz-watch"
