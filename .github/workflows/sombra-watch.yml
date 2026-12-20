@@ -1,0 +1,47 @@
+name: sombra-watch
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sombra-watch
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch SOMBRA menu status
+        shell: python3 {0}
+        run: |
+          import json, urllib.request, datetime, pathlib
+          url = "https://sombra-key1.izaqueboot3.workers.dev/api/v2/games/8-ball-pool/menu"
+          out = {"ok": False, "fetched_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "source": url, "response": None}
+          try:
+              req = urllib.request.Request(url, headers={"User-Agent": "rattz-watch/1.0", "Cache-Control": "no-store"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  out["response"] = json.loads(r.read().decode("utf-8"))
+              out["ok"] = bool(out["response"])
+          except Exception as e:
+              out["error"] = str(e)
+          p = pathlib.Path("docs/api/sombra-menu.json")
+          p.parent.mkdir(parents=True, exist_ok=True)
+          p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("ok=", out["ok"], "response=", json.dumps(out["response"], ensure_ascii=False)[:300])
+      - name: Commit snapshot if changed
+        run: |
+          git config user.name "rattz-watch"
+          git config user.email "rattz-watch@users.noreply.github.com"
+          git add docs/api/sombra-menu.json
+          if git diff --cached --quiet; then
+            echo "sem mudanca"
+          else
+            git commit -m "sombra-watch: snapshot do status do menu SOMBRA"
+            git push
+          fi

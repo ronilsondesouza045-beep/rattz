@@ -1,0 +1,40 @@
+{
+ "ok": true,
+ "fetched_at": "2026-12-20T17:37:13Z",
+ "source": "https://sombra-key1.izaqueboot3.workers.dev/api/v2/games/8-ball-pool/menu",
+ "response": {
+  "status": true,
+  "data": {
+   "app_enabled": true,
+   "force_update": false,
+   "app": {
+    "name": "SOMBRA MODZ"
+   },
+   "version": {
+    "current": "1.0",
+    "required": "",
+    "update_url": "",
+    "message": "",
+    "size": "",
+    "changelog": "",
+    "sha256": ""
+   },
+   "notice_title": "SOMBRA MODZ · 8BP",
+   "notice": "",
+   "maintenance": false,
+   "maintenance_info": {
+    "active": false,
+    "scheduled": false,
+    "title": "",
+    "progress_percent": 0,
+    "eta_minutes": 0,
+    "starts_at": "",
+    "ends_at": ""
+   },
+   "links": {
+    "telegram_channel": "https://whatsapp.com/channel/0029Vb8vhFa4IBh700OoQv2R"
+   },
+   "notifications": []
+  }
+ }
+}
