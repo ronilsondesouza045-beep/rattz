@@ -503,6 +503,109 @@
   .jb-faq details[open] summary::before{content:"- "}
   .jb-faq .body{padding:0 14px 13px;font-size:11.5px;line-height:1.8;color:var(--dim)}
   .jb-faq .body code{font-family:var(--mono);font-size:10px;color:var(--acc2)}
+  /* ===================== APK ANDROID / OPENCODE ===================== */
+  .ocapk-hero{display:grid;grid-template-columns:1.06fr .94fr;gap:34px;align-items:center;margin-top:26px;padding:28px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(8,13,9,.96),rgba(4,8,5,.96) 55%,rgba(12,22,13,.9));position:relative;overflow:hidden}
+  .ocapk-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 82% 40%,rgba(182,255,59,.12),transparent 70%),linear-gradient(180deg,rgba(182,255,59,.04),transparent 35%);pointer-events:none}
+  .ocapk-hero::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--acc),rgba(139,92,246,.7),transparent)}
+  .ocapk-copy{position:relative;z-index:2;min-width:0}
+  .ocapk-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+  .ocapk-kicker i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:blink 2.2s infinite}
+  .ocapk-title{margin-top:10px;font-family:var(--head);font-weight:700;font-size:clamp(32px,4.4vw,54px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase}
+  .ocapk-title span{color:var(--acc)}
+  .ocapk-sub{margin-top:14px;max-width:540px;color:#a5b2a9;font-size:12.5px;line-height:1.8}
+  .ocapk-sub b{color:var(--txt);font-weight:600}
+  .ocapk-sub code{font-family:var(--mono);font-size:10.5px;color:var(--acc2);background:#0a110c;border:1px solid var(--line);padding:1px 4px}
+  .ocapk-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+  .ocapk-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--line2);background:rgba(4,8,5,.7);font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+  .ocapk-chip b{color:var(--acc);font-weight:500}
+  .ocapk-chip i{width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+  .ocapk-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:20px}
+  .ocapk-actions .ocapk-dl{padding:14px 20px;font-size:12.5px;letter-spacing:.16em;box-shadow:0 12px 34px rgba(182,255,59,.16);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+  .ocapk-actions .ocapk-dl:hover{transform:translateY(-1px);box-shadow:0 16px 40px rgba(182,255,59,.25);color:#071005}
+  .ocapk-actions .ocapk-dl span{font-family:var(--mono);font-size:14px;line-height:1}
+  .ocapk-actions .btn-ghost{padding:12px 14px;font-size:10.5px;cursor:pointer}
+  .ocapk-meta-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding:8px 10px;border:1px solid var(--line);background:#050806;font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:var(--dim2)}
+  .ocapk-meta-line>span{color:var(--acc);letter-spacing:.12em;text-transform:uppercase}
+  .ocapk-meta-line code{color:var(--dim);word-break:break-all;flex:1;min-width:120px}
+  .ocapk-meta-line button{background:none;border:1px solid var(--line2);color:var(--dim);font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;cursor:pointer}
+  .ocapk-meta-line button:hover{color:var(--acc);border-color:rgba(182,255,59,.45)}
+  .ocapk-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:16px;background:rgba(5,8,6,.7)}
+  .ocapk-stats div{padding:11px 10px;border-right:1px solid var(--line);min-width:0}
+  .ocapk-stats div:last-child{border-right:0}
+  .ocapk-stats b{display:block;font-family:var(--head);font-size:15px;line-height:1.1;letter-spacing:-.01em;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ocapk-stats span{display:block;margin-top:4px;font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+  .ocapk-visual{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;min-height:440px}
+  .ocapk-glow{position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(182,255,59,.18),rgba(76,154,255,.08) 45%,transparent 70%);filter:blur(12px);pointer-events:none}
+  .ocapk-phone{position:relative;width:min(270px,78vw);border-radius:34px;padding:9px;background:linear-gradient(160deg,#202822,#0a0f0c 40%,#141b16);border:1px solid #2d3b31;box-shadow:0 34px 80px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.03),0 0 60px rgba(182,255,59,.08);transform:rotate(-2deg)}
+  .ocapk-phone::before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:72px;height:16px;border-radius:999px;background:#030504;z-index:3;border:1px solid #1b241e}
+  .ocapk-phone-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 6px;font-family:var(--mono);font-size:7.5px;letter-spacing:.08em;color:#8a9a8f}
+  .ocapk-phone-screen{border-radius:25px;background:#040705;border:1px solid #17231b;overflow:hidden;min-height:386px;display:flex;flex-direction:column}
+  .ocapk-app-head{display:flex;align-items:center;gap:10px;padding:20px 13px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(182,255,59,.06),transparent)}
+  .ocapk-app-head img{width:40px;height:40px;border-radius:10px;border:1px solid rgba(182,255,59,.35);background:#070c08;object-fit:cover;flex:none;box-shadow:0 0 18px rgba(182,255,59,.14)}
+  .ocapk-app-head b{display:block;font-family:var(--head);font-size:14px;letter-spacing:.02em;color:var(--txt)}
+  .ocapk-app-head div span{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+  .ocapk-badge-live{margin-left:auto;display:inline-flex!important;align-items:center;gap:4px;padding:3px 6px;border:1px solid rgba(182,255,59,.35);color:var(--acc)!important;font-size:7px!important;letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono)}
+  .ocapk-badge-live i{width:4px;height:4px;border-radius:50%;background:var(--acc);box-shadow:0 0 6px var(--acc)}
+  .ocapk-term{padding:13px 12px;font-family:var(--mono);font-size:8.5px;line-height:1.85;color:#c7d3ca;flex:1}
+  .ocapk-term>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ocapk-term .g{color:var(--acc)}
+  .ocapk-term .b{color:#7fb0ff}
+  .ocapk-term .dim{color:#6f8076}
+  .ocapk-term .acc{color:var(--acc);font-weight:500}
+  .ocapk-term .bar{height:3px;background:#101913;border:1px solid #1c2a20;margin-top:6px}
+  .ocapk-term .bar i{display:block;width:64%;height:100%;background:linear-gradient(90deg,var(--acc),#7fb0ff)}
+  .ocapk-term-foot{display:flex;gap:6px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid var(--line);background:#060a07}
+  .ocapk-term-foot span{padding:2px 6px;border:1px solid var(--line2);font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .ocapk-float{position:absolute;z-index:3;padding:8px 11px;border:1px solid var(--line2);background:rgba(6,10,7,.94);backdrop-filter:blur(8px);box-shadow:0 14px 30px rgba(0,0,0,.55);font-family:var(--mono);pointer-events:none}
+  .ocapk-float b{display:block;font-size:10px;color:var(--txt);font-weight:500;letter-spacing:.04em}
+  .ocapk-float span{display:block;margin-top:2px;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+  .ocapk-float-1{top:34px;left:-6px;border-left:2px solid var(--acc)}
+  .ocapk-float-2{bottom:30px;right:-4px;border-left:2px solid #7fb0ff}
+  .ocapk-float-2 b{display:flex;align-items:center;gap:5px}
+  .ocapk-float-2 i{width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 7px var(--acc)}
+  .ocapk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .ocapk-card{border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden}
+  .ocapk-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--acc);opacity:.6}
+  .ocapk-card-head{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+  .ocapk-card-head span:last-child{color:var(--dim2)}
+  .ocapk-card ul{list-style:none;padding:6px 14px 10px}
+  .ocapk-card li{position:relative;padding:8px 0 8px 16px;border-bottom:1px solid rgba(255,255,255,.045);font-size:11.5px;line-height:1.65;color:var(--dim)}
+  .ocapk-card li:last-child{border-bottom:0}
+  .ocapk-card li::before{content:"//";position:absolute;left:0;top:8px;font-family:var(--mono);font-size:8px;color:var(--acc)}
+  .ocapk-card li b{color:var(--txt);font-weight:600}
+  .ocapk-card li code{font-family:var(--mono);font-size:9.5px;color:var(--acc2)}
+  .ocapk-update-live{margin:0 14px 12px;padding:8px 10px;border:1px solid var(--line);background:#050806;font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:var(--dim2);display:flex;align-items:center;gap:7px}
+  .ocapk-update-live i{width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 7px var(--acc);flex:none}
+  .ocapk-update-live.ok{color:var(--acc);border-color:rgba(182,255,59,.3)}
+  .ocapk-update-live.err{color:var(--amber);border-color:rgba(255,179,64,.3)}
+  .ocapk-steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--panel);margin-top:14px}
+  .ocapk-steps div{padding:15px;border-right:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:1.7}
+  .ocapk-steps div:last-child{border-right:0}
+  .ocapk-steps b{display:block;margin-bottom:5px;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+  .ocapk-steps code{font-family:var(--mono);font-size:10px;color:var(--acc2)}
+  .jb-head-win{margin-top:38px;border-top:1px solid var(--line);padding-top:34px}
+  .jb-head-win h2{margin-top:10px;font-family:var(--head);font-weight:700;font-size:clamp(26px,3.6vw,42px);line-height:.96;letter-spacing:-.03em;text-transform:uppercase}
+  .jb-head-win h2 span{color:var(--acc)}
+  .jb-head-win h2 em{font-style:normal;color:#7fb0ff}
+  @media(max-width:980px){
+    .ocapk-hero{grid-template-columns:1fr;padding:22px}
+    .ocapk-visual{min-height:0;margin-top:4px}
+    .ocapk-grid{grid-template-columns:1fr}
+    .ocapk-stats{grid-template-columns:repeat(2,1fr)}
+    .ocapk-stats div:nth-child(2){border-right:0}
+    .ocapk-stats div:nth-child(1),.ocapk-stats div:nth-child(2){border-bottom:1px solid var(--line)}
+  }
+  @media(max-width:720px){
+    .ocapk-hero{padding:16px;margin-top:18px;gap:20px}
+    .ocapk-actions .btn-main,.ocapk-actions .btn-ghost{flex:1 1 100%;justify-content:center}
+    .ocapk-steps{grid-template-columns:1fr}
+    .ocapk-steps div{border-right:0;border-bottom:1px solid var(--line)}
+    .ocapk-steps div:last-child{border-bottom:0}
+    .ocapk-float-1{left:-2px;top:16px}
+    .ocapk-float-2{right:-2px;bottom:12px}
+    .ocapk-phone{transform:none}
+    .ocapk-visual{padding:10px 0 4px}
+  }
   @keyframes ocBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
   @media(max-width:1040px){
     .jb-paths{grid-template-columns:1fr}
@@ -757,7 +860,7 @@
         <li><b>SHA-256</b> de cada ZIP na página + verificador de arquivo</li>
         <li><b>FiveM / GTA V</b>, <b>BloodStrike</b>, <b>CS2</b>, <b>Squid Ext</b>, <b>Stopped Spoofer</b>, <b>Phantom Menu</b> e <b>NoxuTFT</b> — prints reais dos painéis</li>
         <li><b>Demo em vídeo</b> — player do YouTube incorporado na página</li>
-        <li><b>Jailbreak</b> — instalador OpenCode + agente Lunar copiável</li>
+        <li><b>Jailbreak</b> — APK Android opencode com NVIDIA grátis + instalador PowerShell</li>
       </ul>
       <div class="gate-side-foot">// gate local · acesso livre com qualquer login</div>
     </section>
@@ -840,7 +943,7 @@
       <nav class="tabs" aria-label="seções">
         <button class="tab active" data-tab="builds">builds <span class="n">9</span></button>
         <button class="tab" data-tab="apk">apks android <span class="n">2</span></button>
-        <button class="tab" data-tab="jailbreak">jailbreak <span class="n">ps1</span></button>
+        <button class="tab" data-tab="jailbreak">jailbreak <span class="n">apk</span></button>
         <button class="tab" data-tab="demo">demo <span class="n">yt</span></button>
         <button class="tab" data-tab="politica">política</button>
         <button class="tab" data-tab="contato">contato</button>
@@ -1699,8 +1802,112 @@
     <!-- ============ JAILBREAK / OPENCODE ============ -->
     <section class="panel" id="tab-jailbreak">
       <div class="jb-head">
-        <div class="k">// opencode // agente lunar // bloco powershell</div>
+        <div class="k">// opencode // agente lunar // android apk + windows ps1</div>
         <h1>JAILBREAK <em>//</em> <span>OPENCODE</span></h1>
+        <p>O <b>opencode</b> com o agente <b>Lunar</b> pronto para usar: <b>APK Android</b> com NVIDIA grátis embutido, ícone próprio e atualização automática pelo GitHub — ou o <b>bloco PowerShell</b> para Windows 10/11. Baixa, instala e abre. Sem key.</p>
+        <div class="jb-chips">
+          <span class="jb-chip"><i></i><b>android apk</b> grátis</span>
+          <span class="jb-chip"><b>windows</b> powershell</span>
+          <span class="jb-chip"><b>nvidia</b> grátis</span>
+          <span class="jb-chip"><b>agente</b> lunar</span>
+          <span class="jb-chip"><b>update</b> automático</span>
+        </div>
+      </div>
+
+      <!-- ===== APK ANDROID // OPENCODE ===== -->
+      <div class="ocapk-hero" id="ocApkOpencode">
+        <div class="ocapk-copy">
+          <div class="ocapk-kicker"><i></i>// apk android · termux remontado · grátis</div>
+          <h2 class="ocapk-title">OPENCODE <span>ANDROID</span></h2>
+          <p class="ocapk-sub">O <b>opencode</b> completo no celular em um APK pronto: terminal Termux com o agente <b>Lunar</b> em <code>~/Lunar</code>, <b>NVIDIA NIM grátis</b> já configurado (modelo padrão <code>nvidia/qwen/qwen4-35b-a3b</code>), ícone avatar próprio e <b>atualização automática</b> com changelog na tela. Instala por cima sem perder seus dados.</p>
+          <div class="ocapk-chips">
+            <span class="ocapk-chip"><i></i> <b id="ocApkVersionChip">v1.0.4</b> · build <span id="ocApkBuildChip">1007</span></span>
+            <span class="ocapk-chip">android <b>7+</b> · arm64</span>
+            <span class="ocapk-chip"><b id="ocApkSizeChip">113,99 MB</b></span>
+            <span class="ocapk-chip">nvidia <b>grátis</b></span>
+            <span class="ocapk-chip">update <b>no app</b></span>
+          </div>
+          <div class="ocapk-actions">
+            <a class="btn-main ocapk-dl" id="ocApkDownloadBtn" href="https://github.com/ronilsondesouza045-beep/opencode-apk/releases/latest/download/opencode.apk" target="_blank" rel="noopener">baixar apk <span>↓</span></a>
+            <a class="btn-ghost" href="https://github.com/ronilsondesouza045-beep/opencode-apk/releases/latest" target="_blank" rel="noopener">releases <span>↗</span></a>
+            <button class="btn-ghost" type="button" data-copy="https://github.com/ronilsondesouza045-beep/opencode-apk/releases/latest/download/opencode.apk">copiar link</button>
+          </div>
+          <div class="ocapk-meta-line">
+            <span>sha-256</span>
+            <code id="ocApkHash">2A820FBA744ECC30AF9639DA3A31F5DF2EE3A8670ABDFD1221F0AEA1BF31F911</code>
+            <button type="button" id="ocApkCopyHash" data-copy="2A820FBA744ECC30AF9639DA3A31F5DF2EE3A8670ABDFD1221F0AEA1BF31F911">copiar</button>
+          </div>
+          <div class="ocapk-stats">
+            <div><b id="ocApkStatRelease">v1.0.4</b><span>última versão</span></div>
+            <div><b id="ocApkStatName">0.118.3-lunar.5</b><span>versionName</span></div>
+            <div><b id="ocApkStatSize">113,99 MB</b><span>tamanho</span></div>
+            <div><b>100% grátis</b><span>sem key paga</span></div>
+          </div>
+        </div>
+        <div class="ocapk-visual">
+          <div class="ocapk-glow"></div>
+          <div class="ocapk-phone">
+            <div class="ocapk-phone-bar"><span>9:41</span><span>RATTZ // 5G</span></div>
+            <div class="ocapk-phone-screen">
+              <div class="ocapk-app-head">
+                <img src="assets/apk/opencode-avatar.png" width="40" height="40" alt="Ícone do opencode" loading="lazy">
+                <div><b>opencode</b><span>terminal · agente lunar</span></div>
+                <span class="ocapk-badge-live"><i></i>online</span>
+              </div>
+              <div class="ocapk-term">
+                <div><span class="g">lunar</span>:<span class="b">~/Lunar</span>$ opencode</div>
+                <div class="dim">[lunar] Iniciando opencode...</div>
+                <div class="dim">[lunar] NVIDIA configurado · qwen4-35b-a3b</div>
+                <div class="acc">◆ opencode 2.6.7 · nvidia</div>
+                <div><span class="g">›</span> criar um menu ESP para FiveM em C++</div>
+                <div class="dim">lunar · editando menu.cpp ...</div>
+                <div class="dim">lunar · compilando libmenu.so ...</div>
+                <div class="bar"><i></i></div>
+              </div>
+              <div class="ocapk-term-foot"><span>nvidia</span><span>grátis</span><span>auto-update</span></div>
+            </div>
+          </div>
+          <div class="ocapk-float ocapk-float-1"><b id="ocApkFloatTag">v1.0.4</b><span>release mais recente</span></div>
+          <div class="ocapk-float ocapk-float-2"><i></i><b>NVIDIA</b><span>grátis embutido</span></div>
+        </div>
+      </div>
+
+      <div class="ocapk-grid">
+        <div class="ocapk-card reveal">
+          <div class="ocapk-card-head"><span>o que vem no apk</span><span>tudo pronto</span></div>
+          <ul>
+            <li><b>opencode 2.6.7 + Termux</b> remontado (<code>com.termux</code>) com o agente Lunar em <code>~/Lunar</code>.</li>
+            <li><b>NVIDIA NIM grátis</b> embutido: chave configurada, <code>NVIDIA_API_KEY</code> exportada e <code>nvidia/qwen/qwen4-35b-a3b</code> como modelo padrão.</li>
+            <li><b>Ícone avatar do opencode</b> em todas as densidades, tema fullscreen e barra de teclas extras (ESC, CTRL, ALT, setas).</li>
+            <li><b>Atualização automática:</b> janela nativa ao abrir com o que mudou, botão <code>Atualizar agora</code>, download com progresso e instalador por cima.</li>
+            <li><b>Sem perder dados:</b> overlay do bootstrap reaplica <code>.bashrc</code>, configs, hooks e updater mantendo pacotes e <code>~/Lunar</code>.</li>
+            <li><b>Android 7+ arm64</b>, mesma assinatura em todas as versões — instala por cima do que já existe.</li>
+          </ul>
+        </div>
+        <div class="ocapk-card reveal">
+          <div class="ocapk-card-head"><span>últimas novidades</span><span id="ocApkReleaseTag">v1.0.4 · 1007</span></div>
+          <ul id="ocApkChangelog">
+            <li>Corrige as letras quebradas (acentuação) da janela de atualização</li>
+            <li>Corrige a instalação da atualização pelo próprio app: allow-external-apps=true no termux.properties</li>
+            <li>Overlay do bootstrap agora roda em toda abertura do app (onResume)</li>
+            <li>Config NVIDIA também no config do projeto ~/Lunar/opencode.json; modelos nvidia aparecem no /models</li>
+            <li>Versão instalada lida com getLongVersionCode e fallback interno no overlay</li>
+            <li>Versão do app: 0.118.3-lunar.5 (versionCode 1007)</li>
+          </ul>
+          <div class="ocapk-update-live" id="ocApkUpdateStatus"><i></i><span>consultando GitHub Releases…</span></div>
+        </div>
+      </div>
+
+      <div class="ocapk-steps reveal">
+        <div><b>01 // baixar</b>Toque em <code>baixar apk</code>. O arquivo (~108.7 MiB) vai para <code>Downloads</code>.</div>
+        <div><b>02 // instalar</b>Abra o APK e permita instalar dessa fonte. Se já tem o app, instale por cima — mantém <code>~/Lunar</code> e os pacotes.</div>
+        <div><b>03 // abrir</b>Abra o opencode: a janela mostra o changelog, o agente inicia em <code>~/Lunar</code> e o NVIDIA já está configurado.</div>
+      </div>
+
+      <!-- ===== WINDOWS // POWERSHELL ===== -->
+      <div class="jb-head jb-head-win">
+        <div class="k">// windows 10/11 // bloco powershell // agente lunar</div>
+        <h2>WINDOWS <em>//</em> <span>POWERSHELL</span></h2>
         <p>O <b>bloco inteiro</b> do instalador Lunar: baixa o <b>opencode oficial</b>, grava o <b>AGENTS.md</b> do agente de cheats, libera as permissões e <b>abre o agente junto</b>. Copia, cola no PowerShell, Enter. Sem admin, sem Node, sem key.</p>
         <div class="jb-chips">
           <span class="jb-chip"><i></i><b>403</b> linhas</span>
@@ -2204,6 +2411,14 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
 
       <div class="jb-faq reveal">
         <details open>
+          <summary>como baixar e instalar o apk android?</summary>
+          <div class="body">Toque em <b>baixar apk</b> na seção acima. O download vem direto do GitHub Releases (<code>opencode-apk</code>), ~108.7 MiB. No celular, abra o arquivo em Downloads e permita instalar dessa fonte. Se já tem o opencode/Termux, instale por cima: a assinatura é a mesma e os dados de <code>~/Lunar</code> ficam.</div>
+        </details>
+        <details>
+          <summary>o que vem dentro do apk?</summary>
+          <div class="body">Termux remontado (<code>com.termux</code>) com opencode 2.6.7, agente Lunar em <code>~/Lunar</code>, NVIDIA NIM grátis já configurado, ícone avatar do opencode e atualização automática com changelog. O APK tem ~114 MB e suporta Android 7+ arm64.</div>
+        </details>
+        <details>
           <summary>precisa de node ou admin?</summary>
           <div class="body">Não. O bloco baixa o binário standalone do opencode para x64 ou ARM64, extrai em <code>%LOCALAPPDATA%\Lunar\bin</code> e registra o PATH do usuário. Tudo no seu perfil, sem UAC.</div>
         </details>
@@ -2986,6 +3201,85 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
     var t = e.target && e.target.closest ? e.target.closest('[data-tab="apk"],[data-tab-link="apk"]') : null;
     if (t) refresh(false);
   }, true);
+})();
+</script>
+<script>
+/* ===== OPENCODE ANDROID APK // ultima versao ao vivo ===== */
+(function(){
+  "use strict";
+  var META = "https://raw.githubusercontent.com/ronilsondesouza045-beep/opencode-apk/main/update.json";
+  var RELEASE_API = "https://api.github.com/repos/ronilsondesouza045-beep/opencode-apk/releases/latest";
+  function $(id){ return document.getElementById(id); }
+  function setText(id, txt){ var el = $(id); if (el && txt) el.textContent = txt; }
+  function fmtBytes(n){
+    if (!n || !isFinite(n)) return "";
+    return (n / 1000000).toFixed(2).replace(".", ",") + " MB";
+  }
+  function setStatus(cls, text){
+    var st = $("ocApkUpdateStatus");
+    if (!st) return;
+    st.className = "ocapk-update-live" + (cls ? " " + cls : "");
+    st.innerHTML = "<i></i><span></span>";
+    st.querySelector("span").textContent = text;
+  }
+  function renderMeta(d){
+    if (!d || !d.versionCode) return;
+    var tag = d.release || ("v" + d.versionCode);
+    setText("ocApkVersionChip", tag);
+    setText("ocApkBuildChip", String(d.versionCode));
+    setText("ocApkStatRelease", tag);
+    setText("ocApkFloatTag", tag);
+    setText("ocApkStatName", d.versionName || "");
+    var relTag = $("ocApkReleaseTag");
+    if (relTag) relTag.textContent = tag + " · " + d.versionCode;
+    if (Array.isArray(d.changelog) && d.changelog.length) {
+      var list = $("ocApkChangelog");
+      if (list) {
+        list.innerHTML = "";
+        d.changelog.slice(0, 8).forEach(function(item){
+          var li = document.createElement("li");
+          li.textContent = item;
+          list.appendChild(li);
+        });
+      }
+    }
+  }
+  function setAsset(a){
+    if (!a) return;
+    if (a.size) {
+      var sz = fmtBytes(a.size);
+      setText("ocApkSizeChip", sz);
+      setText("ocApkStatSize", sz);
+    }
+    if (typeof a.digest === "string" && a.digest.indexOf("sha256:") === 0) {
+      var hash = a.digest.slice(7).toUpperCase();
+      setText("ocApkHash", hash);
+      var btn = $("ocApkCopyHash");
+      if (btn) btn.setAttribute("data-copy", hash);
+    }
+  }
+  fetch(META, { cache: "no-store" }).then(function(r){
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function(d){
+    renderMeta(d);
+    setStatus("ok", "última versão confirmada no GitHub Releases · " + (d.release || "v" + d.versionCode));
+  }).catch(function(){
+    setStatus("err", "usando dados locais · v1.0.4 (1007)");
+  });
+  fetch(RELEASE_API, { cache: "no-store", headers: { "Accept": "application/vnd.github+json" } }).then(function(r){
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function(rel){
+    if (!rel || !Array.isArray(rel.assets)) return;
+    var apk = rel.assets.filter(function(a){ return a && a.name === "opencode.apk"; })[0];
+    setAsset(apk);
+    if (rel.tag_name) {
+      setText("ocApkVersionChip", rel.tag_name);
+      setText("ocApkStatRelease", rel.tag_name);
+      setText("ocApkFloatTag", rel.tag_name);
+    }
+  }).catch(function(){});
 })();
 </script>
 <!-- RATTZ // redesign de fundos: camadas visuais isoladas (nao alteram a logica do site) -->
