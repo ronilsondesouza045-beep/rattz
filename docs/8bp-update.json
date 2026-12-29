@@ -1,0 +1,23 @@
+{
+  "app": "RATTZ · 8BP",
+  "updated": "2026-12-29",
+  "latest": {
+    "version": "0.3",
+    "label": "56.36.3",
+    "code": 9999,
+    "date": "2026-12-26",
+    "title": "build própria RATTZ · 8BP (label 56.36.3)",
+    "summary": "engine SOMBRA MODZ v1.4 sem key, rebranded, exibindo 56.36.3 na base 56.17.1",
+    "notes": [
+      "engine SOMBRA MODZ v1.4 sem key, remontado e rebranded (nome, ícone, logo da pill, menu RATTZ)",
+      "exibe 56.36.3 (versionCode 9999) na base 56.17.1 · Module-3902 — o 8 Ball não cobra mais update",
+      "pill RATTZ com toggle, auto play e menu RATTZ · linhas de previsão + efeitos + HIDE LINE",
+      "assinatura própria RATTZ — instala por cima de builds RATTZ mantendo os dados"
+    ],
+    "file": "RATTZ-8BP.apk",
+    "size": 135764015,
+    "sha256": "7E9AA48B8C11662E3A96F3ACD5EB679EDAE80A138A733233BF1BA7171115DBEB",
+    "url": "https://github.com/ronilsondesouza045-beep/rattz/releases/latest/download/RATTZ-8BP.apk"
+  },
+  "history": []
+}

@@ -735,6 +735,30 @@
   .apk-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
   @keyframes apkDrift{from{transform:scale(1.035)}to{transform:scale(1.08)}}
 
+  /* ===================== UPDATE 8BP ===================== */
+  .upd-hero .apk-hero-bg{filter:saturate(1.12) contrast(1.05) brightness(.9)}
+  .upd-hero .apk-hero-top{border-bottom-color:rgba(182,255,59,.26)}
+  .upd-card{padding:0}
+  .upd-notes{margin:12px 0 4px 16px;padding:0;list-style:disc;font-size:12.5px;line-height:1.8;color:#b9c7bd}
+  .upd-notes li{margin-bottom:4px;padding-left:2px}
+  .upd-notes li::marker{color:var(--acc)}
+  .upd-notes b{color:var(--txt);font-weight:600}
+  .upd-state{margin-top:10px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+  .upd-state.ok{color:var(--acc)}
+  .upd-state.warn{color:var(--amber)}
+  .upd-state b{color:var(--txt);font-weight:500}
+  .upd-hist{display:grid;gap:8px}
+  .upd-hist .upd-hitem{border:1px solid var(--line);background:rgba(8,13,9,.55);padding:9px 10px}
+  .upd-hist .upd-hitem .hh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2)}
+  .upd-hist .upd-hitem .hv{color:var(--acc);font-size:10px}
+  .upd-hist .upd-hitem .ht{margin-top:5px;font-size:12px;line-height:1.6;color:#c3cec6}
+  .upd-hist .upd-hitem .hs{margin-top:5px;font-family:var(--mono);font-size:8px;color:var(--dim2);word-break:break-all}
+  .upd-hist .upd-hitem a{color:var(--acc2);text-decoration:underline;text-underline-offset:2px}
+  .upd-empty{font-family:var(--mono);font-size:9px;color:var(--dim2);letter-spacing:.08em;text-transform:uppercase}
+  .tab[data-new="1"] .n{color:#071005 !important;background:var(--acc) !important;border-color:var(--acc) !important}
+  .tab[data-new="1"]{color:var(--acc)}
+  @media (max-width:860px){.upd-grid{grid-template-columns:1fr}}
+
   /* ===================== BLOOD STRIKE APK ===================== */
   .apk-hero--bs .apk-hero-bg{background-image:url('assets/bloodstrike/bg.webp');background-position:center 40%}
   .apk-hero--bs .apk-hero-top{border-bottom-color:rgba(0,229,255,.26)}
@@ -943,6 +967,7 @@
       <nav class="tabs" aria-label="seções">
         <button class="tab active" data-tab="builds">builds <span class="n">9</span></button>
         <button class="tab" data-tab="apk">apks android <span class="n">2</span></button>
+        <button class="tab" data-tab="update">update <span class="n">8bp</span></button>
         <button class="tab" data-tab="jailbreak">jailbreak <span class="n">apk</span></button>
         <button class="tab" data-tab="demo">demo <span class="n">yt</span></button>
         <button class="tab" data-tab="politica">política</button>
@@ -1548,6 +1573,82 @@
     </section>
 
     <!-- ============ POLICY ============ -->
+    <!-- ============ UPDATE 8BP ============ -->
+    <section class="panel" id="tab-update">
+      <div class="apk-hero upd-hero">
+        <div class="apk-hero-bg" aria-hidden="true"></div>
+        <div class="apk-hero-shade" aria-hidden="true"></div>
+        <div class="apk-hero-top">
+          <span>file // <span id="updFile">RATTZ-8BP.apk</span></span>
+          <span class="apk-hero-live"><i></i> <span id="updHeroLive">verificando atualização…</span></span>
+        </div>
+        <div class="apk-hero-inner">
+          <div class="k">// rattz · 8 ball pool · atualização automática</div>
+          <h1>UPDATE <em>RATTZ</em> <span>8BP</span></h1>
+          <p id="updLead">Aqui aparece <b>só quando sai atualização nova</b>: a última build publicada do <b>RATTZ · 8BP</b> com o que mudou e o botão pra atualizar direto — sem precisar pedir arquivo.</p>
+          <div class="apk-chips">
+            <span class="jb-chip" id="updChipVer"><i></i> versão <b>—</b></span>
+            <span class="jb-chip">exibe <b>56.36.3</b> · code <b id="updChipCode">—</b></span>
+            <span class="jb-chip" id="updChipDate">publicado <b>—</b></span>
+            <span class="jb-chip">atualização <b>por cima · mantém os dados</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="apk-grid upd-grid">
+        <article class="apk-card apk-card-dl" id="updCard">
+          <div class="apk-bar"><span>última atualização // <span id="updBarFile">RATTZ-8BP.apk</span></span><span class="st" id="updCardState">consultando</span></div>
+          <div class="apk-card-body">
+            <div class="apk-title-row">
+              <h3>RATTZ <span>· 8BP</span></h3>
+              <span class="apk-ver" id="updVer">—</span>
+            </div>
+            <div class="sub" id="updSub">carregando o manifesto de update…</div>
+            <ul class="upd-notes" id="updNotes"></ul>
+            <div class="specs apk-specs">
+              <div><span>versão</span><b id="updSpecVer">—</b></div>
+              <div><span>versão exibida</span><b id="updSpecLabel">56.36.3 · code —</b></div>
+              <div><span>base</span><b>56.17.1 · Module-3902</b></div>
+              <div><span>tamanho</span><b id="updSpecSize">—</b></div>
+              <div><span>publicado</span><b id="updSpecDate">—</b></div>
+              <div><span>instalação</span><b>por cima da build RATTZ · mesma keystore</b></div>
+            </div>
+            <div class="hash"><code id="updHash">—</code><button class="copy" id="updCopy" data-copy="">copiar</button></div>
+            <a class="btn-dl" id="updDownloadBtn" href="#" target="_blank" rel="noopener">atualizar agora <span class="sz" id="updSize">—</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+            </a>
+            <div class="build-foot" id="updFoot">instala por cima do RATTZ · 8BP que você já tem — não apaga os dados do jogo</div>
+            <div class="upd-state" id="updState">—</div>
+          </div>
+        </article>
+
+        <aside class="apk-side">
+          <div class="apk-card">
+            <div class="apk-bar"><span>como atualizar // 3 passos</span><span class="st">direto</span></div>
+            <div class="apk-card-body">
+              <ol class="apk-steps">
+                <li><b>Toque em “atualizar agora”</b> — o botão sempre aponta pra última build publicada no site.</li>
+                <li><b>Instale por cima</b> do RATTZ · 8BP que já está no celular: mesma keystore, <b>não apaga nada</b> e mantém login/conta.</li>
+                <li><b>Abra o jogo</b> normalmente — a versão exibida continua <b>56.36.3</b> e o 8 Ball não cobra update da Play Store.</li>
+              </ol>
+              <div class="apk-mini">
+                <div><span>publicado</span><b id="updMiniDate">—</b></div>
+                <div><span>versão</span><b id="updMiniVer">—</b></div>
+                <div><span>base</span><b>56.17.1 · Module-3902</b></div>
+                <div><span>requisito</span><b>Android 8+ · arm64</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="apk-card">
+            <div class="apk-bar"><span>histórico // updates</span><span class="st">versões anteriores</span></div>
+            <div class="apk-card-body">
+              <div class="upd-hist" id="updHistory"><div class="upd-empty">carregando histórico…</div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <section class="panel" id="tab-politica">
       <div class="rx-panel-stage rx-panel-stage--policy" aria-hidden="true">
         <div class="rx-panel-stage__glow"></div>
@@ -2546,7 +2647,7 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
     app.hidden = false;
     document.body.style.overflow = "";
     var h = (location.hash || "").replace("#","");
-    if (h === "politica" || h === "contato" || h === "jailbreak" || h === "demo" || h === "apk") showTab(h);
+    if (h === "politica" || h === "contato" || h === "jailbreak" || h === "demo" || h === "apk" || h === "update") showTab(h);
     else if (h === "builds" || h === "builds-grid") showTab("builds");
   }
   function logout(){
@@ -2601,7 +2702,7 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
 
   /* tabs */
   function showTab(name){
-    var valid = (name === "politica" || name === "contato" || name === "jailbreak" || name === "demo" || name === "apk") ? name : "builds";
+    var valid = (name === "politica" || name === "contato" || name === "jailbreak" || name === "demo" || name === "apk" || name === "update") ? name : "builds";
     document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("active", p.id === "tab-" + valid); });
     document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab") === valid); });
     try { history.replaceState(null, "", "#" + valid); } catch(e){}
@@ -3280,6 +3381,131 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
       setText("ocApkFloatTag", rel.tag_name);
     }
   }).catch(function(){});
+})();
+</script>
+<script>
+/* ===== RATTZ 8BP // aba update: le 8bp-update.json e mostra a ultima build publicada ===== */
+(function(){
+  "use strict";
+  var SRC = "8bp-update.json";
+  var SEEN_KEY = "rattz_8bp_seen_update";
+  var data = null;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function fmtSize(n){ return n ? (n / 1048576).toFixed(1).replace(".", ",") + " MB" : "—"; }
+  function fmtDate(iso){
+    if (!iso) return "—";
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso));
+    return m ? (m[3] + "/" + m[2] + "/" + m[1]) : String(iso);
+  }
+  function seen(){ try { return localStorage.getItem(SEEN_KEY) || ""; } catch(e){ return ""; } }
+  function markSeen(v){ try { localStorage.setItem(SEEN_KEY, String(v)); } catch(e){} }
+  function setText(id, v){ var el = $(id); if (el) el.textContent = v; }
+
+  function badge(isNew){
+    var tab = document.querySelector('.tab[data-tab="update"]');
+    if (!tab) return;
+    var n = tab.querySelector(".n");
+    if (n) n.textContent = isNew ? "novo" : "8bp";
+    tab.setAttribute("data-new", isNew ? "1" : "0");
+  }
+
+  function onDownload(){
+    if (data && data.latest) markSeen(data.latest.version);
+    badge(false);
+  }
+
+  function render(d){
+    data = d;
+    var L = d.latest || {};
+    var notes = Array.isArray(L.notes) ? L.notes : [];
+    var file = L.file || "RATTZ-8BP.apk";
+    var url = L.url || "#";
+    var isNew = seen() !== String(L.version);
+
+    setText("updFile", file);
+    setText("updBarFile", file);
+    setText("updHeroLive", "última atualização publicada");
+    setText("updCardState", "disponível");
+    setText("updVer", "v" + L.version + " · " + (L.label || "56.36.3"));
+    setText("updChipCode", String(L.code || "—"));
+    setText("updSpecVer", "v" + L.version);
+    setText("updSpecLabel", (L.label || "56.36.3") + " · code " + (L.code || "—"));
+    setText("updSpecSize", fmtSize(L.size));
+    setText("updSpecDate", fmtDate(L.date));
+    setText("updChipDate", fmtDate(L.date));
+    setText("updMiniDate", fmtDate(L.date));
+    setText("updMiniVer", "v" + L.version);
+    setText("updSize", fmtSize(L.size) + (L.label ? " · " + L.label : ""));
+    var sub = $("updSub");
+    if (sub) sub.textContent = (L.title || "") + (L.summary ? " — " + L.summary : "");
+    var chipVer = $("updChipVer");
+    if (chipVer) chipVer.innerHTML = '<i></i> versão <b>v' + esc(L.version) + '</b>';
+
+    var ul = $("updNotes");
+    if (ul) ul.innerHTML = notes.map(function(n){ return "<li>" + esc(n) + "</li>"; }).join("");
+
+    var hash = String(L.sha256 || "").toUpperCase();
+    setText("updHash", hash || "—");
+    var cp = $("updCopy"); if (cp) cp.setAttribute("data-copy", hash);
+
+    var btn = $("updDownloadBtn");
+    if (btn) btn.href = url;
+    setText("updFoot", "instala por cima do RATTZ · 8BP que você já tem — não apaga os dados do jogo");
+
+    var st = $("updState");
+    if (st) {
+      st.className = "upd-state " + (isNew ? "ok" : "");
+      st.innerHTML = isNew
+        ? "<b>atualização nova publicada</b> · toque em atualizar agora"
+        : "você já viu esta atualização · o botão continua baixando a última build";
+    }
+
+    var hist = Array.isArray(d.history) ? d.history : [];
+    var box = $("updHistory");
+    if (box) {
+      if (!hist.length) box.innerHTML = '<div class="upd-empty">nenhuma versão anterior registrada</div>';
+      else {
+        box.innerHTML = hist.map(function(h){
+          return '<div class="upd-hitem">' +
+            '<div class="hh"><span class="hv">v' + esc(h.version) + ' · ' + esc(h.label || "") + '</span><span>' + esc(fmtDate(h.date)) + '</span></div>' +
+            '<div class="ht">' + esc(h.title || "") + '</div>' +
+            '<div class="hs">sha-256 ' + esc(String(h.sha256 || "").toUpperCase().slice(0, 16)) + '… · <a href="' + esc(h.url || "#") + '" target="_blank" rel="noopener">baixar</a></div>' +
+          '</div>';
+        }).join("");
+      }
+    }
+    badge(isNew);
+    if (location.hash === "#update") { markSeen(L.version); badge(false); }
+  }
+
+  function fail(){
+    setText("updHeroLive", "manifesto indisponível");
+    setText("updCardState", "offline");
+    var sub = $("updSub");
+    if (sub) sub.textContent = "não foi possível carregar o 8bp-update.json agora — tente de novo em instantes";
+    var st = $("updState"); if (st) { st.className = "upd-state warn"; st.textContent = "sem conexão com o manifesto de update"; }
+  }
+
+  function refresh(){
+    fetch(SRC + "?_=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(render)
+      .catch(fail);
+  }
+
+  document.addEventListener("click", function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-tab="update"],[data-tab-link="update"],#updDownloadBtn') : null;
+    if (!t) return;
+    if (t.id === "updDownloadBtn") { if (data && data.latest) { markSeen(data.latest.version); badge(false); } }
+    else if (data && data.latest) { markSeen(data.latest.version); badge(false); }
+  }, true);
+  window.addEventListener("hashchange", function(){ if (location.hash === "#update" && data && data.latest) { markSeen(data.latest.version); badge(false); } });
+
+  refresh();
+  setInterval(function(){ if (!document.hidden) refresh(); }, 60000);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) refresh(); });
 })();
 </script>
 <!-- RATTZ // redesign de fundos: camadas visuais isoladas (nao alteram a logica do site) -->
