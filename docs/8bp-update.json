@@ -2,11 +2,11 @@
   "app": "RATTZ · 8BP",
   "updated": "2026-12-29",
   "latest": {
-    "version": "0.5.2",
+    "version": "0.5.3",
     "label": "56.36.3",
-    "code": 10004,
+    "code": 10005,
     "date": "2026-12-29",
-    "title": "correção: aviso de atualização não insiste mais",
+    "title": "TESTE dismissed",
     "summary": "não repete o aviso depois de \"Agora não\" nem depois de instalar; reaproveita o APK já baixado (Instalar agora) e mantém o auto-update dentro do jogo",
     "notes": [
       "corrigido: o aviso de atualização não insiste mais — depois de \"Agora não\" o app não pergunta de novo pela mesma versão, e depois de baixar/instalar o aviso some (o versionCode instalado bate com o manifesto)",
