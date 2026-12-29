@@ -861,6 +861,42 @@
     .apk-live-actions .btn-ghost{flex:1;justify-content:center}
   }
   @media(prefers-reduced-motion:reduce){.apk-hero-bg{animation:none}}
+
+  /* ===================== MOBILE CATALOG (sub-abas + acordeao) ===================== */
+  .apk-switch{display:none}
+  .build-acc{display:none}
+  .builds-hint{display:none}
+  @media(max-width:860px){
+    .apk-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:sticky;top:var(--topbar-h,96px);z-index:55;padding:9px 0 8px;background:linear-gradient(180deg,rgba(4,6,5,.98) 0%,rgba(4,6,5,.94) 76%,rgba(4,6,5,0) 100%)}
+    .apk-switch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 8px 7px;border:1px solid var(--line2);background:rgba(8,13,9,.94);color:var(--dim);font-family:var(--mono);cursor:pointer;text-align:left;line-height:1.25;min-width:0}
+    .apk-switch button b{font-family:var(--head);font-size:12.5px;letter-spacing:.01em;color:#e6efe7;font-weight:700;white-space:nowrap;text-transform:uppercase}
+    .apk-switch button span{font-size:7px;color:var(--dim2);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-transform:uppercase}
+    .apk-switch button.on{background:var(--amber);border-color:var(--amber)}
+    .apk-switch button.on b,.apk-switch button.on span{color:#100b02}
+    .apk-block{display:none}
+    .apk-block.on{display:block}
+    .apk-block .section-head{margin-top:18px !important;margin-bottom:10px}
+    .apk-block .section-head h2{font-size:clamp(22px,6.4vw,30px)}
+    .apk-block .section-head p{font-size:10.5px}
+    .apk-block .apk-hero{margin-top:8px;min-height:300px}
+    .apk-block .apk-hero-inner p{font-size:11.5px;line-height:1.65}
+    #builds-grid{gap:10px}
+    .build-acc{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 12px;background:linear-gradient(180deg,rgba(13,20,14,.96),rgba(7,11,8,.98));border:0;color:var(--txt);text-align:left;cursor:pointer;font-family:var(--mono)}
+    .build-acc .ba-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+    .build-acc .ba-t b{font-family:var(--head);font-size:19px;line-height:1;letter-spacing:.01em;text-transform:uppercase;font-weight:700;color:var(--txt)}
+    .build-acc .ba-t b span{color:var(--accent,var(--acc))}
+    .build-acc .ba-t i{font-style:normal;font-size:7.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .build-acc .ba-x{flex:none;width:27px;height:27px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--acc);font-size:15px;line-height:1;font-family:var(--mono);background:rgba(4,6,5,.55)}
+    .build-acc .ba-x::before{content:"+"}
+    .build .build-bar{display:none}
+    .build:not(.open) .build-art,.build:not(.open) .build-body{display:none}
+    .build.open .build-acc{border-bottom:1px solid var(--line);background:rgba(8,13,9,.96)}
+    .build.open .build-acc .ba-x{background:var(--acc);color:#071005;border-color:var(--acc)}
+    .build.open .build-acc .ba-x::before{content:"−"}
+    .build.open .build-art{display:block}
+    .build.open .build-body{display:flex}
+    .builds-hint{display:block;margin:0 0 2px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+  }
 </style>
 <link rel="stylesheet" href="assets/redesign/redesign.css">
 </head>
@@ -1062,6 +1098,7 @@
         <p>Print real do painel em cada card. Fluxo de licença removido, binário original preservado. Hash de cada ZIP na página.</p>
       </div>
 
+      <div class="builds-hint">toque em uma build pra abrir · 9 builds sem key</div>
       <div class="builds" id="builds-grid">
         <!-- RATTZ -->
         <article class="build rattz reveal">
@@ -1364,6 +1401,13 @@
 
     <!-- ============ 8 BALL POOL APK ============ -->
     <section class="panel" id="tab-apk">
+      <!-- seletor mobile (no PC as 3 builds aparecem juntas) -->
+      <div class="apk-switch" id="apkSwitch" role="tablist" aria-label="apk android">
+        <button type="button" class="on" data-apk-pick="8bp"><b>8 Ball Pool</b><span>56.36.3 · 129 MB</span></button>
+        <button type="button" data-apk-pick="bs"><b>Blood Strike</b><span>1.003.650029 · 1.34 GB</span></button>
+        <button type="button" data-apk-pick="codm"><b>CODM Vegas</b><span>1.0.60 · 30k dias · 2.1 GB</span></button>
+      </div>
+      <div class="apk-block on" data-apk="8bp">
       <div class="apk-hero">
         <div class="apk-hero-bg" aria-hidden="true"></div>
         <div class="apk-hero-shade" aria-hidden="true"></div>
@@ -1467,8 +1511,10 @@
           </div>
         </aside>
       </div>
+      </div>
 
       <!-- ============ BLOOD STRIKE APK ============ -->
+      <div class="apk-block" data-apk="bs">
       <div class="section-head reveal" style="margin-top:46px">
         <h2>BLOOD STRIKE <span>// APK ANDROID</span></h2>
         <p>Mod menu embutido, sem key e sem pagar nada: baixa, instala e joga. O fundo do card é o print real do menu rodando no jogo.</p>
@@ -1575,8 +1621,10 @@
           </div>
         </aside>
       </div>
+      </div>
 
       <!-- ============ CODM GLOBAL VEGAS APK ============ -->
+      <div class="apk-block" data-apk="codm">
       <div class="section-head reveal" style="margin-top:46px">
         <h2>CODM GLOBAL <span>// VEGAS APK ANDROID</span></h2>
         <p>Mod menu Vegas dentro do XAPK, sem key e sem servidor: 30.000 dias na licença, instala e joga. O fundo do card é o print real do menu rodando no jogo.</p>
@@ -1682,6 +1730,7 @@
             </div>
           </div>
         </aside>
+      </div>
       </div>
     </section>
 
@@ -3649,5 +3698,44 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
 <script src="assets/redesign/vendor/gsap.min.js" defer></script>
 <script src="assets/redesign/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/redesign/redesign.js" defer></script>
+<script>
+/* ===== MOBILE CATALOG: sub-abas de apk + acordeao das builds (no PC nada muda) ===== */
+(function(){
+  "use strict";
+  var doc = document.documentElement;
+  function setTopH(){ var t = document.getElementById("topbar"); if (t && t.offsetHeight) doc.style.setProperty("--topbar-h", t.offsetHeight + "px"); }
+  setTopH(); window.addEventListener("resize", setTopH); window.addEventListener("load", setTopH);
+
+  /* APK: sub-abas (so aparecem no mobile; no PC os 3 blocos ficam abertos) */
+  var sw = document.getElementById("apkSwitch");
+  var blocks = document.querySelectorAll("#tab-apk .apk-block");
+  if (sw && blocks.length) {
+    sw.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("button[data-apk-pick]") : null;
+      if (!b) return;
+      var k = b.getAttribute("data-apk-pick");
+      Array.prototype.forEach.call(blocks, function(bl){ bl.classList.toggle("on", bl.getAttribute("data-apk") === k); });
+      Array.prototype.forEach.call(sw.querySelectorAll("button[data-apk-pick]"), function(x){ x.classList.toggle("on", x === b); });
+      var top = document.getElementById("topbar");
+      try { window.scrollTo({ top: (top ? top.offsetHeight : 0), behavior: "smooth" }); } catch(_e){}
+    });
+  }
+
+  /* Builds: acordeao compacto no mobile (o botao some no PC) */
+  var builds = document.querySelectorAll("#builds-grid .build");
+  Array.prototype.forEach.call(builds, function(card){
+    var body = card.querySelector(".build-body"); if (!body) return;
+    var h3 = body.querySelector("h3"), sub = body.querySelector(".sub");
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "build-acc"; btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = '<span class="ba-t"><b>' + (h3 ? h3.innerHTML : "build") + '</b><i>' + (sub ? sub.textContent : "") + '</i></span><span class="ba-x" aria-hidden="true"></span>';
+    card.insertBefore(btn, card.firstChild);
+    btn.addEventListener("click", function(){
+      var open = card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+})();
+</script>
 </body>
 </html>
