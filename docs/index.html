@@ -875,9 +875,7 @@
     .apk-switch button.on b,.apk-switch button.on span{color:#100b02}
     .apk-block{display:none}
     .apk-block.on{display:block}
-    .apk-block .section-head{margin-top:18px !important;margin-bottom:10px}
-    .apk-block .section-head h2{font-size:clamp(22px,6.4vw,30px)}
-    .apk-block .section-head p{font-size:10.5px}
+    .apk-block .section-head{display:none}
     .apk-block .apk-hero{margin-top:8px;min-height:300px}
     .apk-block .apk-hero-inner p{font-size:11.5px;line-height:1.65}
     #builds-grid{gap:10px}
@@ -1404,8 +1402,8 @@
       <!-- seletor mobile (no PC as 3 builds aparecem juntas) -->
       <div class="apk-switch" id="apkSwitch" role="tablist" aria-label="apk android">
         <button type="button" class="on" data-apk-pick="8bp"><b>8 Ball Pool</b><span>56.36.3 · 129 MB</span></button>
-        <button type="button" data-apk-pick="bs"><b>Blood Strike</b><span>1.003.650029 · 1.34 GB</span></button>
-        <button type="button" data-apk-pick="codm"><b>CODM Vegas</b><span>1.0.60 · 30k dias · 2.1 GB</span></button>
+        <button type="button" data-apk-pick="bs"><b>Blood Strike</b><span>650029 · 1.34 GB</span></button>
+        <button type="button" data-apk-pick="codm"><b>CODM Vegas</b><span>30.000 dias · 2.1 GB</span></button>
       </div>
       <div class="apk-block on" data-apk="8bp">
       <div class="apk-hero">
@@ -3714,10 +3712,15 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
       var b = e.target && e.target.closest ? e.target.closest("button[data-apk-pick]") : null;
       if (!b) return;
       var k = b.getAttribute("data-apk-pick");
-      Array.prototype.forEach.call(blocks, function(bl){ bl.classList.toggle("on", bl.getAttribute("data-apk") === k); });
+      var active = null;
+      Array.prototype.forEach.call(blocks, function(bl){ var on = bl.getAttribute("data-apk") === k; bl.classList.toggle("on", on); if (on) active = bl; });
       Array.prototype.forEach.call(sw.querySelectorAll("button[data-apk-pick]"), function(x){ x.classList.toggle("on", x === b); });
       var top = document.getElementById("topbar");
-      try { window.scrollTo({ top: (top ? top.offsetHeight : 0), behavior: "smooth" }); } catch(_e){}
+      try {
+        var off = (top ? top.offsetHeight : 0) + sw.offsetHeight;
+        var y = active ? (active.getBoundingClientRect().top + window.pageYOffset - off) : 0;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      } catch(_e){}
     });
   }
 
