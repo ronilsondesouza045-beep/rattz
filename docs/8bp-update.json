@@ -2,24 +2,33 @@
   "app": "RATTZ · 8BP",
   "updated": "2026-12-29",
   "latest": {
-    "version": "0.5.1",
+    "version": "0.5.2",
     "label": "56.36.3",
-    "code": 10003,
+    "code": 10004,
     "date": "2026-12-29",
-    "title": "novo: atualização automática dentro do jogo (textos corrigidos)",
-    "summary": "o 8 Ball confere o manifesto ao abrir, avisa quando sai versão nova e baixa o APK direto no instalador — junto com os fixes da v0.4.1",
+    "title": "correção: aviso de atualização não insiste mais",
+    "summary": "não repete o aviso depois de \"Agora não\" nem depois de instalar; reaproveita o APK já baixado (Instalar agora) e mantém o auto-update dentro do jogo",
     "notes": [
-      "novo: atualização dentro do jogo — ao abrir o 8 Ball, o app confere o manifesto e, se sair versão nova, mostra o aviso \"Atualização RATTZ 8BP vX — baixar e instalar?\"; ao tocar, baixa o APK e abre o instalador do Android (só confirmar)",
-      "corrigido: textos do aviso de atualização com acentos certos (Atualização, versão, não, botões)",
-      "inclui tudo da v0.4.1: jogo não fecha mais sozinho (assert do desenho neutralizado), switch da pill não desliga o mod por toque acidental, processo em segundo plano (adjoe) não quebra mais o mod",
-      "v0.5.1 (versionCode 10003) — instala por cima da v0.5 / v0.4.1 / v0.4 / v0.3 mantendo os dados e o login"
+      "corrigido: o aviso de atualização não insiste mais — depois de \"Agora não\" o app não pergunta de novo pela mesma versão, e depois de baixar/instalar o aviso some (o versionCode instalado bate com o manifesto)",
+      "se o APK da atualização já foi baixado e ainda não foi instalado, o aviso muda para \"Instalar agora\" e não baixa tudo de novo",
+      "atualização dentro do jogo: ao abrir o 8 Ball, confere o manifesto; se sair versão nova, mostra o aviso com os textos certos, baixa o APK e abre o instalador do Android (só confirmar)",
+      "inclui a v0.4.1: jogo não fecha mais sozinho (assert do desenho neutralizado), switch da pill não desliga o mod por toque acidental, processo em segundo plano (adjoe) não quebra mais o mod",
+      "v0.5.2 (versionCode 10004) — instala por cima da v0.5.1 / v0.5 / v0.4.1 / v0.4 / v0.3 mantendo os dados e o login"
     ],
     "file": "RATTZ-8BP.apk",
     "size": 135764150,
-    "sha256": "3E85B2DBF1C6E425EDE9862CF4415501808D2797CA60691059223A0220E8F46C",
+    "sha256": "92216F7DAA0CAF371B46FB632C50C290FD70EC7646512F8309FD408A607E346E",
     "url": "https://github.com/ronilsondesouza045-beep/rattz/releases/latest/download/RATTZ-8BP.apk"
   },
   "history": [
+    {
+      "version": "0.5.1",
+      "label": "56.36.3",
+      "date": "2026-12-29",
+      "title": "novo: atualização automática dentro do jogo (textos corrigidos)",
+      "sha256": "3E85B2DBF1C6E425EDE9862CF4415501808D2797CA60691059223A0220E8F46C",
+      "url": "https://github.com/ronilsondesouza045-beep/rattz/releases/download/8bp-update-v0.5.1/RATTZ-8BP.apk"
+    },
     {
       "version": "0.5",
       "label": "56.36.3",
