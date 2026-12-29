@@ -2,24 +2,32 @@
   "app": "RATTZ · 8BP",
   "updated": "2026-12-29",
   "latest": {
-    "version": "0.4",
+    "version": "0.4.1",
     "label": "56.36.3",
-    "code": 10000,
+    "code": 10001,
     "date": "2026-12-29",
-    "title": "correção: linha e painel não somem mais",
-    "summary": "toggle da pill bloqueado contra toque acidental + mod espera a lib do jogo quando o processo nasce em segundo plano",
+    "title": "correção: jogo não fecha mais sozinho",
+    "summary": "assert do desenho (Too many vertices) neutralizado — fecha o crash de ~20s junto com os fixes da v0.4",
     "notes": [
-      "corrigido: toque acidental no switch da pill desligava o mod (as linhas somiam e o ícone RATTZ não abria o menu) — o toque no switch agora é ignorado, o mod não desliga mais",
-      "corrigido: quando o Android criava o processo do 8 Ball em segundo plano (serviço do adjoe), o mod carregava com a base errada e o jogo abria sem pill e sem linhas — agora ele só inicializa quando a lib do jogo está carregada (espera e ativa sozinho ao abrir o jogo)",
+      "corrigido: crash do jogo (fechava sozinho em ~20s) causado pelo assert do ImGui \"Too many vertices in ImDrawList using 16-bit indices\" quando a linha de previsão/auto play desenhava a trajetória — o assert foi neutralizado e o jogo não cai mais",
+      "mantém as correções da v0.4: toque acidental no switch da pill não desliga mais o mod; processo criado em segundo plano (serviço do adjoe) não quebra mais o mod (ele espera a lib do jogo e ativa ao abrir)",
       "continua igual: pill RATTZ (switch, play, menu), linhas de previsão, HIDE LINE, jogada automática, menu RATTZ",
-      "v0.4 (versionCode 10000) — instala por cima da v0.3 mantendo os dados e o login"
+      "v0.4.1 (versionCode 10001) — instala por cima da v0.4 / v0.3 mantendo os dados e o login"
     ],
     "file": "RATTZ-8BP.apk",
     "size": 135764015,
-    "sha256": "124967CC1FE84BE7ADD0FC0A66042DD2FD4A5B1522738883A087E66CF2C4E748",
+    "sha256": "FBF7DD930D429268EA7D3CBFFCF511444F07E31836764AA226CBA7B1B72BE7F0",
     "url": "https://github.com/ronilsondesouza045-beep/rattz/releases/latest/download/RATTZ-8BP.apk"
   },
   "history": [
+    {
+      "version": "0.4",
+      "label": "56.36.3",
+      "date": "2026-12-29",
+      "title": "correção: linha e painel não somem mais",
+      "sha256": "124967CC1FE84BE7ADD0FC0A66042DD2FD4A5B1522738883A087E66CF2C4E748",
+      "url": "https://github.com/ronilsondesouza045-beep/rattz/releases/download/8bp-update-v0.4/RATTZ-8BP.apk"
+    },
     {
       "version": "0.3",
       "label": "56.36.3",
