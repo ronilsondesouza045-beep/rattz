@@ -6,20 +6,28 @@
     "label": "56.36.3",
     "code": 10003,
     "date": "2026-12-29",
-    "title": "TESTE auto-update",
+    "title": "novo: atualização automática dentro do jogo (textos corrigidos)",
     "summary": "o 8 Ball confere o manifesto ao abrir, avisa quando sai versão nova e baixa o APK direto no instalador — junto com os fixes da v0.4.1",
     "notes": [
-      "novo: atualização dentro do jogo — ao abrir o 8 Ball, o app confere o manifesto e, se sair versão nova, mostra o aviso \"Atualização RATTZ 8BP vX — baixar e instalar?\"; ao tocar, baixa o APK e abre o instalador do Android (só confirma)",
+      "novo: atualização dentro do jogo — ao abrir o 8 Ball, o app confere o manifesto e, se sair versão nova, mostra o aviso \"Atualização RATTZ 8BP vX — baixar e instalar?\"; ao tocar, baixa o APK e abre o instalador do Android (só confirmar)",
+      "corrigido: textos do aviso de atualização com acentos certos (Atualização, versão, não, botões)",
       "inclui tudo da v0.4.1: jogo não fecha mais sozinho (assert do desenho neutralizado), switch da pill não desliga o mod por toque acidental, processo em segundo plano (adjoe) não quebra mais o mod",
-      "continua igual: pill RATTZ (switch, play, menu), linhas de previsão, HIDE LINE, jogada automática, menu RATTZ",
-      "v0.5 (versionCode 10002) — instala por cima da v0.4.1 / v0.4 / v0.3 mantendo os dados e o login"
+      "v0.5.1 (versionCode 10003) — instala por cima da v0.5 / v0.4.1 / v0.4 / v0.3 mantendo os dados e o login"
     ],
     "file": "RATTZ-8BP.apk",
     "size": 135764150,
-    "sha256": "3330E782DC441CA38B47E29325EF7F84E630BDBA77DFB777074A570F1058668D",
+    "sha256": "3E85B2DBF1C6E425EDE9862CF4415501808D2797CA60691059223A0220E8F46C",
     "url": "https://github.com/ronilsondesouza045-beep/rattz/releases/latest/download/RATTZ-8BP.apk"
   },
   "history": [
+    {
+      "version": "0.5",
+      "label": "56.36.3",
+      "date": "2026-12-29",
+      "title": "novo: atualização automática dentro do jogo",
+      "sha256": "3330E782DC441CA38B47E29325EF7F84E630BDBA77DFB777074A570F1058668D",
+      "url": "https://github.com/ronilsondesouza045-beep/rattz/releases/download/8bp-update-v0.5/RATTZ-8BP.apk"
+    },
     {
       "version": "0.4.1",
       "label": "56.36.3",
