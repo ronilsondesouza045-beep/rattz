@@ -2,11 +2,11 @@
   "app": "RATTZ · 8BP",
   "updated": "2026-12-29",
   "latest": {
-    "version": "0.5",
+    "version": "0.5.1",
     "label": "56.36.3",
-    "code": 10002,
+    "code": 10003,
     "date": "2026-12-29",
-    "title": "novo: atualização automática dentro do jogo",
+    "title": "TESTE auto-update",
     "summary": "o 8 Ball confere o manifesto ao abrir, avisa quando sai versão nova e baixa o APK direto no instalador — junto com os fixes da v0.4.1",
     "notes": [
       "novo: atualização dentro do jogo — ao abrir o 8 Ball, o app confere o manifesto e, se sair versão nova, mostra o aviso \"Atualização RATTZ 8BP vX — baixar e instalar?\"; ao tocar, baixa o APK e abre o instalador do Android (só confirma)",
