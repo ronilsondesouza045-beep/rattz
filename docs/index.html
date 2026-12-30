@@ -767,6 +767,10 @@
   .apk-hero--codm .apk-hero-bg{background-image:url('assets/codm/bg.webp');background-position:center 42%}
   .apk-hero--codm .apk-hero-top{border-bottom-color:rgba(0,229,255,.26)}
 
+  /* ===================== MLBB VEGAS APK ===================== */
+  .apk-hero--mlbb .apk-hero-bg{background-image:url('assets/mlbb/bg.webp');background-position:center 34%}
+  .apk-hero--mlbb .apk-hero-top{border-bottom-color:rgba(0,229,255,.26)}
+
   .apk-live{--lv:var(--amber);margin-top:16px;border:1px solid var(--line2);border-left:3px solid var(--lv);background:linear-gradient(180deg,rgba(8,13,9,.96),rgba(5,8,6,.98));box-shadow:0 18px 50px rgba(0,0,0,.35)}
   .apk-live[data-state="checking"]{--lv:#8b998f}
   .apk-live[data-state="waiting"]{--lv:#ffb340}
@@ -867,8 +871,9 @@
   .build-acc{display:none}
   .builds-hint{display:none}
   @media(max-width:860px){
-    .apk-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:sticky;top:var(--topbar-h,96px);z-index:55;padding:9px 0 8px;background:linear-gradient(180deg,rgba(4,6,5,.98) 0%,rgba(4,6,5,.94) 76%,rgba(4,6,5,0) 100%)}
-    .apk-switch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 8px 7px;border:1px solid var(--line2);background:rgba(8,13,9,.94);color:var(--dim);font-family:var(--mono);cursor:pointer;text-align:left;line-height:1.25;min-width:0}
+    .apk-switch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:var(--topbar-h,96px);z-index:55;padding:9px 0 8px;background:linear-gradient(180deg,rgba(4,6,5,.98) 0%,rgba(4,6,5,.94) 76%,rgba(4,6,5,0) 100%)}
+    .apk-switch::-webkit-scrollbar{display:none}
+    .apk-switch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:1 0 auto;padding:8px 9px 7px;border:1px solid var(--line2);background:rgba(8,13,9,.94);color:var(--dim);font-family:var(--mono);cursor:pointer;text-align:left;line-height:1.25;min-width:0}
     .apk-switch button b{font-family:var(--head);font-size:12.5px;letter-spacing:.01em;color:#e6efe7;font-weight:700;white-space:nowrap;text-transform:uppercase}
     .apk-switch button span{font-size:7px;color:var(--dim2);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-transform:uppercase}
     .apk-switch button.on{background:var(--amber);border-color:var(--amber)}
@@ -936,7 +941,7 @@
           <p>Acesso ao índice de builds e ao bloco OpenCode. <b>Qualquer usuário e senha entram</b> — o gate é local, nada sai do navegador.</p>
         </div>
         <div class="gate-8bp" id="gate8bp" data-state="checking">
-          <i></i><span>apks android // 8bp + blood strike + codm</span><b id="gate8bpState">verificando update…</b>
+          <i></i><span>apks android // 8bp + blood strike + codm + mlbb</span><b id="gate8bpState">verificando update…</b>
         </div>
         <form id="loginForm" autocomplete="on">
           <label class="field">
@@ -1004,7 +1009,7 @@
       <a class="brand" href="#builds" data-tab-link="builds"><b>RATTZ<i>//</i></b><span>builds cracked</span></a>
       <nav class="tabs" aria-label="seções">
         <button class="tab active" data-tab="builds">builds <span class="n">9</span></button>
-        <button class="tab" data-tab="apk">apks android <span class="n">3</span></button>
+        <button class="tab" data-tab="apk">apks android <span class="n">4</span></button>
         <button class="tab" data-tab="update">update <span class="n">8bp</span></button>
         <button class="tab" data-tab="jailbreak">jailbreak <span class="n">apk</span></button>
         <button class="tab" data-tab="demo">demo <span class="n">yt</span></button>
@@ -1404,6 +1409,7 @@
         <button type="button" class="on" data-apk-pick="8bp"><b>8 Ball Pool</b><span>56.36.3 · 129 MB</span></button>
         <button type="button" data-apk-pick="bs"><b>Blood Strike</b><span>650029 · 1.34 GB</span></button>
         <button type="button" data-apk-pick="codm"><b>CODM Vegas</b><span>30.000 dias · 2.1 GB</span></button>
+        <button type="button" data-apk-pick="mlbb"><b>MLBB Vegas</b><span>10.000 dias · 46 MB</span></button>
       </div>
       <div class="apk-block on" data-apk="8bp">
       <div class="apk-hero">
@@ -1725,6 +1731,113 @@
               <p>O CODM oficial da Play Store é assinado pela Activision. Este XAPK usa a keystore própria RATTZ: o <b>update oficial não instala por cima</b> e a Play Store <b>não atualiza</b> o jogo sozinha. Se trocar pelo oficial, o mod some.</p>
               <p>Entre builds do mod assinadas com a mesma keystore, o novo XAPK <b>instala por cima</b> e mantém os dados e a sessão da chave. A licença é local: <b>sem servidor, sem expiração</b> — o contador de 30.000 dias é renovado a cada validação.</p>
               <p class="apk-src">fonte: build RATTZ 30k · licença do Vegas (<code>libCLOUD.so</code>) reescrita offline · label 1.0.60 (code 17150) na base 1.0.60 (17120) · fundo: <code>docs/assets/codm/</code></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      </div>
+
+      <!-- ============ MLBB VEGAS APK ============ -->
+      <div class="apk-block" data-apk="mlbb">
+      <div class="apk-hero apk-hero--mlbb">
+        <div class="apk-hero-bg" aria-hidden="true"></div>
+        <div class="apk-hero-shade" aria-hidden="true"></div>
+        <div class="apk-hero-top">
+          <span>file // MobileLegends_e_honor_10k_dias.apk</span>
+          <span class="apk-hero-live"><i></i> android · arm64 · sem key</span>
+        </div>
+        <div class="apk-hero-inner">
+          <div class="k">// android // mobile legends bang bang // vegas 10k</div>
+          <h1>MLBB VEGAS <em>APK</em> <span>SEM KEY</span></h1>
+          <p>A build <b>VEGAS 10K</b> para <b>Mobile Legends: Bang Bang</b>: container <b>Vegas Multiapp 2.7.1</b> com a licença reescrita pra responder localmente — <b>sem key, sem servidor e 10.000 dias</b>. Instale o <b>Mobile Legends oficial da Play Store</b>, importe pelo <b>+</b> dentro do container e abra o jogo clonado com o <b>mod menu</b> (ESP, Map Hack, Lines…).</p>
+          <div class="apk-chips">
+            <span class="jb-chip"><i></i> <b>10.000 dias</b> · sem key</span>
+            <span class="jb-chip">container <b>Vegas Multiapp 2.7.1</b></span>
+            <span class="jb-chip">tamanho <b>46 MB</b> · APK</span>
+            <span class="jb-chip">android <b>arm64</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="apk-live" data-state="updated">
+        <div class="apk-live-bar">
+          <span class="apk-live-title"><i></i> <b>liberado — instalar e jogar</b></span>
+          <span class="apk-live-time">sem key · sem servidor · 10.000 dias</span>
+        </div>
+        <div class="apk-live-body">
+          <div class="apk-live-msg">
+            <h3>MLBB VEGAS MOD — SEM KEY, 10.000 DIAS, OFFLINE</h3>
+            <p>A licença do <b>Vegas Multiapp</b> (que ficava no <code>LicenseGate</code> + servidor <code>vegas2026.pythonanywhere.com</code>) agora responde <b>offline</b>: a sessão entra sempre e o relógio mostra <b>10.000 dias</b> (864.000.000 s). O container abre direto em <b>"Acesso confirmado. 10000 dias 00h 00min 00s"</b> — sem tela de key, sem renovação. Depois é só importar o Mobile Legends oficial pelo <b>+</b> e abrir o jogo clonado: o mod menu (ESP, Map Hack, Lines, Monster ESP) carrega junto.</p>
+            <div class="apk-live-actions">
+              <a class="btn-ghost apk-btn-sm" href="https://discord.com/users/roni_ofc" target="_blank" rel="noopener">suporte RATTZ <span>↗</span></a>
+            </div>
+          </div>
+          <div class="apk-live-data" aria-label="dados do APK do Mobile Legends">
+            <div><span>entrada</span><b class="ok">sem key · entra direto</b></div>
+            <div><span>licença</span><b class="ok">10.000 dias · offline</b></div>
+            <div><span>container</span><b>Vegas Multiapp 2.7.1</b></div>
+            <div><span>jogo obrigatório</span><b>MLBB oficial da Play Store</b></div>
+            <div><span>tamanho</span><b>46 MB · APK</b></div>
+            <div><span>play store</span><b class="warn">não atualiza por cima</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="apk-grid">
+        <article class="apk-card apk-card-dl" id="mlbbCard">
+          <div class="apk-bar"><span>file // MobileLegends_e_honor_10k_dias.apk</span><span class="st">unlocked</span></div>
+          <div class="apk-card-body">
+            <div class="apk-title-row">
+              <h3>RATTZ <span>· MLBB VEGAS</span></h3>
+              <span class="apk-ver">10.000 dias · sem key</span>
+            </div>
+            <div class="sub">container vegas multiapp 2.7.1 // mobile legends bang bang // licença offline</div>
+            <div class="specs apk-specs">
+              <div><span>alvo</span><b>Mobile Legends: Bang Bang (arm64) via container</b></div>
+              <div><span>requisito</span><b>Mobile Legends oficial da Play Store instalado</b></div>
+              <div><span>licença</span><b>10.000 dias · sem key · offline</b></div>
+              <div><span>mod menu</span><b>VEGAS MOD · ESP · Map Hack · Lines · Monster ESP</b></div>
+              <div><span>tamanho</span><b>46 MB · APK (container)</b></div>
+              <div><span>entrada</span><b>sem key · entra direto (sessão local)</b></div>
+              <div><span>instalação</span><b>desinstale a versão anterior (keystore RATTZ)</b></div>
+            </div>
+            <p class="desc">Build <b>RATTZ</b> do <b>Vegas Multiapp</b> (o container que roda o Mobile Legends com o mod): a licença do Vegas foi reescrita pra responder localmente — <b>sem key, sem servidor, 10.000 dias</b> — e as checagens de assinatura interna usam o certificado RATTZ, então o container abre com <b>"Acesso confirmado. 10000 dias 00h 00min 00s"</b>. O jogo <b>oficial</b> continua vindo da Play Store; o mod roda no clone importado dentro do container.</p>
+            <div class="note"><b>precisa do jogo oficial instalado:</b> o container não baixa o Mobile Legends — ele clona o que está no aparelho. Instale o <b>Mobile Legends: Bang Bang</b> pela Play Store, importe pelo <b>+</b> e abra o clone dentro do Vegas Mod. Não atualize pela Play Store para não derrubar o container.</div>
+            <div class="hash"><code>936432FA581C84BA4B7FBA8D35AA34D785F789D6673F4FFB436B293B528981B1</code><button class="copy" data-copy="936432FA581C84BA4B7FBA8D35AA34D785F789D6673F4FFB436B293B528981B1">copiar</button></div>
+            <a class="btn-dl" id="mlbbDownloadBtn" href="https://github.com/ronilsondesouza045-beep/rattz/releases/download/mlbb-vegas-10k-rattz/MobileLegends_e_honor_10k_dias.apk" target="_blank" rel="noopener">baixar rattz mlbb vegas apk <span class="sz">46 MB · 10.000 dias</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+            </a>
+            <div class="build-foot" id="mlbbDownloadFoot">passa pelo aviso antes de baixar · sha-256 acima</div>
+          </div>
+        </article>
+
+        <aside class="apk-side">
+          <div class="apk-card">
+            <div class="apk-bar"><span>como instalar // android</span><span class="st">passo a passo</span></div>
+            <div class="apk-card-body">
+              <ol class="apk-steps">
+                <li><b>Instale o Mobile Legends oficial pela Play Store</b> — o container não baixa o jogo, ele <b>clona</b> o que já está no celular. Abra o jogo oficial uma vez até a tela de login.</li>
+                <li><b>Baixe o APK do Vegas Mod</b> acima e instale (se tiver a versão antiga do container, desinstale antes — assinatura diferente). Permita fontes desconhecidas se o Android pedir.</li>
+                <li><b>Abra o Vegas Mod</b> (ícone do container): a tela inicial mostra <b>"Acesso confirmado. 10000 dias 00h 00min 00s"</b> — não pede key. Toque em <b>Abrir container</b>.</li>
+                <li><b>Importe o jogo:</b> toque no <b>+</b> (canto inferior direito) → na tela <b>Import Apps</b>, procure <b>Mobile Legends</b> na busca e toque no <b>+</b> ao lado dele. O ícone do MLBB aparece na lista do container.</li>
+                <li><b>Abra o Mobile Legends por dentro do container</b> (o clone importado, não o ícone oficial de fora): o mod menu <b>VEGAS MOD</b> sobe junto — ESP, Map Hack, Lines, Monster ESP, Room Info.</li>
+                <li><b>Não atualize pela Play Store:</b> o update oficial pode quebrar o container/mod. Para atualizar o mod, use uma build RATTZ nova (mesma keystore) por cima.</li>
+              </ol>
+              <div class="apk-mini">
+                <div><span>sha-256</span><b>936432FA…528981B1</b></div>
+                <div><span>licença</span><b>10.000 dias · offline</b></div>
+                <div><span>requisito</span><b>MLBB oficial + Android 8+</b></div>
+                <div><span>extra</span><b>também importa Honor of Kings</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="apk-card apk-card-warn">
+            <div class="apk-card-body">
+              <div class="k">// container / observações</div>
+              <p>O <b>Vegas Mod</b> é um <b>container multiapp</b> (não é o jogo em si): ele clona o app instalado no aparelho e carrega o mod dentro do clone. O APK do jogo oficial continua sendo da Play Store — <b>não desinstale o oficial</b> depois de importar.</p>
+              <p>A licença é local: <b>sem key, sem servidor, 10.000 dias</b> (o contador não expira). A assinatura é RATTZ (keystore própria) — builds novas instalam por cima; o APK oficial da Play Store do container não instala por cima deste.</p>
+              <p><b>Honor of Kings:</b> também dá pra importar, mas em aparelhos Android 17 com HoK 12.2.1.1 o clone pode fechar sozinho (crash nativo do container antigo) — para HoK é preciso uma build atualizada do container.</p>
+              <p class="apk-src">fonte: build RATTZ 10k · licença do Vegas (<code>LicenseGate</code> / <code>EntrySession</code> / <code>LicenseClock</code>) reescrita offline · módulos <code>libcstatic.so</code> (MLBB) e <code>libloader.so</code> (HoK) originais · fundo: <code>docs/assets/mlbb/</code></p>
             </div>
           </div>
         </aside>
@@ -3141,6 +3254,11 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
     version: "1.0.60 · 17150",
     size: "2.10 GB"
   };
+  var MLBB = {
+    url: "https://github.com/ronilsondesouza045-beep/rattz/releases/download/mlbb-vegas-10k-rattz/MobileLegends_e_honor_10k_dias.apk",
+    version: "10.000 dias",
+    size: "46 MB"
+  };
   var POLL_MS = 30000;
 
   var st = {
@@ -3426,6 +3544,26 @@ Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Lunar.lnk')<
     if (go) {
       go.href = CODM.url;
       go.innerHTML = 'baixar mesmo assim · ' + CODM.version + ' · ' + CODM.size + ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>';
+    }
+    gateModal.classList.add("open");
+  });
+
+  /* ---------- mlbb vegas apk: gate proprio no mesmo modal ---------- */
+  var mlbbBtn = $("mlbbDownloadBtn");
+  if (mlbbBtn) mlbbBtn.addEventListener("click", function(e){
+    if (!gateModal) return;
+    e.preventDefault();
+    var title = $("apkGateTitle"), body = $("apkGateBody"), go = $("apkGateGo");
+    if (title) title.textContent = "antes de baixar // mlbb vegas 10k sem key";
+    if (body) body.innerHTML =
+      '<div class="apk-gate-flag"><i></i> RATTZ MLBB VEGAS 10K · sem key · 10.000 dias · offline</div>' +
+      '<p><b>É um container, não o jogo:</b> o APK é o <b>Vegas Mod</b> (multiapp) com a licença liberada. Você precisa ter o <b>Mobile Legends: Bang Bang oficial da Play Store</b> instalado no celular — o container clona o jogo que já está no aparelho.</p>' +
+      '<div class="apk-modal-ok"><b>como jogar:</b> instale o MLBB oficial → abra o Vegas Mod ("Acesso confirmado. 10000 dias...") → <b>Abrir container</b> → toque no <b>+</b> → procure <b>Mobile Legends</b> em Import Apps → toque no <b>+</b> → abra o jogo clonado dentro do container com o mod menu (ESP, Map Hack, Lines, Monster ESP).</div>' +
+      '<div class="apk-modal-warn"><b>não atualize pela Play Store:</b> o update oficial pode quebrar o container/mod. Se tiver outro container/mod antigo (assinatura diferente), desinstale antes — builds RATTZ novas instalam por cima mantendo os dados.</div>' +
+      '<p>Arquivo: <b>MobileLegends_e_honor_10k_dias.apk</b> · 46 MB · Vegas Multiapp 2.7.1 · licença 10.000 dias offline · sha-256 <code>936432FA…528981B1</code>.</p>';
+    if (go) {
+      go.href = MLBB.url;
+      go.innerHTML = 'baixar mesmo assim · ' + MLBB.version + ' · ' + MLBB.size + ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>';
     }
     gateModal.classList.add("open");
   });
